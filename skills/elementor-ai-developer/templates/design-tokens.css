@@ -1,0 +1,37 @@
+/*
+ * Starter design tokens.
+ * Replace these values with the client's approved brand system.
+ * Load only in a scoped child-theme stylesheet or approved custom CSS location.
+ */
+:root {
+  --site-color-primary: #172554;
+  --site-color-secondary: #334155;
+  --site-color-accent: #0ea5e9;
+  --site-color-background: #ffffff;
+  --site-color-surface: #f8fafc;
+  --site-color-text: #0f172a;
+  --site-color-muted: #64748b;
+  --site-color-border: #e2e8f0;
+
+  --site-font-heading: "Poppins", sans-serif;
+  --site-font-body: "Inter", sans-serif;
+
+  --site-content-width: 1200px;
+  --site-reading-width: 720px;
+
+  --site-space-1: 4px;
+  --site-space-2: 8px;
+  --site-space-3: 12px;
+  --site-space-4: 16px;
+  --site-space-6: 24px;
+  --site-space-8: 32px;
+  --site-space-12: 48px;
+  --site-space-16: 64px;
+  --site-space-20: 80px;
+
+  --site-radius-sm: 6px;
+  --site-radius-md: 12px;
+  --site-radius-lg: 20px;
+
+  --site-shadow-card: 0 12px 32px rgb(15 23 42 / 8%);
+}

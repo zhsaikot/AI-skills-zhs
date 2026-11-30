@@ -10,6 +10,7 @@ Custom AI Skills collection for **Google Antigravity**, **Gemini CLI**, and comp
 
 | Skill | বিবরণ (Description) |
 |---|---|
+| **`bd-business-growth-research`** | **Bangladesh Business Growth Strategist**<br>বাংলাদেশ-কেন্দ্রিক অনলাইন, অফলাইন, রিটেইল, ই-কমার্স ও B2B ব্যবসার মার্কেট রিসার্চ, কম্পিটিটর অ্যানালাইসিস, মেটা/ফেসবুক অ্যাডস, গুগল অ্যানালিটিক্স ৪ (GA4), এসইও (SEO), প্রাইসিং এবং বিজনেস গ্রোথ স্ট্র্যাটেজি। |
 | **`elementor-ai-developer`** | **WordPress & Elementor Pro Developer Skill**<br>Elementor Pro, Hello Elementor, responsive CSS, WooCommerce, JetEngine, custom code standards, design system tokens, intake templates এবং QA acceptance checklists। |
 | **`whatifverse-video-polish`** | **YouTube Video Polish Skill**<br>[What If Verse Cosmos](https://www.youtube.com/@WhatIfVerseCosmos) চ্যানেলের জন্য ২০–৩০ মিনিটের লং-ফর্ম ভিডিও ক্লিপ পলিশিং, প্যাসিং, সাবটাইটেল/ক্যাপশন, অডিও ব্যালেন্স ও ব্র্যান্ডেড সাবস্ক্রাইব আউট্রো অপ্টিমাইজেশন। |
 | **`wordpress-theme-development`** | **WordPress Theme Development Skill**<br>WordPress.org Theme Review Team (TRT) কমপ্লায়েন্ট প্রোডাকশন-গ্রেড ক্লাসিক ও ব্লক/FSE থিম ডেভেলপমেন্টের ফুল গাইড ও স্ট্যান্ডার্ড। |
@@ -87,10 +88,17 @@ bash install.sh
 AI-skills-zhs/
 ├── .agents/
 │   └── skills/                  # প্রজেক্ট সরাসরি ওপেন করলেই Antigravity অটো-ডিটেক্ট করবে
+│       ├── bd-business-growth-research/
 │       ├── elementor-ai-developer/
 │       ├── whatifverse-video-polish/
 │       └── wordpress-theme-development/
 ├── skills/                      # সোর্স স্কিল লাইব্রেরি
+│   ├── bd-business-growth-research/
+│   │   ├── README.md
+│   │   ├── SKILL.md
+│   │   ├── PROMPT-STARTERS.md
+│   │   ├── CHATGPT-STARTER-PROMPT.md
+│   │   └── references/
 │   ├── elementor-ai-developer/
 │   │   ├── README.md
 │   │   ├── SKILL.md

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="elementor-ai-developer — WordPress and Elementor Pro Developer Skill">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E0A21"/>
+      <stop offset="55%" stop-color="#2D123B"/>
+      <stop offset="100%" stop-color="#171636"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="84%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#F472B6" stroke-width="0.6" stroke-opacity="0.09"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glow)"/>
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="19" fill="none" stroke="#EC4899" stroke-opacity="0.45" stroke-width="2"/>
+
+  <g transform="translate(68, 52)">
+    <rect x="0" y="0" width="248" height="30" rx="15" fill="#EC4899" fill-opacity="0.18" stroke="#F472B6" stroke-opacity="0.55"/>
+    <circle cx="17" cy="15" r="4" fill="#F472B6"/>
+    <text x="30" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.9" fill="#FBCFE8">WORDPRESS + PAGE BUILDER</text>
+
+    <text x="0" y="84" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="44" font-weight="800" letter-spacing="-1" fill="#FFFFFF">Elementor AI Developer</text>
+    <text x="0" y="122" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" fill="#FCE7F3">
+      Design, build, customize, audit &amp; troubleshoot Elementor Pro websites
+    </text>
+    <text x="0" y="148" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" fill="#F9A8D4">
+      Hello Elementor, responsive CSS, WooCommerce, JetEngine, design tokens &amp; QA.
+    </text>
+
+    <g transform="translate(0, 178)">
+      <rect x="0" y="0" width="124" height="30" rx="8" fill="#500724" stroke="#EC4899" stroke-opacity="0.6"/>
+      <text x="16" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#FDF2F8">Elementor Pro</text>
+
+      <rect x="136" y="0" width="132" height="30" rx="8" fill="#500724" stroke="#EC4899" stroke-opacity="0.6"/>
+      <text x="152" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#FDF2F8">WooCommerce</text>
+
+      <rect x="280" y="0" width="106" height="30" rx="8" fill="#500724" stroke="#EC4899" stroke-opacity="0.6"/>
+      <text x="298" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#FDF2F8">JetEngine</text>
+
+      <rect x="398" y="0" width="136" height="30" rx="8" fill="#500724" stroke="#EC4899" stroke-opacity="0.6"/>
+      <text x="414" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#FDF2F8">Responsive CSS</text>
+
+      <rect x="546" y="0" width="114" height="30" rx="8" fill="#500724" stroke="#EC4899" stroke-opacity="0.6"/>
+      <text x="562" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#FDF2F8">QA Checklist</text>
+    </g>
+  </g>
+
+  <!-- Right Graphic: Responsive Layout Builder Card -->
+  <g transform="translate(892, 54)">
+    <rect x="0" y="0" width="240" height="212" rx="22" fill="#2A0F35" fill-opacity="0.92" stroke="#F472B6" stroke-opacity="0.45" stroke-width="1.5"/>
+    <!-- Desktop frame -->
+    <rect x="24" y="24" width="144" height="106" rx="10" fill="#180820" stroke="#EC4899" stroke-opacity="0.65" stroke-width="1.5"/>
+    <rect x="34" y="34" width="124" height="16" rx="4" fill="#EC4899" fill-opacity="0.28"/>
+    <rect x="34" y="58" width="58" height="60" rx="6" fill="#A855F7" fill-opacity="0.25" stroke="#C084FC" stroke-opacity="0.5"/>
+    <rect x="100" y="58" width="58" height="26" rx="5" fill="#F472B6" fill-opacity="0.22"/>
+    <rect x="100" y="92" width="58" height="26" rx="5" fill="#38BDF8" fill-opacity="0.22"/>
+
+    <!-- Mobile frame overlapping -->
+    <rect x="152" y="72" width="64" height="114" rx="12" fill="#14061C" stroke="#F9A8D4" stroke-width="2"/>
+    <rect x="160" y="84" width="48" height="22" rx="4" fill="#EC4899" fill-opacity="0.35"/>
+    <rect x="160" y="114" width="48" height="26" rx="4" fill="#A855F7" fill-opacity="0.3"/>
+    <rect x="160" y="148" width="48" height="22" rx="4" fill="#38BDF8" fill-opacity="0.28"/>
+
+    <!-- Elementor-style E badge -->
+    <rect x="24" y="144" width="50" height="42" rx="10" fill="#EC4899"/>
+    <rect x="36" y="154" width="6" height="22" rx="2" fill="#FFFFFF"/>
+    <rect x="46" y="154" width="16" height="5" rx="2" fill="#FFFFFF"/>
+    <rect x="46" y="162.5" width="16" height="5" rx="2" fill="#FFFFFF"/>
+    <rect x="46" y="171" width="16" height="5" rx="2" fill="#FFFFFF"/>
+    <text x="84" y="170" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#FBCFE8">E-Pro</text>
+  </g>
+</svg>

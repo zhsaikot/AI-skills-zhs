@@ -5,6 +5,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge" alt="MIT License" /></a>
   <a href="https://agentskills.io/specification"><img src="https://img.shields.io/badge/Standard-Agent%20Skills%20(SKILL.md)-0EA5E9?style=for-the-badge" alt="Agent Skills Standard" /></a>
+  <a href="https://github.com/zhsaikot/AI-skills-zhs/actions/workflows/validate-skills.yml"><img src="https://github.com/zhsaikot/AI-skills-zhs/actions/workflows/validate-skills.yml/badge.svg" alt="Validate Skills CI" /></a>
   <a href="https://github.com/zhsaikot/AI-skills-zhs/stargazers"><img src="https://img.shields.io/github/stars/zhsaikot/AI-skills-zhs?style=for-the-badge&color=F59E0B" alt="GitHub Stars" /></a>
   <img src="https://img.shields.io/badge/Skills-5-6366F1?style=for-the-badge" alt="5 Skills" />
 </p>
@@ -24,6 +25,13 @@
 
 <p align="center">
   <em>যেকোনো পিসিতে ও যেকোনো জনপ্রিয় AI কোডিং এজেন্টে এক কমান্ডে বা এক ক্লিকে ইনস্টল করে সরাসরি ব্যবহারযোগ্য ওপেন-সোর্স স্কিল লাইব্রেরি।</em>
+</p>
+
+<p align="center">
+  🌐 <a href="https://zhsaikot.github.io/AI-skills-zhs/"><strong>Live Showcase Site</strong></a> &bull;
+  🤖 <a href="llms.txt"><strong>llms.txt</strong></a> &bull;
+  📦 <a href="skills-index.json"><strong>skills-index.json</strong></a> &bull;
+  💡 <a href="https://github.com/zhsaikot/AI-skills-zhs/issues/new/choose"><strong>Request a Skill</strong></a>
 </p>
 
 ---
@@ -51,7 +59,7 @@
       <br />
       <strong><code>bd-business-growth-research</code></strong><br />
       Evidence-led market research, competitor analysis, Meta Ads, GA4, SEO &amp; unit economics for Bangladesh businesses.<br />
-      <a href="skills/bd-business-growth-research/README.md">📖 View Details</a> &bull; <a href="skills/bd-business-growth-research/SKILL.md">⚙️ SKILL.md</a>
+      <a href="skills/bd-business-growth-research/README.md">📖 Details</a> &bull; <a href="skills/bd-business-growth-research/SKILL.md">⚙️ SKILL.md</a> &bull; <a href="skills/bd-business-growth-research/PROMPT-STARTERS.md">💬 Prompts</a>
     </td>
     <td width="50%" valign="top">
       <a href="skills/elementor-ai-developer/README.md">
@@ -60,7 +68,7 @@
       <br />
       <strong><code>elementor-ai-developer</code></strong><br />
       WordPress + Elementor Pro, Hello Elementor, responsive CSS, WooCommerce, JetEngine, design tokens &amp; QA checklists.<br />
-      <a href="skills/elementor-ai-developer/README.md">📖 View Details</a> &bull; <a href="skills/elementor-ai-developer/SKILL.md">⚙️ SKILL.md</a>
+      <a href="skills/elementor-ai-developer/README.md">📖 Details</a> &bull; <a href="skills/elementor-ai-developer/SKILL.md">⚙️ SKILL.md</a> &bull; <a href="skills/elementor-ai-developer/PROMPT-STARTERS.md">💬 Prompts</a>
     </td>
   </tr>
   <tr>
@@ -71,7 +79,7 @@
       <br />
       <strong><code>gutenberg-ai-developer</code></strong><br />
       Native WordPress Block Editor, Full Site Editing (FSE), custom blocks, <code>theme.json</code>, Interactivity API &amp; tests.<br />
-      <a href="skills/gutenberg-ai-developer/README.md">📖 View Details</a> &bull; <a href="skills/gutenberg-ai-developer/SKILL.md">⚙️ SKILL.md</a>
+      <a href="skills/gutenberg-ai-developer/README.md">📖 Details</a> &bull; <a href="skills/gutenberg-ai-developer/SKILL.md">⚙️ SKILL.md</a> &bull; <a href="skills/gutenberg-ai-developer/PROMPT-STARTERS.md">💬 Prompts</a>
     </td>
     <td width="50%" valign="top">
       <a href="skills/youtube-video-polish/README.md">
@@ -80,7 +88,7 @@
       <br />
       <strong><code>youtube-video-polish</code></strong><br />
       Channel-agnostic polish layer for YouTube videos &amp; clips — clean cuts, captions, audio loudness balance &amp; branded outro.<br />
-      <a href="skills/youtube-video-polish/README.md">📖 View Details</a> &bull; <a href="skills/youtube-video-polish/SKILL.md">⚙️ SKILL.md</a>
+      <a href="skills/youtube-video-polish/README.md">📖 Details</a> &bull; <a href="skills/youtube-video-polish/SKILL.md">⚙️ SKILL.md</a> &bull; <a href="skills/youtube-video-polish/PROMPT-STARTERS.md">💬 Prompts</a>
     </td>
   </tr>
   <tr>
@@ -91,7 +99,7 @@
       <br />
       <strong><code>wordpress-theme-development</code></strong><br />
       WordPress.org TRT-compliant production Classic (PHP) and Block/FSE themes with strict security, i18n &amp; accessibility.<br />
-      <a href="skills/wordpress-theme-development/README.md">📖 View Details</a> &bull; <a href="skills/wordpress-theme-development/SKILL.md">⚙️ SKILL.md</a>
+      <a href="skills/wordpress-theme-development/README.md">📖 Details</a> &bull; <a href="skills/wordpress-theme-development/SKILL.md">⚙️ SKILL.md</a> &bull; <a href="skills/wordpress-theme-development/PROMPT-STARTERS.md">💬 Prompts</a>
     </td>
     <td width="50%" valign="middle" align="center">
       <h3>➕ Built to Grow</h3>

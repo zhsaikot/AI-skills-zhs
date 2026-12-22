@@ -11,6 +11,7 @@ Checks:
    (allowing ../../assets/banners/ -> ../../../assets/banners/ in mirrored README.md)
 """
 
+import json
 import os
 import re
 import sys
@@ -161,11 +162,73 @@ def validate_sync():
         print(f"   [OK] {len(s_files)} files in sync")
 
 
+def validate_index_and_discovery(skills):
+    print("5. Validating skills-index.json & discovery files...")
+    index_path = os.path.join(REPO_ROOT, "skills-index.json")
+    if not os.path.isfile(index_path):
+        errors.append("Missing skills-index.json at repository root")
+    else:
+        try:
+            data = json.loads(read_text(index_path))
+            entries = data.get("skills", [])
+            if not isinstance(entries, list) or not entries:
+                errors.append("skills-index.json: 'skills' must be a non-empty list")
+            else:
+                required_keys = {
+                    "id",
+                    "name",
+                    "category",
+                    "description",
+                    "tags",
+                    "compatible_agents",
+                    "raw_skill_url",
+                }
+                index_ids = []
+                for item in entries:
+                    missing = required_keys - set(item.keys())
+                    if missing:
+                        errors.append(f"skills-index.json: {item.get('id','?')} missing keys {sorted(missing)}")
+                    index_ids.append(item.get("id"))
+                if sorted(index_ids) != sorted(skills):
+                    errors.append(
+                        f"skills-index.json IDs {sorted(index_ids)} do not match skills/ {sorted(skills)}"
+                    )
+                print(f"   [OK] skills-index.json ({len(entries)} skills matched)")
+        except json.JSONDecodeError as exc:
+            errors.append(f"skills-index.json: invalid JSON ({exc})")
+
+    for rel in ("llms.txt", "docs/llms.txt", "docs/index.html", "docs/robots.txt", "docs/sitemap.xml"):
+        p = os.path.join(REPO_ROOT, rel.replace("/", os.sep))
+        if not os.path.isfile(p):
+            errors.append(f"Missing discovery/site file: {rel}")
+    sitemap = os.path.join(REPO_ROOT, "docs", "sitemap.xml")
+    if os.path.isfile(sitemap):
+        try:
+            ET.parse(sitemap)
+            print("   [OK] docs/sitemap.xml valid XML")
+        except ET.ParseError as exc:
+            errors.append(f"docs/sitemap.xml: invalid XML ({exc})")
+
+    html_path = os.path.join(REPO_ROOT, "docs", "index.html")
+    if os.path.isfile(html_path):
+        html = read_text(html_path)
+        m = re.search(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', html, re.S)
+        if not m:
+            errors.append("docs/index.html: missing JSON-LD structured data")
+        else:
+            try:
+                json.loads(m.group(1))
+                print("   [OK] docs/index.html JSON-LD valid JSON")
+            except json.JSONDecodeError as exc:
+                errors.append(f"docs/index.html: invalid JSON-LD ({exc})")
+
+
 def main():
     skills = validate_frontmatter()
     validate_svgs()
     validate_readme_links(skills)
     validate_sync()
+    validate_index_and_discovery(skills)
 
     if errors:
         print("\nVALIDATION FAILED:")

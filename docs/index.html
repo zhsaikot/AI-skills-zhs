@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-skills-zhs — Open Agent Skills (SKILL.md) for WordPress, Business &amp; YouTube</title>
+  <meta name="description" content="Production-grade open Agent Skills (SKILL.md) for WordPress (Elementor Pro, Gutenberg/FSE, TRT Themes), Bangladesh Business Growth Research, and YouTube Video Polishing. Ready for Antigravity, Gemini CLI, Claude Code, Cursor, GitHub Copilot, and Codex CLI." />
+  <meta name="keywords" content="agent skills, SKILL.md, AI skills, WordPress, Elementor Pro, Gutenberg, FSE, Bangladesh business growth, YouTube video polish, Claude Code, Cursor, GitHub Copilot, Gemini CLI, Antigravity, Codex" />
+  <meta name="author" content="MD. Ziaul Hasan" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://zhsaikot.github.io/AI-skills-zhs/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zhsaikot.github.io/AI-skills-zhs/" />
+  <meta property="og:title" content="AI-skills-zhs — Open Agent Skills Collection" />
+  <meta property="og:description" content="5 production-grade Agent Skills (SKILL.md) for WordPress, Bangladesh Business Growth &amp; YouTube Video Polishing. Works across every major AI coding agent." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/assets/banners/social-preview.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI-skills-zhs — Open Agent Skills Collection" />
+  <meta name="twitter:description" content="Portable, MIT-licensed Agent Skills (SKILL.md) for WordPress, Bangladesh Business Growth &amp; YouTube Video Polishing." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/assets/banners/social-preview.png" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "AI-skills-zhs",
+    "description": "Open-source collection of production-grade Agent Skills (SKILL.md) for WordPress development (Elementor Pro, Gutenberg/FSE, TRT-compliant Themes), Bangladesh Business Growth Research, and YouTube Video Polishing.",
+    "url": "https://zhsaikot.github.io/AI-skills-zhs/",
+    "codeRepository": "https://github.com/zhsaikot/AI-skills-zhs",
+    "license": "https://opensource.org/licenses/MIT",
+    "version": "1.2.0",
+    "programmingLanguage": "Markdown",
+    "keywords": "agent-skills, skill-md, wordpress, elementor-pro, gutenberg, bangladesh, youtube, claude-code, cursor, github-copilot, gemini-cli",
+    "author": {
+      "@type": "Person",
+      "name": "MD. Ziaul Hasan",
+      "url": "https://www.mdziaulhasan.com"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #070d1b;
+      --bg-elevated: #0f172a;
+      --bg-card: rgba(15, 23, 42, 0.88);
+      --bg-code: #020617;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.22);
+      --border-strong: rgba(56, 189, 248, 0.5);
+      --accent: #38bdf8;
+      --accent-2: #8b5cf6;
+      --success: #10b981;
+      --shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+      --nav-bg: rgba(7, 13, 27, 0.82);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-code: #0f172a;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(2, 132, 199, 0.55);
+      --accent: #0284c7;
+      --accent-2: #7c3aed;
+      --success: #059669;
+      --shadow: 0 14px 32px -18px rgba(15, 23, 42, 0.18);
+      --nav-bg: rgba(248, 250, 252, 0.88);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 90% 10%, rgba(139, 92, 246, 0.14), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      padding-inline: 1rem;
+      margin: 0 auto;
+    }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .nav-link {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      padding: 0.4rem 0.65rem;
+      border-radius: 8px;
+    }
+    .nav-link:hover { color: var(--text); text-decoration: none; }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .theme-toggle:hover { border-color: var(--border-strong); }
+
+    /* Hero */
+    .hero {
+      padding: 4.25rem 0 2.75rem;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 1.25rem;
+    }
+    h1 {
+      font-size: clamp(2.15rem, 5vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      max-width: 720px;
+      margin: 0 auto 1.75rem;
+      color: var(--text-muted);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-bottom: 1.85rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #ffffff;
+      box-shadow: 0 10px 26px -12px rgba(14, 165, 233, 0.75);
+    }
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--border-strong); }
+
+    .agents-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .agent-pill {
+      padding: 0.34rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    /* Section Header & Filter Tabs */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 2.2rem 0 1.4rem;
+    }
+    .section-head h2 {
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.3rem;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+    .tab {
+      padding: 0.45rem 0.95rem;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .tab[aria-pressed="true"] {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #ffffff;
+    }
+
+    /* Skill Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.35rem;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+    .card.hidden { display: none; }
+    .card-banner {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1200 / 320;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+      background: #0b1120;
+    }
+    .card-body {
+      padding: 1.15rem 1.25rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .cat-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .card-links {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      letter-spacing: -0.015em;
+    }
+    .card-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      margin-top: 0.25rem;
+    }
+    .action-btn {
+      padding: 0.56rem 0.65rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+    .action-btn:hover { border-color: var(--border-strong); }
+    .action-btn.primary {
+      background: rgba(14, 165, 233, 0.12);
+      border-color: rgba(14, 165, 233, 0.42);
+      color: var(--accent);
+    }
+    .action-btn.copied {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    /* Install Strip */
+    .install-box {
+      margin: 3.25rem 0 2.5rem;
+      padding: 1.6rem;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .install-box h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.35rem;
+    }
+    .install-box p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 1rem;
+    }
+    .agent-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.9rem;
+    }
+    .agent-btn {
+      padding: 0.38rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .agent-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
+    .cmd-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      background: var(--bg-code);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .cmd-bar code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-width: 0;
+    }
+    .install-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0 2.75rem;
+      margin-top: 2rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .container { width: min(100% - 1.5rem, 1160px); }
+      .nav-link.hide-sm { display: none; }
+      .hero { padding-top: 2.5rem; }
+      .eyebrow { font-size: 0.68rem; padding: 0.32rem 0.7rem; letter-spacing: 0.05em; }
+      .tabs { width: 100%; justify-content: center; }
+      .tab { padding: 0.42rem 0.72rem; font-size: 0.82rem; }
+      .grid { grid-template-columns: 1fr; }
+      .card-actions { grid-template-columns: 1fr; }
+      .install-box { padding: 1.15rem; }
+      .cmd-bar { flex-direction: column; align-items: stretch; }
+      .cmd-bar code { font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        AI-skills-zhs
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link hide-sm" href="#skills">Skills</a>
+        <a class="nav-link hide-sm" href="#install">Install</a>
+        <a class="nav-link hide-sm" href="llms.txt">llms.txt</a>
+        <a class="nav-link hide-sm" href="https://github.com/zhsaikot/AI-skills-zhs" target="_blank" rel="noopener">GitHub</a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
+          <span id="themeIcon" aria-hidden="true">☀️</span>
+          <span id="themeLabel">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="eyebrow">Open Agent Skills Standard &bull; SKILL.md &bull; MIT</div>
+      <h1>Portable AI Skills for<br /><span class="gradient-text">WordPress, Growth &amp; Video</span></h1>
+      <p class="hero-sub">
+        5 production-grade <code>SKILL.md</code> packages built to plug straight into every major AI coding agent — or copy-paste into ChatGPT, Claude Web, and Gemini Web.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/zhsaikot/AI-skills-zhs" target="_blank" rel="noopener">★ Star on GitHub</a>
+        <a class="btn btn-secondary" href="#skills">Browse 5 Skills</a>
+        <a class="btn btn-secondary" href="https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills-index.json" target="_blank" rel="noopener">skills-index.json</a>
+      </div>
+      <div class="agents-row" aria-label="Supported AI agents">
+        <span class="agent-pill">Google Antigravity</span>
+        <span class="agent-pill">Gemini CLI</span>
+        <span class="agent-pill">Claude Code</span>
+        <span class="agent-pill">Cursor</span>
+        <span class="agent-pill">GitHub Copilot</span>
+        <span class="agent-pill">OpenAI Codex CLI</span>
+      </div>
+    </section>
+
+    <section id="skills" aria-label="Skills catalog">
+      <div class="section-head">
+        <h2>Explore Skills</h2>
+        <div class="tabs" role="group" aria-label="Filter skills by category">
+          <button class="tab" type="button" data-filter="all" aria-pressed="true">All (5)</button>
+          <button class="tab" type="button" data-filter="WordPress" aria-pressed="false">WordPress (3)</button>
+          <button class="tab" type="button" data-filter="Business" aria-pressed="false">Business (1)</button>
+          <button class="tab" type="button" data-filter="Video" aria-pressed="false">Video (1)</button>
+        </div>
+      </div>
+
+      <div id="skillsGrid" class="grid"></div>
+    </section>
+
+    <section id="install" class="install-box">
+      <h2>Quick Install in Any Coding Agent</h2>
+      <p>Pick your AI agent to generate a ready-to-run <code>gh skill install</code> command (GitHub CLI v2.90.0+).</p>
+      <div class="agent-switcher" role="group" aria-label="Select target AI agent">
+        <button class="agent-btn" type="button" data-agent="antigravity" aria-pressed="true">Antigravity</button>
+        <button class="agent-btn" type="button" data-agent="gemini-cli" aria-pressed="false">Gemini CLI</button>
+        <button class="agent-btn" type="button" data-agent="claude-code" aria-pressed="false">Claude Code</button>
+        <button class="agent-btn" type="button" data-agent="cursor" aria-pressed="false">Cursor</button>
+        <button class="agent-btn" type="button" data-agent="github-copilot" aria-pressed="false">GitHub Copilot</button>
+        <button class="agent-btn" type="button" data-agent="codex" aria-pressed="false">Codex CLI</button>
+      </div>
+      <div class="cmd-bar">
+        <code id="globalCmd">gh skill install zhsaikot/AI-skills-zhs elementor-ai-developer --agent antigravity</code>
+        <button id="copyGlobalCmd" class="action-btn primary" type="button">Copy Command</button>
+      </div>
+      <div class="install-notes">
+        <span><strong>Windows 1-click:</strong> Run <code>install.bat</code> or <code>.\install.ps1</code></span>
+        <span><strong>macOS / Linux:</strong> Run <code>bash install.sh</code></span>
+        <span><strong>Zero telemetry:</strong> Local copy scripts make zero network calls</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Built by <strong>MD. Ziaul Hasan</strong> &bull; <a href="https://www.mdziaulhasan.com" target="_blank" rel="noopener">mdziaulhasan.com</a> &bull; MIT License</div>
+      <div class="footer-links">
+        <a href="https://github.com/zhsaikot/AI-skills-zhs/releases/latest" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/zhsaikot/AI-skills-zhs/issues/new/choose" target="_blank" rel="noopener">Request a Skill</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SKILLS = [
+      {
+        id: "elementor-ai-developer",
+        name: "Elementor AI Developer",
+        category: "WordPress",
+        banner: "assets/banners/elementor-ai-developer.svg",
+        desc: "Build, customize, audit & QA Elementor Pro, Hello Elementor, WooCommerce, and JetEngine sites with Flexbox/Grid Containers and Core Web Vitals checks.",
+        skillUrl: "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/elementor-ai-developer/SKILL.md",
+        promptsUrl: "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/elementor-ai-developer/PROMPT-STARTERS.md",
+        starterPrompt: "Use the elementor-ai-developer skill. Inspect my WordPress/Elementor site without changing anything yet. Audit the active theme, templates, mobile layout issues, and Core Web Vitals risks, and give me a prioritized action plan."
+      },
+      {
+        id: "gutenberg-ai-developer",
+        name: "Gutenberg AI Developer",
+        category: "WordPress",
+        banner: "assets/banners/gutenberg-ai-developer.svg",
+        desc: "Engineer native WordPress Block Editor sites, custom static & dynamic blocks (render.php), FSE themes, theme.json tokens, Interactivity API, and tests.",
+        skillUrl: "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/gutenberg-ai-developer/SKILL.md",
+        promptsUrl: "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/gutenberg-ai-developer/PROMPT-STARTERS.md",
+        starterPrompt: "Use the gutenberg-ai-developer skill. Design and build this landing page using native Core blocks, block patterns, and theme.json tokens instead of custom React wrappers. Verify editor/front-end parity and accessibility."
+      },
+      {
+        id: "wordpress-theme-development",
+        name: "WordPress Theme Development",
+        category: "WordPress",
+        banner: "assets/banners/wordpress-theme-development.svg",
+        desc: "Ship secure, accessible, WordPress.org TRT-compliant Classic (PHP) and Block/FSE themes with Plugin Territory separation, zero CDNs & POSIX .zip packaging.",
+        skillUrl: "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/wordpress-theme-development/SKILL.md",
+        promptsUrl: "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/wordpress-theme-development/PROMPT-STARTERS.md",
+        starterPrompt: "Use the wordpress-theme-development skill. Audit my WordPress theme files for TRT compliance: output escaping, sanitization, nonce + capability checks, remote CDN calls, accessibility baseline, and Plugin Territory rules."
+      },
+      {
+        id: "bd-business-growth-research",
+        name: "BD Business Growth Strategist",
+        category: "Business",
+        banner: "assets/banners/bd-business-growth-research.svg",
+        desc: "Bangladesh-focused market & competitor research, COD/RTO unit economics, Meta Ads, GA4 tracking, SEO, pricing, and practical 30/60/90-day growth plans.",
+        skillUrl: "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/bd-business-growth-research/SKILL.md",
+        promptsUrl: "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/bd-business-growth-research/PROMPT-STARTERS.md",
+        starterPrompt: "Use the bd-business-growth-research skill. Research demand and competitors for a mid-priced home-organizer brand targeting Dhaka and Chattogram. Estimate COD/RTO unit economics and propose a 30-day validation plan."
+      },
+      {
+        id: "youtube-video-polish",
+        name: "YouTube Video Polish",
+        category: "Video",
+        banner: "assets/banners/youtube-video-polish.svg",
+        desc: "Non-destructive polish layer for any YouTube channel: clean cuts, mobile-safe captions, -14 LUFS loudness FFmpeg recipes, End Screen safe zones & branded outro.",
+        skillUrl: "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/youtube-video-polish/SKILL.md",
+        promptsUrl: "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/youtube-video-polish/PROMPT-STARTERS.md",
+        starterPrompt: "Use the youtube-video-polish skill. Create a minimal polish plan for my edited YouTube video covering clean cuts, mobile-safe captions, -14 LUFS audio balance, and a 5-8s branded subscribe outro without breaking my existing workflow."
+      }
+    ];
+
+    let activeAgent = "antigravity";
+
+    const grid = document.getElementById("skillsGrid");
+    const globalCmdEl = document.getElementById("globalCmd");
+
+    function copyText(text, btn, originalLabel) {
+      navigator.clipboard.writeText(text).then(() => {
+        btn.classList.add("copied");
+        btn.textContent = "✓ Copied!";
+        setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.textContent = originalLabel;
+        }, 1600);
+      });
+    }
+
+    function renderCards() {
+      grid.innerHTML = "";
+      SKILLS.forEach((s) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.category = s.category;
+        card.innerHTML = `
+          <a href="${s.skillUrl}" target="_blank" rel="noopener">
+            <img class="card-banner" src="${s.banner}" alt="${s.name} banner" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="cat-badge">${s.category}</span>
+              <div class="card-links">
+                <a href="${s.skillUrl}" target="_blank" rel="noopener">SKILL.md</a>
+                <a href="${s.promptsUrl}" target="_blank" rel="noopener">Prompts</a>
+              </div>
+            </div>
+            <div>
+              <h3>${s.name}</h3>
+              <div class="card-id">${s.id}</div>
+            </div>
+            <p class="card-desc">${s.desc}</p>
+            <div class="card-actions">
+              <button class="action-btn primary" type="button" data-copy-install="${s.id}">Copy Install Cmd</button>
+              <button class="action-btn" type="button" data-copy-prompt="${s.id}">Copy Starter Prompt</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll("[data-copy-install]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.copyInstall;
+          copyText(`gh skill install zhsaikot/AI-skills-zhs ${id} --agent ${activeAgent}`, btn, "Copy Install Cmd");
+        });
+      });
+
+      grid.querySelectorAll("[data-copy-prompt]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const skill = SKILLS.find((x) => x.id === btn.dataset.copyPrompt);
+          copyText(skill.starterPrompt, btn, "Copy Starter Prompt");
+        });
+      });
+    }
+
+    // Category filter tabs
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const filter = tab.dataset.filter;
+        document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
+        grid.querySelectorAll(".card").forEach((card) => {
+          const show = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden", !show);
+        });
+      });
+    });
+
+    // Agent switcher
+    document.querySelectorAll(".agent-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeAgent = btn.dataset.agent;
+        document.querySelectorAll(".agent-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        globalCmdEl.textContent = `gh skill install zhsaikot/AI-skills-zhs elementor-ai-developer --agent ${activeAgent}`;
+      });
+    });
+
+    document.getElementById("copyGlobalCmd").addEventListener("click", (e) => {
+      copyText(globalCmdEl.textContent, e.currentTarget, "Copy Command");
+    });
+
+    // Theme toggle (dark default + light/dark toggle)
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const isDark = theme === "dark";
+      themeIcon.textContent = isDark ? "☀️" : "🌙";
+      themeLabel.textContent = isDark ? "Light" : "Dark";
+      localStorage.setItem("ai-skills-theme", theme);
+    }
+
+    const savedTheme = localStorage.getItem("ai-skills-theme");
+    if (savedTheme === "light" || savedTheme === "dark") {
+      applyTheme(savedTheme);
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>

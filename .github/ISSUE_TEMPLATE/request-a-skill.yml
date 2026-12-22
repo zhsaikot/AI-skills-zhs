@@ -1,0 +1,59 @@
+name: Request a Skill
+description: Suggest a new AI Agent Skill (SKILL.md) for AI-skills-zhs
+title: "[Skill Request]: "
+labels: ["enhancement", "skill-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a new skill! Fill out the details below so we can design it following the [Agent Skills Standard](https://agentskills.io/specification).
+
+  - type: input
+    id: skill-name
+    attributes:
+      label: Proposed Skill Name
+      description: Lowercase kebab-case slug (e.g., `woocommerce-speed-audit`)
+      placeholder: my-new-skill
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - WordPress
+        - Business / Marketing
+        - Video / Creator Tools
+        - DevOps / Automation
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: agents
+    attributes:
+      label: Target AI Agents
+      options:
+        - label: Google Antigravity
+        - label: Gemini CLI
+        - label: Claude Code
+        - label: Cursor
+        - label: GitHub Copilot
+        - label: OpenAI Codex CLI
+        - label: ChatGPT / Claude Web / Gemini Web
+
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Problem & Use Case
+      description: What repetitive task should this skill solve? What does a "great" output look like?
+      placeholder: Describe the workflow, rules, checklists, or pitfalls the agent should handle...
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Reference Links or Resources (Optional)
+      description: Official docs, checklists, or examples that should inform this skill.

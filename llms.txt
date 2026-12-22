@@ -1,0 +1,26 @@
+# AI-skills-zhs
+
+> Open-source collection of production-grade Agent Skills (`SKILL.md`) following the open Agent Skills Standard (https://agentskills.io/specification). Compatible with Google Antigravity, Gemini CLI, Claude Code, Cursor, GitHub Copilot, and OpenAI Codex CLI.
+
+- Repository: https://github.com/zhsaikot/AI-skills-zhs
+- Showcase Site: https://zhsaikot.github.io/AI-skills-zhs/
+- Machine-readable Index: https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills-index.json
+- License: MIT (Copyright 2026 MD. Ziaul Hasan — https://www.mdziaulhasan.com)
+
+## Skills
+
+- [elementor-ai-developer](https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/elementor-ai-developer/SKILL.md): Plans, designs, builds, customizes, audits, and troubleshoots production WordPress websites using Elementor Pro, Hello Elementor, Flexbox/Grid Containers, WooCommerce, JetEngine, responsive CSS, Core Web Vitals, and QA.
+  - Prompt Starters: https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/elementor-ai-developer/PROMPT-STARTERS.md
+- [gutenberg-ai-developer](https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/gutenberg-ai-developer/SKILL.md): WordPress Gutenberg and Block Editor engineering for editor-native websites, custom static/dynamic blocks, block themes/FSE, `theme.json`, patterns, Interactivity API, Block Bindings, security, accessibility, and automated testing.
+  - Prompt Starters: https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/gutenberg-ai-developer/PROMPT-STARTERS.md
+- [wordpress-theme-development](https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/wordpress-theme-development/SKILL.md): Production standards for secure, accessible, WordPress.org TRT-compliant Classic (PHP) and Block/FSE WordPress themes, including Plugin Territory rules, escaping/sanitization, zero external CDNs, and clean POSIX `.zip` packaging.
+  - Prompt Starters: https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/wordpress-theme-development/PROMPT-STARTERS.md
+- [bd-business-growth-research](https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/bd-business-growth-research/SKILL.md): Bangladesh-focused business development strategist for online, offline, retail, ecommerce, services, B2B, and hybrid businesses covering market & competitor research, COD/RTO unit economics, Meta Ads, GA4, SEO, pricing, and operations.
+  - Prompt Starters: https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/bd-business-growth-research/PROMPT-STARTERS.md
+- [youtube-video-polish](https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/youtube-video-polish/SKILL.md): Channel-agnostic YouTube video and long-form clip polish layer preserving existing workflow and brand identity while refining cuts, mobile-safe captions, `-14 LUFS` audio loudness, End Screen safe zones, and branded 5–8s subscribe outros.
+  - Prompt Starters: https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/youtube-video-polish/PROMPT-STARTERS.md
+
+## Installation
+
+- GitHub CLI (`v2.90.0+`): `gh skill install zhsaikot/AI-skills-zhs <skill-name> --agent <antigravity|gemini-cli|claude-code|cursor|github-copilot|codex>`
+- Local scripts (zero network calls): `install.bat` (Windows 1-click), `install.ps1` (PowerShell), `install.sh` (macOS/Linux).

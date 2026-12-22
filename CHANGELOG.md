@@ -4,6 +4,17 @@ All notable changes to **AI-skills-zhs** will be documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-22
+
+Phase 2: Growth, SEO & Discoverability Upgrade.
+
+### Added
+- **GitHub Pages Showcase Site (`docs/`)**: Zero-build responsive landing page (`docs/index.html`) with dark/light theme toggle, category filter tabs (`All`, `WordPress`, `Business`, `Video`), 1-click Copy Install Command & Copy Starter Prompt buttons, full Open Graph / Twitter Card metadata, JSON-LD `SoftwareSourceCode` schema, `docs/robots.txt`, `docs/sitemap.xml`, and self-contained SVG banners (`docs/assets/banners/`).
+- **AI-Native Discovery Files**: Added `llms.txt`, `docs/llms.txt`, and machine-readable `skills-index.json` with direct raw `SKILL.md` and `PROMPT-STARTERS.md` URLs.
+- **Starter Prompts for Web AI Users**: Added `PROMPT-STARTERS.md` (5 copy-paste prompts each) to `elementor-ai-developer`, `gutenberg-ai-developer`, `wordpress-theme-development`, and `youtube-video-polish`, linked directly from `README.md`.
+- **CI Validation & Badge**: Extended `scripts/validate-skills.py` to validate `skills-index.json`, `llms.txt`, `docs/sitemap.xml`, and JSON-LD in `docs/index.html`; added live `Validate Skills` CI badge to `README.md`.
+- **Community Templates**: Added `.github/ISSUE_TEMPLATE/request-a-skill.yml` and `.github/PULL_REQUEST_TEMPLATE.md`.
+
 ## [1.1.0] - 2026-12-22
 
 Skill quality audit, bug fixes, deeper reference guides, unified metadata, and automated CI validation.

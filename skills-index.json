@@ -1,0 +1,84 @@
+{
+  "repository": "zhsaikot/AI-skills-zhs",
+  "version": "1.2.0",
+  "license": "MIT",
+  "author": {
+    "name": "MD. Ziaul Hasan",
+    "url": "https://www.mdziaulhasan.com",
+    "github": "https://github.com/zhsaikot"
+  },
+  "homepage": "https://zhsaikot.github.io/AI-skills-zhs/",
+  "standard": "https://agentskills.io/specification",
+  "skills": [
+    {
+      "id": "elementor-ai-developer",
+      "name": "Elementor AI Developer",
+      "category": "WordPress",
+      "version": "1.1.0",
+      "description": "Plans, designs, builds, customizes, audits, and troubleshoots production WordPress websites using Elementor Pro, Hello Elementor, responsive CSS, HTML, JavaScript, WooCommerce, JetEngine, and WordPress tooling.",
+      "tags": ["wordpress", "elementor", "elementor-pro", "woocommerce", "jetengine", "responsive-css", "core-web-vitals", "qa"],
+      "compatible_agents": ["antigravity", "gemini-cli", "claude-code", "cursor", "github-copilot", "codex"],
+      "raw_skill_url": "https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/elementor-ai-developer/SKILL.md",
+      "readme_url": "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/elementor-ai-developer/README.md",
+      "prompt_starters_url": "https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/elementor-ai-developer/PROMPT-STARTERS.md",
+      "banner_url": "https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/assets/banners/elementor-ai-developer.svg",
+      "install_command": "gh skill install zhsaikot/AI-skills-zhs elementor-ai-developer --agent claude-code"
+    },
+    {
+      "id": "gutenberg-ai-developer",
+      "name": "Gutenberg AI Developer",
+      "category": "WordPress",
+      "version": "1.1.0",
+      "description": "Expert WordPress Gutenberg and Block Editor engineering for designing, building, extending, debugging, testing, and shipping editor-native websites, custom blocks, block themes, patterns, templates, theme.json systems, dynamic data, and interactive experiences.",
+      "tags": ["wordpress", "gutenberg", "block-editor", "full-site-editing", "custom-blocks", "theme-json", "interactivity-api"],
+      "compatible_agents": ["antigravity", "gemini-cli", "claude-code", "cursor", "github-copilot", "codex"],
+      "raw_skill_url": "https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/gutenberg-ai-developer/SKILL.md",
+      "readme_url": "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/gutenberg-ai-developer/README.md",
+      "prompt_starters_url": "https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/gutenberg-ai-developer/PROMPT-STARTERS.md",
+      "banner_url": "https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/assets/banners/gutenberg-ai-developer.svg",
+      "install_command": "gh skill install zhsaikot/AI-skills-zhs gutenberg-ai-developer --agent claude-code"
+    },
+    {
+      "id": "wordpress-theme-development",
+      "name": "WordPress Theme Development",
+      "category": "WordPress",
+      "version": "1.1.0",
+      "description": "Comprehensive standards and workflows for developing production-grade, secure, accessible, and WordPress.org TRT-compliant WordPress themes (both Classic PHP and Block/FSE themes).",
+      "tags": ["wordpress", "wordpress-themes", "trt-compliant", "classic-theme", "fse", "security", "accessibility", "i18n"],
+      "compatible_agents": ["antigravity", "gemini-cli", "claude-code", "cursor", "github-copilot", "codex"],
+      "raw_skill_url": "https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/wordpress-theme-development/SKILL.md",
+      "readme_url": "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/wordpress-theme-development/README.md",
+      "prompt_starters_url": "https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/wordpress-theme-development/PROMPT-STARTERS.md",
+      "banner_url": "https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/assets/banners/wordpress-theme-development.svg",
+      "install_command": "gh skill install zhsaikot/AI-skills-zhs wordpress-theme-development --agent claude-code"
+    },
+    {
+      "id": "bd-business-growth-research",
+      "name": "BD Business Growth Strategist",
+      "category": "Business",
+      "version": "1.1.0",
+      "description": "Bangladesh-focused business development strategist for online, offline, retail, ecommerce, services, B2B, manufacturing, and hybrid businesses covering market research, validation, Meta Ads, GA4, SEO, pricing, unit economics, and operations.",
+      "tags": ["bangladesh", "business-growth", "market-research", "meta-ads", "ga4", "seo", "ecommerce", "unit-economics"],
+      "compatible_agents": ["antigravity", "gemini-cli", "claude-code", "cursor", "github-copilot", "codex"],
+      "raw_skill_url": "https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/bd-business-growth-research/SKILL.md",
+      "readme_url": "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/bd-business-growth-research/README.md",
+      "prompt_starters_url": "https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/bd-business-growth-research/PROMPT-STARTERS.md",
+      "banner_url": "https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/assets/banners/bd-business-growth-research.svg",
+      "install_command": "gh skill install zhsaikot/AI-skills-zhs bd-business-growth-research --agent claude-code"
+    },
+    {
+      "id": "youtube-video-polish",
+      "name": "YouTube Video Polish",
+      "category": "Video",
+      "version": "1.1.0",
+      "description": "Polishes YouTube videos and long-form clips for any channel without breaking the existing workflow: cuts, pacing, captions, visual clarity, audio balance (-14 LUFS), and a branded subscribe ending.",
+      "tags": ["youtube", "video-editing", "post-production", "ffmpeg", "captions", "loudness", "creator-tools"],
+      "compatible_agents": ["antigravity", "gemini-cli", "claude-code", "cursor", "github-copilot", "codex"],
+      "raw_skill_url": "https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/youtube-video-polish/SKILL.md",
+      "readme_url": "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/youtube-video-polish/README.md",
+      "prompt_starters_url": "https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/youtube-video-polish/PROMPT-STARTERS.md",
+      "banner_url": "https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/assets/banners/youtube-video-polish.svg",
+      "install_command": "gh skill install zhsaikot/AI-skills-zhs youtube-video-polish --agent claude-code"
+    }
+  ]
+}

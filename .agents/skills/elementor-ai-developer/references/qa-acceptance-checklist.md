@@ -34,6 +34,9 @@
 - [ ] Changes persist after reload.
 - [ ] No unintended global CSS/template regressions.
 - [ ] Images are appropriately sized and optimized.
+- [ ] Core Web Vitals basics checked (LCP hero not lazy-loaded, explicit media dimensions for CLS, minimal heavy JS/popups for INP).
+- [ ] Elementor CSS regenerated / relevant cache cleared after changes.
+- [ ] WooCommerce custom hooks/queries confirmed compatible with HPOS (when applicable).
 - [ ] SEO metadata and URL structure are preserved/reviewed.
 - [ ] Cache behavior checked after changes.
 

@@ -29,13 +29,20 @@ flowchart LR
 - `references/marketing-meta-ga4-seo.md` — Meta Ads, creative testing, GA4, tracking, attribution, SEO, and local SEO.
 - `references/product-sales-operations.md` — product hunting, sourcing, pricing, unit economics, sales KPIs, and operations.
 - `references/templates-and-scorecards.md` — reusable research briefs, scorecards, report formats, and action plans.
-- `references/platform-setup.md` — current setup guidance for Claude, Gemini, and ChatGPT, plus a fallback for accounts without native Skills.
+- `references/source-register.md` — official Bangladesh primary data, regulatory, advertising, analytics, and platform links.
+- `references/platform-setup.md` — current setup guidance for coding agents (`gh skill install`), Claude, Gemini, and ChatGPT, plus fallback instructions.
 - `CHATGPT-STARTER-PROMPT.md` — copy/paste fallback prompt for ChatGPT accounts that cannot install native skills.
 - `PROMPT-STARTERS.md` — ready-to-use Bangla/Banglish prompts for common business tasks.
 
 ## Quick start
 
-1. Extract the ZIP file.
+```bash
+# GitHub CLI (v2.90.0+)
+gh skill install zhsaikot/AI-skills-zhs bd-business-growth-research --agent claude-code
+# Other agents: antigravity | gemini-cli | cursor | github-copilot | codex
+```
+
+1. Extract the ZIP file (or clone the repository).
 2. Read `references/platform-setup.md` for the platform you use.
 3. Install the skill where native skill support is available. Otherwise, start a new chat, attach the Markdown files, and paste `CHATGPT-STARTER-PROMPT.md`.
 4. Give the AI a real business task, such as: “Research demand and competitors for a mid-priced home-organizer brand targeting Dhaka and Chattogram. Estimate unit economics and propose a 30-day validation plan.”

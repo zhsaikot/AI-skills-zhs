@@ -4,6 +4,23 @@ All notable changes to **AI-skills-zhs** will be documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-22
+
+Skill quality audit, bug fixes, deeper reference guides, unified metadata, and automated CI validation.
+
+### Fixed
+- **`wordpress-theme-development`**: Replaced leftover theme-specific sanitizer names (`aeloria_sanitize_select`, `aeloria_sanitize_checkbox`) with generic `my_theme_*` placeholders.
+- **`bd-business-growth-research`**: Fixed mismatched folder reference (`bangladesh-business-growth/` → `bd-business-growth-research/`) in `references/platform-setup.md` and added missing `references/source-register.md` to `README.md`.
+
+### Added
+- **Unified metadata & sibling routing**: Standardized `license: MIT` and `metadata` (`version`, `author`, `domain`) frontmatter across all 5 `SKILL.md` files, plus clear routing notes between `elementor-ai-developer`, `gutenberg-ai-developer`, and `wordpress-theme-development`.
+- **`wordpress-theme-development`**: Added operating workflow, TRT Plugin Territory separation, Accessibility-Ready baseline, nonce/capability rules, `references/trt-compliance-checklist.md`, and `references/theme-starters.md` (`style.css`, `theme.json` v3, `readme.txt`, POSIX zip script).
+- **`youtube-video-polish`**: Added `-14 LUFS` / `-1.0 dBTP` loudness target, YouTube End Screen safe-zone guidance, chapter timestamp preservation, `references/ffmpeg-polish-recipes.md`, and `examples/polish-brief-and-qc.md`.
+- **`bd-business-growth-research`**: Added quick Bangladesh COD/RTO unit economics formula in `SKILL.md` and multi-agent `gh skill install` setup table in `references/platform-setup.md`.
+- **`elementor-ai-developer`**: Added CSS Grid Containers, Elementor performance/Core Web Vitals tuning (LCP/CLS/INP), WooCommerce HPOS check in `SKILL.md` and `qa-acceptance-checklist.md`, and multi-agent install docs in `README.md`.
+- **`gutenberg-ai-developer`**: Added `examples/dynamic-block-reference.md` (`block.json` + secure `render.php`), updated `manifest.json` (`1.1.0`, `example_count: 3`), and added `gh skill install` snippet to `README.md`.
+- **Automated validation & CI**: Added `scripts/validate-skills.py` and `.github/workflows/validate-skills.yml` to verify `agentskills.io` frontmatter, relative references, SVG XML, README links, and `skills/` ↔ `.agents/skills/` sync on every push/PR.
+
 ## [1.0.0] - 2026-12-22
 
 Initial public open-source release following the open [Agent Skills Standard](https://agentskills.io/specification).

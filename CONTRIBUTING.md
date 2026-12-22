@@ -44,6 +44,7 @@ Thank you for your interest in contributing! This repository follows the open [A
    - Record the addition under `[Unreleased]` in `CHANGELOG.md`.
 
 6. **Validate & open a Pull Request**
+   - Run `python scripts/validate-skills.py` (also enforced automatically by GitHub Actions CI).
    - Ensure no secrets, API keys, tokens, or personal credentials exist in any file.
    - Verify `gh skill publish --dry-run` passes if you have GitHub CLI v2.90+.
    - Open a PR describing what the skill does, which agents you tested it with, and any sample prompts.

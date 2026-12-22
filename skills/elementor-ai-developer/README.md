@@ -21,6 +21,23 @@ flowchart LR
     C --> D["4. Responsive &amp;<br/>Performance QA"]
 ```
 
+## Install (multi-agent via GitHub CLI)
+
+```bash
+# GitHub CLI (v2.90.0+)
+gh skill install zhsaikot/AI-skills-zhs elementor-ai-developer --agent claude-code
+# Other agents: antigravity | gemini-cli | cursor | github-copilot | codex
+```
+
+| Agent / Tool | Project-Local Path | Global User Path |
+|---|---|---|
+| Google Antigravity | `.agents/skills/` | `~/.gemini/config/skills/` |
+| Gemini CLI | `.gemini/skills/` | Active Gemini CLI global skills path |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| Cursor | `.cursor/skills/` | `~/.cursor/skills/` |
+| OpenAI Codex CLI | `.agents/skills/` | `~/.agents/skills/` |
+| GitHub Copilot | `.github/skills/` | `~/.copilot/skills/` |
+
 ## Install (workspace scope — recommended for one project)
 
 Copy the `elementor-ai-developer` folder into your site's workspace:

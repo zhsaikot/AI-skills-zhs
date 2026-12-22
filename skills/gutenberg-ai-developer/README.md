@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Category-Block%20Editor%20%26%20FSE-0EA5E9?style=flat-square" alt="Block Editor and FSE" />
-  <img src="https://img.shields.io/badge/Version-1.0.0-0284C7?style=flat-square" alt="Version 1.0.0" />
+  <img src="https://img.shields.io/badge/Version-1.1.0-0284C7?style=flat-square" alt="Version 1.1.0" />
   <img src="https://img.shields.io/badge/Focus-Custom%20Blocks%20%7C%20theme.json-4F46E5?style=flat-square" alt="Focus" />
 </p>
 
@@ -29,6 +29,12 @@ flowchart LR
 - `examples/` — illustrative code patterns, not a substitute for version checks.
 
 ## Quick install
+
+```bash
+# GitHub CLI (v2.90.0+)
+gh skill install zhsaikot/AI-skills-zhs gutenberg-ai-developer --agent claude-code
+# Other agents: antigravity | gemini-cli | cursor | github-copilot | codex
+```
 
 Extract the ZIP and copy the entire `gutenberg-ai-developer` folder into the location used by your agent. Do not copy only `SKILL.md`; keep the `references`, `assets`, and `examples` folders beside it.
 
@@ -78,7 +84,7 @@ The skill prefers Core blocks and patterns over unnecessary custom blocks; uses 
 
 ## Version
 
-`1.0.0` — created 2026-12-22. See `CHANGELOG.md` for changes.
+`1.1.0` — updated 2026-12-22. See `CHANGELOG.md` for changes.
 
 ## Official references
 

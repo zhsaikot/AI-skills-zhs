@@ -16,7 +16,7 @@ Official guides:
 - https://support.claude.com/en/articles/12512180-use-skills-in-claude
 - https://support.claude.com/en/articles/12512198-how-to-create-custom-skills
 
-The ZIP is arranged with the `bangladesh-business-growth/` folder at its root, and the folder name matches the skill name. If Claude's upload screen rejects a package, check its current packaging guidance and ensure the ZIP contains the skill folder (not loose files only).
+The ZIP is arranged with the `bd-business-growth-research/` folder at its root, and the folder name matches the skill name. If Claude's upload screen rejects a package, check its current packaging guidance and ensure the ZIP contains the skill folder (not loose files only).
 
 ## Gemini
 
@@ -57,6 +57,25 @@ Use this compatibility method:
 5. Ask a concrete business question and remind ChatGPT to use the attached references.
 
 This is a reusable conversation setup, not a native installed Skill. It may need to be repeated in another conversation. ChatGPT plan and feature availability can change, so check the current Skills help page before assuming a native upload is available.
+
+## Coding Agents & GitHub CLI (`gh skill install`)
+
+For AI coding agents supporting the open [Agent Skills Standard](https://agentskills.io/specification):
+
+```bash
+# Install via GitHub CLI (v2.90.0+)
+gh skill install zhsaikot/AI-skills-zhs bd-business-growth-research --agent claude-code
+# Other supported agents: antigravity | gemini-cli | cursor | github-copilot | codex
+```
+
+| Agent / Tool | Project-Local Path | Global User Path |
+|---|---|---|
+| Google Antigravity | `.agents/skills/` | `~/.gemini/config/skills/` |
+| Gemini CLI | `.gemini/skills/` | Active Gemini CLI global skills path |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| Cursor | `.cursor/skills/` | `~/.cursor/skills/` |
+| OpenAI Codex CLI | `.agents/skills/` | `~/.agents/skills/` |
+| GitHub Copilot | `.github/skills/` | `~/.copilot/skills/` |
 
 ## Portability notes
 

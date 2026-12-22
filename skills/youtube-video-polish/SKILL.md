@@ -1,6 +1,11 @@
 ---
 name: youtube-video-polish
 description: Polishes YouTube videos and long-form clips for any channel without breaking the existing workflow. Use when refining cuts, pacing, captions, visual clarity, audio balance, and a branded subscribe ending while preserving the channel's identity, duration target, and upload pipeline.
+license: MIT
+metadata:
+  version: "1.1.0"
+  author: "MD. Ziaul Hasan"
+  domain: "YouTube Video Post-Production"
 ---
 
 # YouTube Video Polish Skill
@@ -97,7 +102,7 @@ Apply enhancements only where they improve clarity and stay faithful to the chan
 
 - Keep original speech as the dominant audio at all times.
 - Reduce distracting background noise only when the tool can do so without creating metallic, watery, or robotic voice artefacts.
-- Maintain consistent perceived speech loudness across the full video (e.g., suitable for YouTube playback).
+- Maintain consistent perceived speech loudness across the full video. As a neutral YouTube target (when the project has no preset), aim for approximately **-14 LUFS integrated loudness** with **-1.0 dBTP true peak** to avoid aggressive platform attenuation or clipping.
 - If background music is already part of the workflow, keep it subtle beneath speech and use licensed or otherwise authorised music only.
 - Do not add music merely for the sake of adding music. Silence or original ambience is acceptable.
 - Duck music automatically under speech if the existing toolchain supports reliable sidechain/volume automation.
@@ -116,6 +121,7 @@ Add a short, clean subscribe ending to the end of the finished video (if request
 - Keep the background consistent with the video and channel identity (neutral dark, light, or matching brand gradient).
 - Keep the end card uncluttered: channel name, subscribe call-to-action, and optionally one short brand tagline provided by the project or user.
 - Do not fabricate a clickable YouTube subscribe button inside the rendered video. It is a visual call-to-action only. If the existing upload process supports YouTube end screens, preserve or configure those separately without breaking current upload automation.
+- **YouTube End Screen safe zone:** Reserve clean visual space (typically in the final 5–20 seconds) so baked-in text, captions, or subscribe graphics do not collide with YouTube's interactive End Screen video/subscribe cards.
 - Ensure the end card is included exactly once and is not accidentally inserted between source segments.
 
 ## Phase 7 — Export and workflow compatibility
@@ -123,6 +129,7 @@ Add a short, clean subscribe ending to the end of the finished video (if request
 - Reuse the project's existing resolution, frame rate, codec, container, audio format, and export naming convention.
 - Do not silently lower quality, change aspect ratio, or change export settings.
 - Preserve platform-appropriate framing (16:9 for standard long-form YouTube videos, or the project's configured format).
+- **Chapter markers & timestamps:** If dead-air cuts or an added outro change the total runtime noticeably, flag any YouTube description chapter timestamps that need re-syncing rather than leaving them misaligned.
 - Keep all intermediate files in the project's existing working directories and follow its cleanup rules.
 - Do not overwrite source videos or original project files.
 - If the editing stack supports a separate final-render stage, add polish there rather than modifying the source-selection stage.
@@ -166,3 +173,9 @@ After applying this skill, report briefly:
 - any item that still needs human review.
 
 Do not claim that a video was uploaded unless the existing upload tool confirms success.
+
+## Reference files
+
+Load only when relevant to the task:
+- `references/ffmpeg-polish-recipes.md` — optional, non-destructive FFmpeg reference commands (`loudnorm`, gentle denoising, mobile-safe captions, subtle fade, outro concat). Use only if FFmpeg is already available in the project.
+- `examples/polish-brief-and-qc.md` — reusable channel polish brief and pre-upload QC scorecard.

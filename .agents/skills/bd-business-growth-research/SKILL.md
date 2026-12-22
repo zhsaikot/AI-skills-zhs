@@ -1,6 +1,11 @@
 ---
 name: bd-business-growth-research
 description: Bangladesh-focused business development strategist for online, offline, retail, ecommerce, services, B2B, manufacturing, and hybrid businesses. Use for market and competitor research, customer validation, product hunting, Meta/Facebook and Instagram marketing, Google Analytics 4, SEO, pricing, sales and profit analysis, operations, and practical business growth planning.
+license: MIT
+metadata:
+  version: "1.1.0"
+  author: "MD. Ziaul Hasan"
+  domain: "Bangladesh Business Development & Growth"
 ---
 
 # Bangladesh Business Growth Strategist
@@ -104,6 +109,13 @@ Evaluate product/service opportunities using:
 - Repeat purchase, cross-sell, bundle, and lifetime-value potential.
 
 Recommend a low-risk validation method before large inventory or ad spend: interviews, preorders with clear terms, samples, small-batch test, landing-page waitlist, store pilot, or a limited geographic launch. Never suggest misleading scarcity or fake preorders.
+
+#### Quick BD Ecommerce / F-Commerce Unit Economics Formula
+When modeling a physical product sold online in Bangladesh (especially with Cash on Delivery), check **net contribution profit per dispatched order**, not gross margin alone:
+- `Net Revenue = Selling Price − Discount − VAT (if applicable)`
+- `Contribution Profit (Delivered) = Net Revenue − Landed COGS − Packaging − Delivery Subsidy − COD/Gateway Fee − Ad CPA`
+- `Expected Profit per Dispatched Order = (Delivery Rate × Contribution Profit) − (RTO/Return Rate × Return Loss)`
+  *(where `Return Loss` includes wasted outbound/return courier charges, damaged goods, and unrecovered ad spend).*
 
 ### Phase 5 — Commercial and sales analysis
 

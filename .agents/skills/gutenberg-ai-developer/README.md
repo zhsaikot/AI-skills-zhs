@@ -1,6 +1,25 @@
+<p align="center">
+  <img src="../../../assets/banners/gutenberg-ai-developer.svg" alt="Gutenberg AI Developer" width="100%" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Category-Block%20Editor%20%26%20FSE-0EA5E9?style=flat-square" alt="Block Editor and FSE" />
+  <img src="https://img.shields.io/badge/Version-1.0.0-0284C7?style=flat-square" alt="Version 1.0.0" />
+  <img src="https://img.shields.io/badge/Focus-Custom%20Blocks%20%7C%20theme.json-4F46E5?style=flat-square" alt="Focus" />
+</p>
+
 # Gutenberg AI Developer
 
 A reusable, production-focused Agent Skill for WordPress Gutenberg and the Block Editor. It teaches an AI coding agent to **design and implement** Gutenberg-native websites, block themes, custom blocks, patterns, templates, editor experiences, dynamic data, and interactive features—then verify the result.
+
+## Workflow at a glance
+
+```mermaid
+flowchart LR
+    A["1. Inspect Repo<br/>&amp; WP Version"] --> B["2. Core Blocks &amp;<br/>theme.json First"]
+    B --> C["3. Custom Blocks<br/>&amp; Interactivity"]
+    C --> D["4. Security, A11y<br/>&amp; Build Tests"]
+```
 
 ## What's included
 

@@ -1,6 +1,26 @@
+<p align="center">
+  <img src="../../../assets/banners/bd-business-growth-research.svg" alt="BD Business Growth Strategist" width="100%" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Category-Business%20%26%20Growth-10B981?style=flat-square" alt="Business and Growth" />
+  <img src="https://img.shields.io/badge/Market-Bangladesh-059669?style=flat-square" alt="Bangladesh Market" />
+  <img src="https://img.shields.io/badge/Focus-Meta%20%7C%20GA4%20%7C%20SEO%20%7C%20Pricing-0F766E?style=flat-square" alt="Focus" />
+</p>
+
 # Bangladesh Business Growth Strategist
 
 A portable, Bangladesh-focused AI skill for business development, market research, product validation, Meta marketing, GA4, SEO, sales analysis, and business growth.
+
+## Workflow at a glance
+
+```mermaid
+flowchart LR
+    A["1. Market Research<br/>&amp; Competitors"] --> B["2. Customer &amp; Product<br/>Validation"]
+    B --> C["3. Unit Economics<br/>&amp; Pricing"]
+    C --> D["4. Meta Ads, GA4<br/>&amp; SEO Growth"]
+    D --> E["5. KPI Review<br/>&amp; Scale"]
+```
 
 ## Package contents
 

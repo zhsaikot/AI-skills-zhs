@@ -1,6 +1,25 @@
+<p align="center">
+  <img src="../../assets/banners/elementor-ai-developer.svg" alt="Elementor AI Developer" width="100%" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Category-WordPress%20%2B%20Elementor-EC4899?style=flat-square" alt="WordPress and Elementor" />
+  <img src="https://img.shields.io/badge/Stack-WooCommerce%20%7C%20JetEngine-A855F7?style=flat-square" alt="Stack" />
+  <img src="https://img.shields.io/badge/Focus-Responsive%20UI%20%26%20QA-6366F1?style=flat-square" alt="Focus" />
+</p>
+
 # Elementor AI Developer Skill for Google Antigravity
 
 A production-oriented Antigravity Agent Skill for planning, designing, building, customizing, auditing, and troubleshooting WordPress + Elementor Pro websites.
+
+## Workflow at a glance
+
+```mermaid
+flowchart LR
+    A["1. Environment<br/>&amp; Site Audit"] --> B["2. Design Tokens<br/>&amp; Layout Plan"]
+    B --> C["3. Elementor Pro<br/>&amp; Custom Code"]
+    C --> D["4. Responsive &amp;<br/>Performance QA"]
+```
 
 ## Install (workspace scope — recommended for one project)
 

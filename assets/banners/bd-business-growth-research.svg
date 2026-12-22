@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="bd-business-growth-research — Bangladesh Business Growth Strategist">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05201B"/>
+      <stop offset="55%" stop-color="#073129"/>
+      <stop offset="100%" stop-color="#0B2533"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="84%" cy="35%" r="48%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="barGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#6EE7B7" stroke-width="0.6" stroke-opacity="0.09"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glow)"/>
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="19" fill="none" stroke="#10B981" stroke-opacity="0.4" stroke-width="2"/>
+
+  <g transform="translate(68, 52)">
+    <rect x="0" y="0" width="248" height="30" rx="15" fill="#10B981" fill-opacity="0.18" stroke="#34D399" stroke-opacity="0.5"/>
+    <circle cx="17" cy="15" r="4" fill="#34D399"/>
+    <text x="30" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.9" fill="#A7F3D0">BUSINESS &amp; GROWTH STRATEGY</text>
+
+    <text x="0" y="84" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="44" font-weight="800" letter-spacing="-1" fill="#FFFFFF">BD Business Growth Strategist</text>
+    <text x="0" y="122" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" fill="#D1FAE5">
+      Evidence-led market research, product validation, Meta Ads, GA4, SEO &amp; unit economics
+    </text>
+    <text x="0" y="148" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" fill="#6EE7B7">
+      Built for online, offline, retail, ecommerce, B2B &amp; hybrid businesses in Bangladesh.
+    </text>
+
+    <g transform="translate(0, 178)">
+      <rect x="0" y="0" width="134" height="30" rx="8" fill="#064E3B" stroke="#10B981" stroke-opacity="0.6"/>
+      <text x="16" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#ECFDF5">Market Research</text>
+
+      <rect x="146" y="0" width="102" height="30" rx="8" fill="#064E3B" stroke="#10B981" stroke-opacity="0.6"/>
+      <text x="164" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#ECFDF5">Meta Ads</text>
+
+      <rect x="260" y="0" width="104" height="30" rx="8" fill="#064E3B" stroke="#10B981" stroke-opacity="0.6"/>
+      <text x="278" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#ECFDF5">GA4 &amp; SEO</text>
+
+      <rect x="376" y="0" width="134" height="30" rx="8" fill="#064E3B" stroke="#10B981" stroke-opacity="0.6"/>
+      <text x="394" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#ECFDF5">Unit Economics</text>
+
+      <rect x="522" y="0" width="128" height="30" rx="8" fill="#064E3B" stroke="#10B981" stroke-opacity="0.6"/>
+      <text x="539" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#ECFDF5">Ops &amp; Pricing</text>
+    </g>
+  </g>
+
+  <!-- Right Icon Graphic: Growth Chart Card -->
+  <g transform="translate(892, 54)">
+    <rect x="0" y="0" width="240" height="212" rx="22" fill="#062822" fill-opacity="0.9" stroke="#34D399" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="24" y="34" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#6EE7B7">GROWTH TRAJECTORY</text>
+    <rect x="172" y="18" width="44" height="22" rx="11" fill="#10B981" fill-opacity="0.22"/>
+    <text x="181" y="33" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#6EE7B7">BD</text>
+
+    <!-- Chart Bars -->
+    <rect x="28" y="138" width="24" height="44" rx="5" fill="#047857"/>
+    <rect x="64" y="118" width="24" height="64" rx="5" fill="#059669"/>
+    <rect x="100" y="102" width="24" height="80" rx="5" fill="url(#barGrad)"/>
+    <rect x="136" y="82" width="24" height="100" rx="5" fill="url(#barGrad)"/>
+    <rect x="172" y="58" width="24" height="124" rx="5" fill="#34D399"/>
+
+    <!-- Trend Line -->
+    <path d="M40 128 L76 106 L112 90 L148 70 L184 46" fill="none" stroke="#FEF08A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="184" cy="46" r="5" fill="#FEF08A"/>
+
+    <line x1="22" y1="184" x2="218" y2="184" stroke="#6EE7B7" stroke-opacity="0.3" stroke-width="1.5"/>
+  </g>
+</svg>

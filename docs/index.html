@@ -765,6 +765,7 @@
         category: "WordPress",
         banner: "assets/banners/elementor-ai-developer.svg",
         desc: "Audits, builds, and troubleshoots Elementor Pro and Hello Elementor sites using Flexbox/Grid Containers, WooCommerce, JetEngine, scoped CSS, and Core Web Vitals checks.",
+        detailsUrl: "https://github.com/zhsaikot/AI-skills-zhs/tree/main/skills/elementor-ai-developer",
         skillUrl: "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/elementor-ai-developer/SKILL.md",
         promptsUrl: "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/elementor-ai-developer/PROMPT-STARTERS.md",
         starterPrompt: "Use the elementor-ai-developer skill. Inspect my WordPress/Elementor site without changing anything yet. Audit the active theme, templates, mobile layout issues, and Core Web Vitals risks, then give me a prioritized action plan."
@@ -776,6 +777,7 @@
         category: "WordPress",
         banner: "assets/banners/gutenberg-ai-developer.svg",
         desc: "Covers native Block Editor pages, custom static and dynamic blocks (render.php), FSE templates, theme.json tokens, Interactivity API, accessibility, and tests.",
+        detailsUrl: "https://github.com/zhsaikot/AI-skills-zhs/tree/main/skills/gutenberg-ai-developer",
         skillUrl: "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/gutenberg-ai-developer/SKILL.md",
         promptsUrl: "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/gutenberg-ai-developer/PROMPT-STARTERS.md",
         starterPrompt: "Use the gutenberg-ai-developer skill. Design and build this landing page using native Core blocks, block patterns, and theme.json tokens instead of custom React wrappers. Verify editor/front-end parity and accessibility."
@@ -787,6 +789,7 @@
         category: "WordPress",
         banner: "assets/banners/wordpress-theme-development.svg",
         desc: "Classic PHP and Block/FSE theme rules for WordPress.org TRT reviews: strict escaping, Plugin Territory separation, zero external CDNs, i18n, and POSIX .zip packaging.",
+        detailsUrl: "https://github.com/zhsaikot/AI-skills-zhs/tree/main/skills/wordpress-theme-development",
         skillUrl: "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/wordpress-theme-development/SKILL.md",
         promptsUrl: "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/wordpress-theme-development/PROMPT-STARTERS.md",
         starterPrompt: "Use the wordpress-theme-development skill. Audit my WordPress theme files for TRT compliance: output escaping, sanitization, nonce + capability checks, remote CDN calls, accessibility baseline, and Plugin Territory rules."
@@ -798,6 +801,7 @@
         category: "Business",
         banner: "assets/banners/bd-business-growth-research.svg",
         desc: "Bangladesh market and competitor research, COD/RTO unit economics, Meta Ads, GA4 tracking, SEO, pricing, and practical 30/60/90-day plans for local businesses.",
+        detailsUrl: "https://github.com/zhsaikot/AI-skills-zhs/tree/main/skills/bd-business-growth-research",
         skillUrl: "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/bd-business-growth-research/SKILL.md",
         promptsUrl: "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/bd-business-growth-research/PROMPT-STARTERS.md",
         starterPrompt: "Use the bd-business-growth-research skill. Research demand and competitors for a mid-priced home-organizer brand targeting Dhaka and Chattogram. Estimate COD/RTO unit economics and propose a 30-day validation plan."
@@ -809,6 +813,7 @@
         category: "Video",
         banner: "assets/banners/youtube-video-polish.svg",
         desc: "Refines edited YouTube videos for any channel without breaking your workflow: cleaner cuts, mobile-safe captions, -14 LUFS loudness FFmpeg recipes, and subscribe outros.",
+        detailsUrl: "https://github.com/zhsaikot/AI-skills-zhs/tree/main/skills/youtube-video-polish",
         skillUrl: "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/youtube-video-polish/SKILL.md",
         promptsUrl: "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/youtube-video-polish/PROMPT-STARTERS.md",
         starterPrompt: "Use the youtube-video-polish skill. Create a minimal polish plan for my edited YouTube video covering clean cuts, mobile-safe captions, -14 LUFS audio balance, and a 5-8s branded subscribe outro without breaking my existing workflow."
@@ -849,7 +854,7 @@
         card.className = "card";
         card.dataset.category = s.category;
         card.innerHTML = `
-          <a class="banner-wrap" href="${s.skillUrl}" target="_blank" rel="noopener">
+          <a class="banner-wrap" href="${s.detailsUrl}" target="_blank" rel="noopener">
             <img class="card-banner" src="${s.banner}" alt="${s.name} banner" width="1200" height="320" loading="eager" decoding="async" />
           </a>
           <div class="card-body">
@@ -861,7 +866,7 @@
               </div>
             </div>
             <div>
-              <h3>${s.name}</h3>
+              <h3><a href="${s.detailsUrl}" target="_blank" rel="noopener" style="color:inherit;">${s.name}</a></h3>
               <div class="card-slug">${s.id}</div>
             </div>
             <p class="card-desc">${s.desc}</p>

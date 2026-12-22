@@ -1,21 +1,46 @@
 <p align="center">
-  <img src="assets/banners/repo-hero.svg" alt="AI-skills-zhs — Portable AI Skills Collection" width="100%" />
+  <img src="assets/banners/repo-hero.svg" alt="AI-skills-zhs — Open Agent Skills Collection" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Skills-5-0EA5E9?style=for-the-badge" alt="5 Skills" />
-  <img src="https://img.shields.io/badge/Antigravity-Compatible-8B5CF6?style=for-the-badge" alt="Antigravity Compatible" />
-  <img src="https://img.shields.io/badge/Gemini%20CLI-Ready-10B981?style=for-the-badge" alt="Gemini CLI Ready" />
-  <img src="https://img.shields.io/badge/OS-Windows%20%7C%20macOS%20%7C%20Linux-334155?style=for-the-badge" alt="Cross Platform" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge" alt="MIT License" /></a>
+  <a href="https://agentskills.io/specification"><img src="https://img.shields.io/badge/Standard-Agent%20Skills%20(SKILL.md)-0EA5E9?style=for-the-badge" alt="Agent Skills Standard" /></a>
+  <a href="https://github.com/zhsaikot/AI-skills-zhs/stargazers"><img src="https://img.shields.io/github/stars/zhsaikot/AI-skills-zhs?style=for-the-badge&color=F59E0B" alt="GitHub Stars" /></a>
+  <img src="https://img.shields.io/badge/Skills-5-6366F1?style=for-the-badge" alt="5 Skills" />
 </p>
 
-Custom AI Skills collection for **Google Antigravity**, **Gemini CLI**, and compatible AI coding assistants.
+<p align="center">
+  <img src="https://img.shields.io/badge/Google%20Antigravity-Ready-8B5CF6?style=flat-square" alt="Google Antigravity" />
+  <img src="https://img.shields.io/badge/Gemini%20CLI-Ready-4285F4?style=flat-square" alt="Gemini CLI" />
+  <img src="https://img.shields.io/badge/Claude%20Code-Ready-D97757?style=flat-square" alt="Claude Code" />
+  <img src="https://img.shields.io/badge/Cursor-Ready-111827?style=flat-square" alt="Cursor" />
+  <img src="https://img.shields.io/badge/GitHub%20Copilot-Ready-0969DA?style=flat-square" alt="GitHub Copilot" />
+  <img src="https://img.shields.io/badge/OpenAI%20Codex%20CLI-Ready-10A37F?style=flat-square" alt="OpenAI Codex CLI" />
+</p>
 
-যেকোনো পিসিতে এক ক্লিকে বা একটি কমান্ড দিয়ে এই স্কিলগুলো ইনস্টল করে সরাসরি ব্যবহার করা যাবে।
+<p align="center">
+  <strong>A production-grade collection of open Agent Skills (<code>SKILL.md</code>)</strong> built for real-world <strong>WordPress engineering</strong> (Elementor Pro, Gutenberg/FSE, TRT-compliant Themes), <strong>Bangladesh Business Growth Research</strong>, and <strong>YouTube Video Polishing</strong> — compatible with every major AI coding agent supporting the <a href="https://agentskills.io/specification">Agent Skills Standard</a>.
+</p>
+
+<p align="center">
+  <em>যেকোনো পিসিতে ও যেকোনো জনপ্রিয় AI কোডিং এজেন্টে এক কমান্ডে বা এক ক্লিকে ইনস্টল করে সরাসরি ব্যবহারযোগ্য ওপেন-সোর্স স্কিল লাইব্রেরি।</em>
+</p>
 
 ---
 
-## 🎨 স্কিল গ্যালারি (Visual Skills Gallery)
+## 📋 Quick Overview
+
+| Skill Name | Category | Best For | Compatible Agents |
+|---|---|---|---|
+| [**`elementor-ai-developer`**](skills/elementor-ai-developer/SKILL.md) | WordPress / Page Builder | Building, customizing, auditing & QA-ing Elementor Pro, Hello Elementor, WooCommerce & JetEngine sites | Antigravity, Gemini CLI, Claude Code, Cursor, Copilot, Codex |
+| [**`gutenberg-ai-developer`**](skills/gutenberg-ai-developer/SKILL.md) | WordPress / Block Editor | Custom blocks, Block/FSE themes, `theme.json` tokens, Interactivity API, accessibility & testing | Antigravity, Gemini CLI, Claude Code, Cursor, Copilot, Codex |
+| [**`wordpress-theme-development`**](skills/wordpress-theme-development/SKILL.md) | WordPress / Themes | Production Classic (PHP) & Block/FSE themes meeting WordPress.org TRT compliance & security standards | Antigravity, Gemini CLI, Claude Code, Cursor, Copilot, Codex |
+| [**`bd-business-growth-research`**](skills/bd-business-growth-research/SKILL.md) | Business & Growth (BD) | Market/competitor research, customer validation, Meta Ads, GA4, SEO, pricing & unit economics in Bangladesh | Antigravity, Gemini CLI, Claude Code, Cursor, Copilot, Codex |
+| [**`youtube-video-polish`**](skills/youtube-video-polish/SKILL.md) | Creator / Post-Production | Refining long-form YouTube videos & clips for any channel (cuts, captions, audio balance & branded outro) | Antigravity, Gemini CLI, Claude Code, Cursor, Copilot, Codex |
+
+---
+
+## 🎨 Visual Skills Gallery
 
 <table>
   <tr>
@@ -25,7 +50,7 @@ Custom AI Skills collection for **Google Antigravity**, **Gemini CLI**, and comp
       </a>
       <br />
       <strong><code>bd-business-growth-research</code></strong><br />
-      বাংলাদেশ-কেন্দ্রিক অনলাইন, অফলাইন, রিটেইল, ই-কমার্স ও B2B ব্যবসার মার্কেট রিসার্চ, কম্পিটিটর অ্যানালাইসিস, মেটা অ্যাডস, GA4, SEO এবং ইউনিট ইকোনমিক্স।<br />
+      Evidence-led market research, competitor analysis, Meta Ads, GA4, SEO &amp; unit economics for Bangladesh businesses.<br />
       <a href="skills/bd-business-growth-research/README.md">📖 View Details</a> &bull; <a href="skills/bd-business-growth-research/SKILL.md">⚙️ SKILL.md</a>
     </td>
     <td width="50%" valign="top">
@@ -34,7 +59,7 @@ Custom AI Skills collection for **Google Antigravity**, **Gemini CLI**, and comp
       </a>
       <br />
       <strong><code>elementor-ai-developer</code></strong><br />
-      WordPress + Elementor Pro, Hello Elementor, রেসপনসিভ CSS, WooCommerce, JetEngine, ডিজাইন টোকেন এবং QA অ্যাক্সেপ্টেন্স চেকলিস্ট।<br />
+      WordPress + Elementor Pro, Hello Elementor, responsive CSS, WooCommerce, JetEngine, design tokens &amp; QA checklists.<br />
       <a href="skills/elementor-ai-developer/README.md">📖 View Details</a> &bull; <a href="skills/elementor-ai-developer/SKILL.md">⚙️ SKILL.md</a>
     </td>
   </tr>
@@ -45,7 +70,7 @@ Custom AI Skills collection for **Google Antigravity**, **Gemini CLI**, and comp
       </a>
       <br />
       <strong><code>gutenberg-ai-developer</code></strong><br />
-      WordPress Block Editor, Full Site Editing (FSE), কাস্টম ব্লক ডেভেলপমেন্ট, <code>theme.json</code>, ইন্টারঅ্যাক্টিভিটি ও অটোমেটেড টেস্টিং।<br />
+      Native WordPress Block Editor, Full Site Editing (FSE), custom blocks, <code>theme.json</code>, Interactivity API &amp; tests.<br />
       <a href="skills/gutenberg-ai-developer/README.md">📖 View Details</a> &bull; <a href="skills/gutenberg-ai-developer/SKILL.md">⚙️ SKILL.md</a>
     </td>
     <td width="50%" valign="top">
@@ -54,7 +79,7 @@ Custom AI Skills collection for **Google Antigravity**, **Gemini CLI**, and comp
       </a>
       <br />
       <strong><code>youtube-video-polish</code></strong><br />
-      যেকোনো YouTube চ্যানেলের ভিডিও ও লং-ফর্ম ক্লিপ পলিশিং — ক্লিন কাট, ক্যাপশন, অডিও ব্যালেন্স, সাবটেল প্যাসিং ও ব্র্যান্ডেড সাবস্ক্রাইব আউট্রো।<br />
+      Channel-agnostic polish layer for YouTube videos &amp; clips — clean cuts, captions, audio loudness balance &amp; branded outro.<br />
       <a href="skills/youtube-video-polish/README.md">📖 View Details</a> &bull; <a href="skills/youtube-video-polish/SKILL.md">⚙️ SKILL.md</a>
     </td>
   </tr>
@@ -65,12 +90,12 @@ Custom AI Skills collection for **Google Antigravity**, **Gemini CLI**, and comp
       </a>
       <br />
       <strong><code>wordpress-theme-development</code></strong><br />
-      WordPress.org TRT-কমপ্লায়েন্ট প্রোডাকশন-গ্রেড ক্লাসিক (PHP) ও ব্লক/FSE থিম ডেভেলপমেন্টের ফুল স্ট্যান্ডার্ড ও চেকলিস্ট।<br />
+      WordPress.org TRT-compliant production Classic (PHP) and Block/FSE themes with strict security, i18n &amp; accessibility.<br />
       <a href="skills/wordpress-theme-development/README.md">📖 View Details</a> &bull; <a href="skills/wordpress-theme-development/SKILL.md">⚙️ SKILL.md</a>
     </td>
     <td width="50%" valign="middle" align="center">
-      <h3>➕ More Skills Coming Soon</h3>
-      <p>Clone once, pull updates anytime to keep every PC in sync.</p>
+      <h3>➕ Built to Grow</h3>
+      <p>Following the open <strong>Agent Skills Standard</strong>.<br />Clone once, pull updates anytime to stay in sync.</p>
       <code>git pull origin main</code>
     </td>
   </tr>
@@ -78,32 +103,99 @@ Custom AI Skills collection for **Google Antigravity**, **Gemini CLI**, and comp
 
 ---
 
-## 🔄 কীভাবে কাজ করে (How It Installs)
+## ✨ Example Prompts: Without Skill vs. With Skill
+
+### 1. `elementor-ai-developer`
+> **Prompt:** *"Audit my Elementor Pro homepage and rebuild the hero and pricing section to match this mockup cleanly on mobile and desktop."*
+
+| Without Skill | With `elementor-ai-developer` |
+|---|---|
+| Jumps straight into heavy custom HTML/CSS, skips environment checks, uses hardcoded px values and forgets mobile breakpoints or rollback safety. | Inspects active theme/Elementor setup first, uses native Containers &amp; Global Styles with scoped design-token CSS, preserves live site safety, and runs a responsive/performance QA checklist. |
+
+### 2. `gutenberg-ai-developer`
+> **Prompt:** *"Build a reusable testimonial grid for our WordPress block theme with filter tabs and zero front-end bloat."*
+
+| Without Skill | With `gutenberg-ai-developer` |
+|---|---|
+| Reaches for unnecessary custom React blocks, hardcodes colors outside `theme.json`, and risks invalid block errors or outdated API usage. | Checks target WP version first, prefers Core blocks &amp; patterns + `theme.json` tokens, uses the Interactivity API only where needed, and verifies editor/front-end parity &amp; accessibility. |
+
+### 3. `wordpress-theme-development`
+> **Prompt:** *"Create a starter theme ready for WordPress.org directory submission with clean template hierarchy and customizer options."*
+
+| Without Skill | With `wordpress-theme-development` |
+|---|---|
+| Misses proper escaping (`esc_html`, `esc_url`), prefixing, translation text domains, or mixes plugin-territory features into the theme. | Produces a TRT-compliant Classic or Block/FSE hierarchy with proper asset enqueuing, sanitization/escaping, nonces, `i18n`, accessibility-ready markup, and submission QA standards. |
+
+### 4. `bd-business-growth-research`
+> **Prompt:** *"Research demand and competitors for a mid-priced home-organizer brand in Dhaka and Chattogram, estimate unit economics, and plan a 30-day launch test."*
+
+| Without Skill | With `bd-business-growth-research` |
+|---|---|
+| Gives generic global marketing advice with made-up market sizes and ignores COD return rates, courier costs, or Bangladesh buying behavior. | Runs structured local market/competitor research, separates verified facts from assumptions, models BD unit economics (COGS, ads, delivery, RTO), and delivers a measurable Meta/GA4/SEO validation plan. |
+
+### 5. `youtube-video-polish`
+> **Prompt:** *"Polish our edited 22-minute YouTube video with cleaner cuts, readable mobile captions, balanced audio, and a subtle branded subscribe outro."*
+
+| Without Skill | With `youtube-video-polish` |
+|---|---|
+| Rewrites the whole editing pipeline, adds flashy meme zooms or unrelated B-roll, alters speaker pacing, or risks breaking upload automation. | Acts as a non-destructive polish layer: preserves source narrative, target duration &amp; upload pipeline while refining natural cuts, synced captions, speech loudness, and a clean 5–8s branded outro. |
+
+---
+
+## 🔄 How It Installs
 
 ```mermaid
 flowchart LR
-    A["GitHub Repo<br/>AI-skills-zhs"] --> B["git clone /<br/>Download ZIP"]
-    B --> C{"Choose Scope"}
-    C -->|Global — All Projects| D["install.bat / install.ps1<br/>or bash install.sh"]
-    C -->|Single Project| E["-Local / -Target<br/>(.agents/skills/)"]
-    D --> F["~/.gemini/config/skills/"]
-    E --> G["Project .agents/skills/"]
-    F --> H["Ready in Antigravity<br/>&amp; Gemini CLI"]
-    G --> H
+    A["GitHub Repo<br/>zhsaikot/AI-skills-zhs"] --> B{"Install Method"}
+    B -->|GitHub CLI v2.90+| C["gh skill install<br/>(Any Agent)"]
+    B -->|1-Click / Script| D["install.bat / install.ps1<br/>or bash install.sh"]
+    B -->|Manual Copy| E["Copy skills/* to<br/>agent skills folder"]
+    C --> F["Antigravity • Gemini CLI<br/>Claude Code • Cursor • Copilot • Codex"]
+    D --> F
+    E --> F
 ```
 
 ---
 
-## ⚡ দ্রুত ইনস্টলেশন (Quick Installation on Any PC)
+## ⚡ Quick Installation
 
-### ১. Windows (সবচেয়ে সহজ পদ্ধতি)
+### Option 1: GitHub CLI (`gh skill install`) — Recommended Multi-Tool Setup
 
-#### অপশন A: ১-ক্লিক ইনস্টলার
+Requires [GitHub CLI](https://cli.github.com/) (`v2.90.0+`). Replace `<skill-name>` with any of:
+`bd-business-growth-research`, `elementor-ai-developer`, `gutenberg-ai-developer`, `wordpress-theme-development`, or `youtube-video-polish`.
+
+```bash
+# Google Antigravity
+gh skill install zhsaikot/AI-skills-zhs elementor-ai-developer --agent antigravity
+
+# Gemini CLI
+gh skill install zhsaikot/AI-skills-zhs elementor-ai-developer --agent gemini-cli
+
+# Claude Code
+gh skill install zhsaikot/AI-skills-zhs elementor-ai-developer --agent claude-code
+
+# Cursor
+gh skill install zhsaikot/AI-skills-zhs elementor-ai-developer --agent cursor
+
+# GitHub Copilot
+gh skill install zhsaikot/AI-skills-zhs elementor-ai-developer --agent github-copilot
+
+# OpenAI Codex CLI
+gh skill install zhsaikot/AI-skills-zhs elementor-ai-developer --agent codex
+```
+
+> **Tip:** Add `--scope user` to install globally for all projects, or `--pin v1.0.0` to lock a specific release version.
+
+---
+
+### Option 2: Windows (1-Click or PowerShell)
+
+#### A. 1-Click Installer (`install.bat`)
 ১. এই রিপোজিটরি ক্লোন করুন অথবা ZIP ডাউনলোড করে আনজিপ করুন।
 ২. ফোল্ডারের ভেতরে থাকা **`install.bat`** ফাইলটিতে ডাবল-ক্লিক করুন।
-৩. স্বয়ংক্রিয়ভাবে সব স্কিল আপনার পিসির গ্লোবাল Antigravity কনফিগারেশনে সেট হয়ে যাবে!
+৩. স্বয়ংক্রিয়ভাবে সব স্কিল আপনার পিসির গ্লোবাল Antigravity/Gemini কনফিগারেশনে (`%USERPROFILE%\.gemini\config\skills\`) সেট হয়ে যাবে!
 
-#### অপশন B: PowerShell কমান্ড
+#### B. PowerShell
 ```powershell
 git clone https://github.com/zhsaikot/AI-skills-zhs.git
 cd AI-skills-zhs
@@ -112,9 +204,8 @@ cd AI-skills-zhs
 
 ---
 
-### ২. macOS / Linux
+### Option 3: macOS / Linux
 
-Terminal ওপেন করে রান করুন:
 ```bash
 git clone https://github.com/zhsaikot/AI-skills-zhs.git
 cd AI-skills-zhs
@@ -123,76 +214,90 @@ bash install.sh
 
 ---
 
-### ৩. স্পেসিফিক প্রজেক্টে ব্যবহার (Project-Specific / Workspace)
+### Option 4: Project-Specific Install (Workspace Scope)
 
-যদি আপনি গ্লোবাল হিসেবে ইনস্টল না করে শুধুমাত্র নির্দিষ্ট কোনো প্রজেক্ট ফোল্ডারে এই স্কিলগুলো ব্যবহার করতে চান:
+গ্লোবাল না করে শুধুমাত্র নির্দিষ্ট কোনো প্রজেক্টে ইনস্টল করতে চাইলে:
 
 - **Windows:**
   ```powershell
-  # বর্তমান ফোল্ডারে (.agents/skills এ) ইনস্টল করতে:
+  # বর্তমান ফোল্ডারে (.agents/skills/):
   .\install.ps1 -Local
 
-  # অথবা নির্দিষ্ট প্রজেক্ট পাথে ইনস্টল করতে:
+  # নির্দিষ্ট প্রজেক্ট পাথে:
   .\install.ps1 -Target "D:\path\to\your-project"
   ```
-
 - **macOS / Linux:**
   ```bash
-  # বর্তমান ফোল্ডারে:
+  # বর্তমান ফোল্ডারে (.agents/skills/):
   bash install.sh --local
 
-  # নির্দিষ্ট প্রজেক্টে:
+  # নির্দিষ্ট প্রজেক্ট পাথে:
   bash install.sh --target /path/to/your-project
   ```
 
 ---
 
-### ৪. ম্যানুয়াল পদ্ধতি (Manual Copy)
+### Option 5: Manual Copy
 
-কোনো স্ক্রিপ্ট রান না করে ম্যানুয়ালি ব্যবহার করতে চাইলে:
+Copy any folder from `skills/` directly into your agent's skills directory:
 
-- **Global Use (পিসির সব প্রজেক্টের জন্য):**
-  - **Windows:** `skills/` ফোল্ডারের ভেতরের সব ফোল্ডার কপি করে `%USERPROFILE%\.gemini\config\skills\` এ পেস্ট করুন।
-  - **macOS/Linux:** `skills/` এর ভেতরের সব ফোল্ডার কপি করে `~/.gemini/config/skills/` এ পেস্ট করুন।
-- **Project Use (নির্দিষ্ট একটি প্রজেক্টের জন্য):**
-  - আপনার প্রজেক্টের রুটে `.agents/skills/` ফোল্ডার বানিয়ে সেখানে পছন্দের স্কিল ফোল্ডারটি পেস্ট করুন।
+| Agent / Tool | Project-Local Path | Global User Path |
+|---|---|---|
+| **Google Antigravity** | `.agents/skills/` | `~/.gemini/config/skills/` |
+| **Gemini CLI** | `.gemini/skills/` | Check active Gemini CLI global skills path |
+| **Claude Code** | `.claude/skills/` | `~/.claude/skills/` |
+| **Cursor** | `.cursor/skills/` | `~/.cursor/skills/` |
+| **OpenAI Codex CLI** | `.agents/skills/` | `~/.agents/skills/` |
+| **GitHub Copilot** | `.github/skills/` | `~/.copilot/skills/` |
 
 ---
 
-## 📁 রিপোজিটরি স্ট্রাকচার (Repository Structure)
+### 🔒 Security & Transparency
+
+The included installer scripts (`install.bat`, `install.ps1`, `install.sh`) and sync helper (`scripts/sync-skills.ps1`) **only copy local Markdown and reference files** inside this repository to your local skills directory. They make **zero network calls**, collect **no telemetry or personal data**, and do not modify credentials, API keys, or unrelated system files. Always feel free to inspect the scripts before running them.
+
+---
+
+## 📁 Repository Structure
 
 ```text
 AI-skills-zhs/
 ├── assets/
-│   └── banners/                 # SVG hero banner & per-skill visual banners
-│       ├── repo-hero.svg
-│       ├── bd-business-growth-research.svg
-│       ├── elementor-ai-developer.svg
-│       ├── gutenberg-ai-developer.svg
-│       ├── youtube-video-polish.svg
-│       └── wordpress-theme-development.svg
+│   └── banners/                 # SVG hero banner, per-skill banners & 1280x640 social-preview.png
 ├── .agents/
-│   └── skills/                  # প্রজেক্ট সরাসরি ওপেন করলেই Antigravity অটো-ডিটেক্ট করবে
-│       ├── bd-business-growth-research/
-│       ├── elementor-ai-developer/
-│       ├── gutenberg-ai-developer/
-│       ├── youtube-video-polish/
-│       └── wordpress-theme-development/
-├── skills/                      # সোর্স স্কিল লাইব্রেরি (installers এখান থেকে কপি করে)
+│   └── skills/                  # Mirror of skills/ for zero-setup workspace auto-discovery
+├── skills/                      # Source of truth (Agent Skills Standard: SKILL.md)
 │   ├── bd-business-growth-research/
 │   ├── elementor-ai-developer/
 │   ├── gutenberg-ai-developer/
-│   ├── youtube-video-polish/
-│   └── wordpress-theme-development/
-├── install.bat                  # উইন্ডোজের জন্য ডাবল-ক্লিক ইনস্টলার
-├── install.ps1                  # উইন্ডোজ PowerShell ইনস্টলার স্ক্রিপ্ট
-├── install.sh                   # ম্যাক/লিনাক্স Bash ইনস্টলার স্ক্রিপ্ট
-└── README.md                    # গাইড ও ডকুমেন্টেশন
+│   ├── wordpress-theme-development/
+│   └── youtube-video-polish/
+├── scripts/
+│   └── sync-skills.ps1          # Keeps .agents/skills/ synced with skills/ (supports -CheckOnly)
+├── install.bat                  # Windows 1-click installer
+├── install.ps1                  # Windows PowerShell installer
+├── install.sh                   # macOS / Linux Bash installer
+├── CHANGELOG.md                 # Release history (v1.0.0)
+├── CONTRIBUTING.md              # Contribution guidelines & SKILL.md standard
+├── LICENSE                      # MIT License
+└── README.md                    # Documentation & visual gallery
 ```
 
 ---
 
-## 🔍 কীভাবে চেক করবেন স্কিলগুলো কাজ করছে কিনা?
+## 🔍 Verify Installation
 
-Antigravity বা Gemini CLI চালুর পর এজেন্টকে জিজ্ঞেস করুন:
-- `List my available skills` অথবা সরাসরি স্কিলের প্রাসঙ্গিক কাজ করতে বললে এজেন্ট অটোমেটিক এই স্কিলগুলো লোড করে কাজ সম্পন্ন করবে।
+After installing, start a new session in your AI agent and ask:
+- `List my available skills`
+- Or invoke a skill directly (e.g., `/elementor-ai-developer`, `/gutenberg-ai-developer`, or describe a matching task so the agent triggers it automatically via `SKILL.md` frontmatter).
+
+---
+
+## 👤 Author & Community
+
+Created and maintained by **MD. Ziaul Hasan** — [www.mdziaulhasan.com](https://www.mdziaulhasan.com)
+
+- ⭐ If these skills save you time, please consider **starring the repository**.
+- 🐛 Found a rough edge or want a new skill? Open a [GitHub Issue](https://github.com/zhsaikot/AI-skills-zhs/issues).
+- 🤝 Contributions are welcome — read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a PR.
+- 📄 Released under the [MIT License](LICENSE). See [CHANGELOG.md](CHANGELOG.md) for release notes.

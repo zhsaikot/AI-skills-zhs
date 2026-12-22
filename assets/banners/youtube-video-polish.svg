@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="youtube-video-polish — YouTube Video Polish Skill">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A0B14"/>
+      <stop offset="52%" stop-color="#251029"/>
+      <stop offset="100%" stop-color="#1E142E"/>
+    </linearGradient>
+    <radialGradient id="glowRed" cx="84%" cy="32%" r="45%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#EF4444" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowAmber" cx="18%" cy="80%" r="40%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#FCA5A5" stroke-width="0.6" stroke-opacity="0.08"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glowRed)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glowAmber)"/>
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="19" fill="none" stroke="#EF4444" stroke-opacity="0.45" stroke-width="2"/>
+
+  <g transform="translate(68, 52)">
+    <rect x="0" y="0" width="256" height="30" rx="15" fill="#EF4444" fill-opacity="0.18" stroke="#F87171" stroke-opacity="0.55"/>
+    <circle cx="17" cy="15" r="4" fill="#F87171"/>
+    <text x="30" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.9" fill="#FECACA">YOUTUBE POST-PRODUCTION</text>
+
+    <text x="0" y="84" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="44" font-weight="800" letter-spacing="-1" fill="#FFFFFF">YouTube Video Polish</text>
+    <text x="0" y="122" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" fill="#FEE2E2">
+      Reusable polish layer for any YouTube channel &#8212; preserve workflow, elevate quality
+    </text>
+    <text x="0" y="148" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" fill="#FCD34D">
+      Clean cuts, readable captions, audio loudness balance, subtle pacing &amp; branded outro.
+    </text>
+
+    <g transform="translate(0, 178)">
+      <rect x="0" y="0" width="122" height="30" rx="8" fill="#450A0A" stroke="#EF4444" stroke-opacity="0.6"/>
+      <text x="16" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#FEF2F2">Any Channel</text>
+
+      <rect x="134" y="0" width="102" height="30" rx="8" fill="#450A0A" stroke="#EF4444" stroke-opacity="0.6"/>
+      <text x="152" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#FEF2F2">Captions</text>
+
+      <rect x="248" y="0" width="126" height="30" rx="8" fill="#450A0A" stroke="#EF4444" stroke-opacity="0.6"/>
+      <text x="264" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#FEF2F2">Audio Balance</text>
+
+      <rect x="386" y="0" width="118" height="30" rx="8" fill="#450A0A" stroke="#EF4444" stroke-opacity="0.6"/>
+      <text x="404" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#FEF2F2">Clean Cuts</text>
+
+      <rect x="516" y="0" width="126" height="30" rx="8" fill="#450A0A" stroke="#EF4444" stroke-opacity="0.6"/>
+      <text x="531" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#FEF2F2">Branded Outro</text>
+    </g>
+  </g>
+
+  <!-- Right Graphic: YouTube Player + Timeline + Waveform Card -->
+  <g transform="translate(892, 54)">
+    <rect x="0" y="0" width="240" height="212" rx="22" fill="#180C1C" fill-opacity="0.92" stroke="#F87171" stroke-opacity="0.45" stroke-width="1.5"/>
+
+    <!-- Video Preview Frame -->
+    <rect x="22" y="22" width="196" height="106" rx="12" fill="#0F0714" stroke="#F59E0B" stroke-opacity="0.4"/>
+    <!-- YouTube-style rounded play button -->
+    <rect x="86" y="46" width="68" height="46" rx="12" fill="#EF4444"/>
+    <polygon points="113,58 113,80 133,69" fill="#FFFFFF"/>
+    <!-- Caption bar -->
+    <rect x="56" y="106" width="128" height="11" rx="5.5" fill="#FFFFFF" fill-opacity="0.9"/>
+
+    <!-- Timeline Tracks -->
+    <rect x="22" y="142" width="76" height="16" rx="5" fill="#8B5CF6" fill-opacity="0.68"/>
+    <rect x="104" y="142" width="60" height="16" rx="5" fill="#F59E0B" fill-opacity="0.72"/>
+    <rect x="170" y="142" width="48" height="16" rx="5" fill="#EF4444" fill-opacity="0.82"/>
+
+    <!-- Audio Waveform -->
+    <rect x="26" y="170" width="6" height="14" rx="3" fill="#34D399"/>
+    <rect x="38" y="166" width="6" height="22" rx="3" fill="#34D399"/>
+    <rect x="50" y="172" width="6" height="10" rx="3" fill="#34D399"/>
+    <rect x="62" y="165" width="6" height="24" rx="3" fill="#34D399"/>
+    <rect x="74" y="169" width="6" height="16" rx="3" fill="#34D399"/>
+    <rect x="86" y="166" width="6" height="22" rx="3" fill="#34D399"/>
+    <rect x="98" y="171" width="6" height="12" rx="3" fill="#34D399"/>
+    <rect x="110" y="167" width="6" height="20" rx="3" fill="#34D399"/>
+    <rect x="122" y="164" width="6" height="26" rx="3" fill="#34D399"/>
+    <rect x="134" y="170" width="6" height="14" rx="3" fill="#34D399"/>
+    <rect x="146" y="166" width="6" height="22" rx="3" fill="#34D399"/>
+    <rect x="158" y="172" width="6" height="10" rx="3" fill="#34D399"/>
+    <rect x="170" y="168" width="6" height="18" rx="3" fill="#FBBF24"/>
+    <rect x="182" y="166" width="6" height="22" rx="3" fill="#FBBF24"/>
+    <rect x="194" y="171" width="6" height="12" rx="3" fill="#FBBF24"/>
+    <rect x="206" y="173" width="6" height="8" rx="3" fill="#FBBF24"/>
+
+    <!-- Playhead -->
+    <line x1="118" y1="136" x2="118" y2="194" stroke="#FDE68A" stroke-width="2"/>
+  </g>
+</svg>

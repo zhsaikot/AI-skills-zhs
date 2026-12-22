@@ -49,13 +49,13 @@ Custom AI Skills collection for **Google Antigravity**, **Gemini CLI**, and comp
       <a href="skills/gutenberg-ai-developer/README.md">📖 View Details</a> &bull; <a href="skills/gutenberg-ai-developer/SKILL.md">⚙️ SKILL.md</a>
     </td>
     <td width="50%" valign="top">
-      <a href="skills/whatifverse-video-polish/README.md">
-        <img src="assets/banners/whatifverse-video-polish.svg" alt="What If Verse Video Polish" width="100%" />
+      <a href="skills/youtube-video-polish/README.md">
+        <img src="assets/banners/youtube-video-polish.svg" alt="YouTube Video Polish Skill" width="100%" />
       </a>
       <br />
-      <strong><code>whatifverse-video-polish</code></strong><br />
-      <a href="https://www.youtube.com/@WhatIfVerseCosmos">@WhatIfVerseCosmos</a> চ্যানেলের ২০–৩০ মিনিটের লং-ফর্ম ভিডিও ক্লিপ পলিশিং, ক্যাপশন, অডিও ব্যালেন্স ও ব্র্যান্ডেড আউট্রো।<br />
-      <a href="skills/whatifverse-video-polish/README.md">📖 View Details</a> &bull; <a href="skills/whatifverse-video-polish/SKILL.md">⚙️ SKILL.md</a>
+      <strong><code>youtube-video-polish</code></strong><br />
+      যেকোনো YouTube চ্যানেলের ভিডিও ও লং-ফর্ম ক্লিপ পলিশিং — ক্লিন কাট, ক্যাপশন, অডিও ব্যালেন্স, সাবটেল প্যাসিং ও ব্র্যান্ডেড সাবস্ক্রাইব আউট্রো।<br />
+      <a href="skills/youtube-video-polish/README.md">📖 View Details</a> &bull; <a href="skills/youtube-video-polish/SKILL.md">⚙️ SKILL.md</a>
     </td>
   </tr>
   <tr>
@@ -169,20 +169,20 @@ AI-skills-zhs/
 │       ├── bd-business-growth-research.svg
 │       ├── elementor-ai-developer.svg
 │       ├── gutenberg-ai-developer.svg
-│       ├── whatifverse-video-polish.svg
+│       ├── youtube-video-polish.svg
 │       └── wordpress-theme-development.svg
 ├── .agents/
 │   └── skills/                  # প্রজেক্ট সরাসরি ওপেন করলেই Antigravity অটো-ডিটেক্ট করবে
 │       ├── bd-business-growth-research/
 │       ├── elementor-ai-developer/
 │       ├── gutenberg-ai-developer/
-│       ├── whatifverse-video-polish/
+│       ├── youtube-video-polish/
 │       └── wordpress-theme-development/
 ├── skills/                      # সোর্স স্কিল লাইব্রেরি (installers এখান থেকে কপি করে)
 │   ├── bd-business-growth-research/
 │   ├── elementor-ai-developer/
 │   ├── gutenberg-ai-developer/
-│   ├── whatifverse-video-polish/
+│   ├── youtube-video-polish/
 │   └── wordpress-theme-development/
 ├── install.bat                  # উইন্ডোজের জন্য ডাবল-ক্লিক ইনস্টলার
 ├── install.ps1                  # উইন্ডোজ PowerShell ইনস্টলার স্ক্রিপ্ট

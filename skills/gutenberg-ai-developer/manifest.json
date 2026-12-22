@@ -1,0 +1,10 @@
+{
+  "name": "gutenberg-ai-developer",
+  "display_name": "Gutenberg AI Developer",
+  "version": "1.0.0",
+  "created": "2026-12-22",
+  "skill_file": "SKILL.md",
+  "reference_count": 7,
+  "example_count": 2,
+  "portable_format": "Agent Skills"
+}

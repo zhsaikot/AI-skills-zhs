@@ -123,6 +123,8 @@ def load_theme(theme_ref: str | dict[str, Any], project_dir: Path) -> tuple[dict
 
     raw = json.loads(path.read_text(encoding="utf-8-sig"))
     merged = {**THEME_DEFAULTS, **raw}
+    if "name" not in raw:
+        merged["name"] = theme_id.replace("-", " ").title()
     errs = validate_theme(merged, theme_id)
     if errs:
         raise ValueError("; ".join(errs))

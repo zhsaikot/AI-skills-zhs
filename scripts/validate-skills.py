@@ -134,8 +134,11 @@ def validate_sync():
 
     def list_rel(root):
         out = set()
-        for dirpath, _, files in os.walk(root):
+        for dirpath, dirnames, files in os.walk(root):
+            dirnames[:] = [d for d in dirnames if d != "__pycache__"]
             for fn in files:
+                if fn.endswith((".pyc", ".pyo")):
+                    continue
                 full = os.path.join(dirpath, fn)
                 out.add(os.path.relpath(full, root).replace("\\", "/"))
         return out

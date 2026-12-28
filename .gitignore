@@ -1,0 +1,19 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Editor dependencies & build outputs
+node_modules/
+dist/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+
+# Local ZHS Reel Studio personal memory & temporary renders
+.cache/
+*.speech.wav

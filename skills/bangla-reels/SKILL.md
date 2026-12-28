@@ -1,25 +1,44 @@
 ---
 name: bangla-reels
-description: Edit Bengali tech reels and YouTube Shorts from local footage, create Bangla word captions, clean narration, grade HDR screens, or revise a saved reel design. Use for Bangla or Banglish requests such as reel edit koro, আগের স্টাইলে বানাও, or caption design বদলাও.
+description: Edit Bengali tech reels and YouTube Shorts with ZHS Reel Studio v2 (1080x1920 vertical, Bangla word captions, 15 animated motion-graphics components, 10 themes, HDR-to-SDR grading, audio ducking, QC report, and React live visual editor). Use for Bangla or Banglish requests such as reel edit koro, আগের স্টাইলে বানাও, or caption design বদলাও.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   author: "MD. Ziaul Hasan"
-  domain: "Bengali Tech Reels & Shorts Post-Production"
+  domain: "ZHS Reel Studio — Bengali Tech Reels & Shorts"
 ---
 
-# Bangla Reels
+# ZHS Reel Studio (Bangla Reels v2)
 
-Respond in concise conversational Bengali unless requested otherwise. Work in a writable project folder. Locate this skill from the loaded SKILL.md. Resolve scripts and bundled themes relative to it. Use Python 3.10+ and FFmpeg with libass, zscale and libx264. On this Windows computer try python3 first. The script also detects OmniGet's ffmpeg.exe and ffprobe.exe.
+Respond in concise conversational Bengali unless requested otherwise. Always preserve original footage and work in a dedicated per-video job folder. Use **Mint** as the default theme unless changed by creator memory or user request.
 
-## New reel
+## Quick Commands (`scripts/zhs_reel.py`)
 
-1. Identify the selected source. Preserve it. Inspect rotation, transfer, streams and runtime using ffprobe. Watch the footage and listen to the full narration using available media tools. For a local audio copy use `ffmpeg -n -i input.mp4 -vn -ac 1 -ar 16000 speech.wav`. If direct listening is unavailable use an available local Bengali ASR with word timestamps, e.g. `whisper speech.wav --language bn --task transcribe --word_timestamps True --output_format json` when installed and configured. Avoid sending media to new external services without permission. If neither listening nor transcription is available, request a timed transcript and continue visual prep. Never fabricate words.
-2. Find pauses with `ffmpeg -i input.mp4 -vn -af silencedetect=n=-36dB:d=0.16 -f null -`. Treat these as candidates. Remove false starts, duplicate takes, dead air and distracting background speech. Keep consonants and natural breathing room. Lead with proof of the result under the strongest genuine statement. Tighten without changing meaning. Aim for 20–45 seconds when appropriate. Use 1.05–1.12 punch-ins selectively and normal framing between. Keep screen text and faces visible. For off-center or landscape subjects adapt crop coordinates in a project-local copy of the script or prepare a reframed source first.
-3. Copy project.json into the job folder. Replace ALL sample content. Read references/editing.md for timing, themes, rendering and revisions. Manually proofread spoken Bengali, preserve colloquial wording and natural English tech terms. Cross-check model names against screen and user corrections. For the Mile & Monsoon example the name is GPT-6.3 Astra. Never carry it into unrelated projects.
-4. Use brief contextual callouts for features, comparisons, steps and numbers. Keep cards away from faces, device UI and captions. Use clean short original or licensed cues and an instrumental bed if available. Inspect sound assets, trim leading silence, keep music under narration. If missing, render voice-only and disclose omissions. Add original music through an available authorized generator when requested. No mandatory third-party APIs.
-5. Render a short representative preview first when testing a design. Then finish the full export unless preview only was requested. Inspect review.jpg and full-size frames, listen through joins and ending, verify spelling, timing, face clearance, color, audio and duration. Correct issues and rerender in a new directory. Deliver links to the MP4, Bengali SRT and editable project. Mention uncertain words, missing assets or checks honestly. Never publish automatically.
+```bash
+python3 scripts/zhs_reel.py doctor
+python3 scripts/zhs_reel.py themes
+python3 scripts/zhs_reel.py analyze input.mp4 --out edl.json [--transcribe]
+python3 scripts/zhs_reel.py validate project.json
+python3 scripts/zhs_reel.py migrate project-v1.json project-v2.json
+python3 scripts/zhs_reel.py render project.json export-v01 [--resume] [--gpu] [--before-after]
+python3 scripts/zhs_reel.py memory
+```
 
-## Design requests
+Legacy v1 fallback remains preserved at `scripts/reel.py` for full backward compatibility.
 
-For design-only changes read references/editing.md. Reuse the existing project timeline, retaining cuts, sound and wording unless the user changes them. For a thumbnail request use an actual frame and any supplied portrait as references, preserve likeness, use one compact Bengali hook and matching accent, and keep thumbnail separate from the video.
+## Core Workflow
+
+1. **Diagnostics & Analysis**: Run `doctor` if environment status is unknown. Inspect source streams, detect silences, transcribe Bengali word timestamps lazily via Faster-Whisper + Silero VAD, flag fillers/bad takes, and generate a reviewable `edl.json`. Never fabricate words or alter meaning.
+2. **Editorial Cut**: Lead with the strongest genuine hook. Tighten dead air and retakes with frame-accurate cuts (`round((out-in)*fps)/fps`) and selective `1.05–1.12` punch-ins while preserving lip sync and screen details.
+3. **Design & Graphics**: Apply one of the 10 modular themes (`mint` default) from `themes/`. Render accurate Bengali word-by-word captions (`assets/fonts/Hind.ttf`, real FreeType measurement, platform safe zones) and select restrained components from the 15 motion-graphics templates based on spoken content.
+4. **Color, Audio & QC**: Detect SDR/HDR/HLG/PQ automatically, apply adaptive `zscale` + `mobius` tone-mapping to protect monitor highlights, clean voice audio with `highpass` + `afftdn` + `loudnorm`, duck optional music bed, export `reel.mp4`, `captions.srt`, `captions.json`, `titles.ass`, portable `timeline.json`, `review.jpg`, and `qc_report.json`.
+5. **Revisions & Memory**: Never overwrite previous theme/project versions; create sibling version files (`v02`, etc.). Store approved personal preferences only in local `~/.zhs-reel-studio/memory.json` (never commit personal media or credentials).
+
+## References
+
+- `references/editing.md` — v1/v2 project format and revision rules
+- `references/roadmap.md` — technical audit, fixed bugs, and phased roadmap
+- `references/components.md` — all 15 motion-graphics components
+- `references/color-audio.md` — color science, HDR tone mapping, and audio targets
+- `references/remotion-evaluation.md` — Remotion vs FFmpeg licensing/dependency decision
+- `references/troubleshooting.md` — Windows-first setup, venv, GPU fallback, and diagnostics

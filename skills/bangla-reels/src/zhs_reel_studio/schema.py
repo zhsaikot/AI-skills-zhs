@@ -1,0 +1,175 @@
+"""Project JSON validation (v1 backward-compatible & v2 modular schema) and migrations."""
+
+from __future__ import annotations
+
+import copy
+from typing import Any
+
+SUPPORTED_SCHEMA_VERSIONS = (1, 2)
+
+PLATFORM_SAFE_ZONES: dict[str, dict[str, int]] = {
+    "reels": {"top": 130, "bottom": 340, "left": 56, "right": 140},
+    "shorts": {"top": 140, "bottom": 360, "left": 56, "right": 150},
+    "tiktok": {"top": 140, "bottom": 380, "left": 56, "right": 160},
+    "clean": {"top": 64, "bottom": 80, "left": 48, "right": 48},
+}
+
+VALID_GRAPHICS_TYPES = {
+    "HookTitle",
+    "FeatureCard",
+    "StatCounter",
+    "ComparisonCard",
+    "StepIndicator",
+    "TechLogoReveal",
+    "PriceTag",
+    "CodeBlock",
+    "ScreenHighlight",
+    "AnimatedArrow",
+    "ProgressBar",
+    "BeforeAfter",
+    "WarningCard",
+    "SocialCTA",
+    "EndCard",
+}
+
+
+def detect_schema_version(project: dict[str, Any]) -> int:
+    ver = project.get("schemaVersion")
+    if ver in SUPPORTED_SCHEMA_VERSIONS:
+        return int(ver)
+    return 1
+
+
+def migrate_v1_to_v2(project: dict[str, Any]) -> dict[str, Any]:
+    """Migrate a v1 bangla-reels project.json losslessly to v2 ZHS Reel Studio format."""
+    if detect_schema_version(project) >= 2:
+        return copy.deepcopy(project)
+
+    v2 = copy.deepcopy(project)
+    v2["schemaVersion"] = 2
+    v2.setdefault("meta", {"title": "Untitled Reel", "platform": "reels", "version": "v01"})
+    v2.setdefault("safeZone", v2["meta"].get("platform", "reels"))
+    v2.setdefault("keywords", [])
+    v2.setdefault("vocabulary", {})
+    v2.setdefault("color", {"mode": v2.get("hdr", "auto"), "sceneAdaptive": True})
+    v2.setdefault(
+        "audio",
+        {
+            "targetLufs": -15.0,
+            "truePeak": -2.0,
+            "denoise": 8,
+            "ducking": True,
+            "duckDb": -7.0,
+            "preferGpu": False,
+        },
+    )
+
+    graphics = list(v2.get("graphics", []))
+    for row in v2.get("cards", []):
+        if isinstance(row, list) and len(row) == 4:
+            a, b, tag, title = row
+            graphics.append({"type": "FeatureCard", "start": a, "end": b, "tag": tag, "title": title})
+    v2["graphics"] = graphics
+    v2.setdefault("broll", [])
+    return v2
+
+
+def validate_project(project: dict[str, Any], duration_limit: float | None = None) -> list[str]:
+    """Validate v1 or v2 project dictionary and return human-readable error strings."""
+    errors: list[str] = []
+    if not isinstance(project, dict):
+        return ["Project must be a JSON object."]
+
+    for required in ("source", "theme", "fps", "clips"):
+        if required not in project:
+            errors.append(f"Missing required project field '{required}'.")
+
+    fps = project.get("fps")
+    if fps not in (30, 60):
+        errors.append(f"'fps' must be 30 or 60, got {fps!r}.")
+
+    hdr = project.get("hdr", "auto")
+    if hdr not in ("auto", True, False):
+        errors.append(f"'hdr' must be 'auto', true, or false, got {hdr!r}.")
+
+    clips = project.get("clips", [])
+    if not isinstance(clips, list) or not clips:
+        errors.append("'clips' must be a non-empty list.")
+        total_duration = 0.0
+    else:
+        total_duration = 0.0
+        for idx, clip in enumerate(clips):
+            if not isinstance(clip, dict) or "in" not in clip or "out" not in clip:
+                errors.append(f"Clip #{idx + 1} must be an object with 'in' and 'out'.")
+                continue
+            a = float(clip["in"])
+            b = float(clip["out"])
+            v = float(clip.get("visual", a))
+            z = float(clip.get("zoom", 1.0))
+            if a < 0 or v < 0 or b <= a:
+                errors.append(f"Clip #{idx + 1} has invalid range in={a}, out={b}, visual={v}.")
+            if not (1.0 <= z <= 1.5):
+                errors.append(f"Clip #{idx + 1} zoom={z} must be between 1.0 and 1.5.")
+            if fps in (30, 60):
+                frames = round((b - a) * fps)
+                if frames < 3:
+                    errors.append(f"Clip #{idx + 1} is shorter than 3 frames ({frames}).")
+                total_duration += frames / fps
+
+    max_end = (duration_limit if duration_limit is not None else total_duration) + 0.05
+
+    captions = project.get("captions", [])
+    if not isinstance(captions, list):
+        errors.append("'captions' must be a list.")
+    else:
+        prev = 0.0
+        for idx, row in enumerate(captions, 1):
+            if not isinstance(row, list) or len(row) < 3 or len(row) % 2 == 0:
+                errors.append(f"Caption #{idx} must be [start, end, word1, t2, word2, ...].")
+                continue
+            a, b = float(row[0]), float(row[1])
+            if not (prev <= a < b <= max_end):
+                errors.append(f"Caption #{idx} invalid timing ({a}..{b}, prev={prev}, max={max_end:.2f}).")
+            words = row[2::2]
+            times = [a, *[float(x) for x in row[3::2]], b]
+            if not all(isinstance(w, str) and w.strip() for w in words):
+                errors.append(f"Caption #{idx} contains empty or non-string word.")
+            if not all(x < y for x, y in zip(times, times[1:])):
+                errors.append(f"Caption #{idx} word timestamps must strictly increase.")
+            prev = b
+
+    cards = project.get("cards", [])
+    if not isinstance(cards, list):
+        errors.append("'cards' must be a list.")
+    else:
+        prev = 0.0
+        for idx, row in enumerate(cards, 1):
+            if not isinstance(row, list) or len(row) != 4:
+                errors.append(f"Card #{idx} must be [start, end, TAG, title].")
+                continue
+            a, b = float(row[0]), float(row[1])
+            if not (prev <= a < b <= max_end):
+                errors.append(f"Card #{idx} invalid or overlapping timing ({a}..{b}, prev={prev}, max={max_end:.2f}).")
+            prev = b
+
+    graphics = project.get("graphics", [])
+    if not isinstance(graphics, list):
+        errors.append("'graphics' must be a list.")
+    else:
+        for idx, item in enumerate(graphics, 1):
+            if not isinstance(item, dict):
+                errors.append(f"Graphic #{idx} must be an object.")
+                continue
+            gtype = item.get("type")
+            if gtype not in VALID_GRAPHICS_TYPES:
+                errors.append(f"Graphic #{idx} unknown type '{gtype}'.")
+            a = float(item.get("start", -1))
+            b = float(item.get("end", -1))
+            if not (0.0 <= a < b <= max_end):
+                errors.append(f"Graphic #{idx} ({gtype}) invalid timing ({a}..{b}, max={max_end:.2f}).")
+
+    safe_zone = project.get("safeZone", "reels")
+    if safe_zone not in PLATFORM_SAFE_ZONES:
+        errors.append(f"Unknown safeZone '{safe_zone}'. Valid: {', '.join(sorted(PLATFORM_SAFE_ZONES))}.")
+
+    return errors

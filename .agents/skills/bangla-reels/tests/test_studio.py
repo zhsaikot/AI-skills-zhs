@@ -1,0 +1,191 @@
+"""Automated regression and real FFmpeg rendering tests for ZHS Reel Studio v2."""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SKILL_ROOT = Path(__file__).resolve().parents[1]
+SRC_DIR = SKILL_ROOT / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from zhs_reel_studio.analysis import detect_fillers_and_repeats, generate_edl, score_hook_candidates
+from zhs_reel_studio.env import doctor, find_binary, run_ffmpeg
+from zhs_reel_studio.fonts import fit_caption_size, measure_text_width
+from zhs_reel_studio.graphics import build_ass_and_srt, select_component_for_text
+from zhs_reel_studio.memory import load_memory, save_memory
+from zhs_reel_studio.paths import rewrite_project_paths
+from zhs_reel_studio.renderer import render_project
+from zhs_reel_studio.schema import VALID_GRAPHICS_TYPES, migrate_v1_to_v2, validate_project
+from zhs_reel_studio.themes import list_themes, load_theme, validate_theme
+
+
+class TestZhsReelStudio(unittest.TestCase):
+    def test_ten_themes_all_valid(self) -> None:
+        themes = list_themes()
+        ids = {t["id"] for t in themes}
+        self.assertGreaterEqual(len(themes), 10)
+        for required in (
+            "zhs-signature", "mint", "sunset", "midnight", "apple-minimal",
+            "cyber-purple", "glass-pro", "editorial", "cinematic", "creator-pop",
+        ):
+            self.assertIn(required, ids)
+            loaded, _ = load_theme(required, SKILL_ROOT)
+            self.assertEqual(validate_theme(loaded, required), [])
+
+    def test_v1_project_validation_and_migration(self) -> None:
+        v1 = json.loads((SKILL_ROOT / "project.json").read_text(encoding="utf-8-sig"))
+        self.assertEqual(validate_project(v1), [])
+        v2 = migrate_v1_to_v2(v1)
+        self.assertEqual(v2["schemaVersion"], 2)
+        self.assertEqual(validate_project(v2), [])
+        self.assertEqual(len(v2["graphics"]), len(v1["cards"]))
+
+    def test_portable_path_rewriting(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            job = Path(tmp) / "job"
+            out = job / "export-v01"
+            job.mkdir()
+            out.mkdir()
+            proj = {"source": "input.mp4", "music": "bed.wav", "theme": "custom.json", "clips": []}
+            rewritten = rewrite_project_paths(proj, job, out)
+            self.assertEqual(rewritten["source"], "../input.mp4")
+            self.assertEqual(rewritten["music"], "../bed.wav")
+            self.assertEqual(rewritten["theme"], "../custom.json")
+
+    def test_bengali_font_measurement(self) -> None:
+        w = measure_text_width("সম্পূর্ণ বাংলা টেক রিল", "Hind Siliguri", 88)
+        self.assertGreater(w, 100.0)
+        sz, panel_w = fit_caption_size("GPT-6.3 Astra দিয়ে আজকে একটি সম্পূর্ণ গেম বানালাম!", "Hind Siliguri", 89, max_width=800)
+        self.assertLessEqual(sz, 89)
+        self.assertGreaterEqual(sz, 44)
+        self.assertLessEqual(panel_w, 900)
+
+    def test_all_15_graphics_components_generate_ass(self) -> None:
+        theme, _ = load_theme("mint", SKILL_ROOT)
+        graphics = []
+        for idx, gtype in enumerate(sorted(VALID_GRAPHICS_TYPES)):
+            graphics.append({"type": gtype, "start": float(idx), "end": float(idx) + 0.8, "tag": "TEST", "title": "বাংলা কার্ড"})
+        project = {
+            "schemaVersion": 2,
+            "source": "input.mp4",
+            "theme": "mint",
+            "fps": 30,
+            "safeZone": "reels",
+            "keywords": ["বাংলা"],
+            "vocabulary": {"ai": "AI"},
+            "clips": [{"in": 0, "out": 15}],
+            "captions": [[0.0, 2.0, "বাংলা", 0.7, "ai", 1.3, "রিল"]],
+            "cards": [],
+            "graphics": graphics,
+        }
+        ass, srt, meta = build_ass_and_srt(project, theme, 15.0)
+        self.assertIn("Dialogue:", ass)
+        self.assertIn("বাংলা AI রিল", srt)
+        self.assertEqual(meta["graphicsCount"], 15)
+
+    def test_analysis_helpers(self) -> None:
+        segs = [
+            {"start": 0.0, "end": 2.5, "text": "আজকে AI দিয়ে একটা নতুন গেম বানাইলাম!", "words": [{"word": "উম", "start": 0.1, "end": 0.3}]},
+            {"start": 3.0, "end": 5.0, "text": "আজকে AI দিয়ে একটা নতুন গেম বানাইলাম!", "words": []},
+        ]
+        issues = detect_fillers_and_repeats(segs)
+        self.assertEqual(len(issues["fillers"]), 1)
+        self.assertEqual(len(issues["possible_bad_takes"]), 1)
+        hooks = score_hook_candidates(segs, top_k=1)
+        self.assertGreater(hooks[0]["score"], 0)
+        self.assertEqual(select_component_for_text("এটার দাম মাত্র ৫০০ টাকা"), "PriceTag")
+        self.assertEqual(select_component_for_text("সাবধান এই ভুল করবেন না"), "WarningCard")
+
+    def test_creator_memory_isolated_path(self) -> None:
+        import os
+
+        with tempfile.TemporaryDirectory() as tmp:
+            mem_file = Path(tmp) / "memory.json"
+            old = os.environ.get("ZHS_REEL_MEMORY_PATH")
+            os.environ["ZHS_REEL_MEMORY_PATH"] = str(mem_file)
+            try:
+                save_memory({"default_theme": "zhs-signature", "branding": {"handle": "@zhs"}})
+                loaded = load_memory()
+                self.assertEqual(loaded["default_theme"], "zhs-signature")
+                self.assertEqual(loaded["branding"]["handle"], "@zhs")
+            finally:
+                if old is None:
+                    os.environ.pop("ZHS_REEL_MEMORY_PATH", None)
+                else:
+                    os.environ["ZHS_REEL_MEMORY_PATH"] = old
+
+    @unittest.skipUnless(find_binary("ffmpeg") and find_binary("ffprobe"), "FFmpeg required for real render test")
+    def test_doctor_and_real_ffmpeg_render_with_resume_and_qc(self) -> None:
+        report = doctor()
+        self.assertTrue(report["ok"], f"Doctor failed: {report}")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            job = Path(tmp) / "job"
+            out = job / "export-v01"
+            job.mkdir()
+            src = job / "input.mp4"
+            music = job / "music.wav"
+            pop = job / "pop.wav"
+
+            # Synthetic 4s portrait video + music + SFX
+            run_ffmpeg([
+                "-f", "lavfi", "-i", "color=c=#132238:s=1080x1920:d=4:r=30",
+                "-f", "lavfi", "-i", "sine=frequency=440:duration=4",
+                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", src,
+            ])
+            run_ffmpeg(["-f", "lavfi", "-i", "sine=frequency=220:duration=2", music])
+            run_ffmpeg(["-f", "lavfi", "-i", "sine=frequency=880:duration=0.25", pop])
+
+            project = {
+                "schemaVersion": 2,
+                "source": "input.mp4",
+                "theme": "mint",
+                "fps": 30,
+                "hdr": "auto",
+                "safeZone": "reels",
+                "music": "music.wav",
+                "pop": "pop.wav",
+                "whoosh": None,
+                "keywords": ["ZHS"],
+                "clips": [
+                    {"in": 0.0, "out": 1.5, "zoom": 1.06},
+                    {"in": 1.8, "out": 3.3, "zoom": 1.09},
+                ],
+                "captions": [
+                    [0.0, 1.5, "ZHS", 0.5, "বাংলা", 1.0, "রিল"],
+                    [1.5, 3.0, "রেন্ডার", 2.0, "সম্পূর্ণ", 2.5, "হয়েছে!"],
+                ],
+                "cards": [[0.2, 1.4, "STUDIO V2", "Mint Theme"]],
+                "graphics": [
+                    {"type": "StatCounter", "start": 1.5, "end": 2.8, "value": "1080p", "label": "Vertical Ready"}
+                ],
+            }
+            proj_path = job / "project.json"
+            proj_path.write_text(json.dumps(project, ensure_ascii=False, indent=2), encoding="utf-8")
+
+            # EDL generation test
+            edl = generate_edl(src, job / "edl.json")
+            self.assertIn("silences", edl)
+
+            # Full render with before/after
+            res = render_project(proj_path, out, before_after=True)
+            self.assertTrue(res["qc_ok"], res)
+            for name in ("reel.mp4", "captions.srt", "captions.json", "titles.ass", "theme.json", "timeline.json", "review.jpg", "before_after.jpg", "qc_report.json"):
+                self.assertTrue((out / name).is_file(), f"Missing artifact: {name}")
+
+            # Verify timeline.json paths are rewritten relative to out/
+            tl = json.loads((out / "timeline.json").read_text(encoding="utf-8"))
+            self.assertEqual(tl["source"], "../input.mp4")
+
+            # Verify resume mode reuses cache cleanly
+            res2 = render_project(proj_path, out, resume=True)
+            self.assertTrue(res2["qc_ok"])
+
+
+if __name__ == "__main__":
+    unittest.main()

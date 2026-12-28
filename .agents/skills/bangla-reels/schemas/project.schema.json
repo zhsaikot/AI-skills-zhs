@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zhsaikot.github.io/AI-skills-zhs/schemas/project.schema.json",
+  "title": "ZHS Reel Studio Project",
+  "type": "object",
+  "required": ["source", "theme", "fps", "clips"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "enum": [1, 2], "default": 2 },
+    "source": { "type": "string", "minLength": 1 },
+    "theme": { "oneOf": [{ "type": "string" }, { "type": "object" }] },
+    "fps": { "type": "integer", "enum": [30, 60] },
+    "hdr": { "oneOf": [{ "const": "auto" }, { "type": "boolean" }] },
+    "safeZone": { "type": "string", "enum": ["reels", "shorts", "tiktok", "clean"] },
+    "music": { "type": ["string", "null"] },
+    "pop": { "type": ["string", "null"] },
+    "whoosh": { "type": ["string", "null"] },
+    "keywords": { "type": "array", "items": { "type": "string" } },
+    "vocabulary": { "type": "object", "additionalProperties": { "type": "string" } },
+    "clips": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["in", "out"],
+        "properties": {
+          "in": { "type": "number", "minimum": 0 },
+          "out": { "type": "number", "exclusiveMinimum": 0 },
+          "visual": { "type": "number", "minimum": 0 },
+          "zoom": { "type": "number", "minimum": 1.0, "maximum": 1.5 },
+          "focusX": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "focusY": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "framing": { "type": "string", "enum": ["cover", "contain_blur", "screen"] }
+        }
+      }
+    },
+    "captions": { "type": "array" },
+    "cards": { "type": "array" },
+    "graphics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "start", "end"],
+        "properties": {
+          "type": { "type": "string" },
+          "start": { "type": "number", "minimum": 0 },
+          "end": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
+    },
+    "broll": { "type": "array" }
+  }
+}

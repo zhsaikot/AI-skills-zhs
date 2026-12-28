@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="bangla-reels — Bengali Tech Reels &amp; Shorts Skill">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071019"/>
+      <stop offset="52%" stop-color="#0B1926"/>
+      <stop offset="100%" stop-color="#091D20"/>
+    </linearGradient>
+    <radialGradient id="glowMint" cx="84%" cy="34%" r="46%">
+      <stop offset="0%" stop-color="#53FFB7" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#53FFB7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowTeal" cx="16%" cy="82%" r="42%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#53FFB7" stroke-width="0.6" stroke-opacity="0.08"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glowMint)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glowTeal)"/>
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="19" fill="none" stroke="#53FFB7" stroke-opacity="0.45" stroke-width="2"/>
+
+  <g transform="translate(68, 52)">
+    <rect x="0" y="0" width="272" height="30" rx="15" fill="#53FFB7" fill-opacity="0.14" stroke="#53FFB7" stroke-opacity="0.55"/>
+    <circle cx="17" cy="15" r="4" fill="#53FFB7"/>
+    <text x="30" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.9" fill="#B8FFE0">BENGALI TECH REELS &amp; SHORTS</text>
+
+    <text x="0" y="84" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="44" font-weight="800" letter-spacing="-1" fill="#FFFFFF">Bangla Reels</text>
+    <text x="0" y="122" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" fill="#E2F7EE">
+      1080&#215;1920 vertical reels &#8212; Bangla word captions, cards &amp; HDR grading
+    </text>
+    <text x="0" y="148" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" fill="#53FFB7">
+      Mint default theme, clean voice, subtle SFX, versioned editable project.json.
+    </text>
+
+    <g transform="translate(0, 178)">
+      <rect x="0" y="0" width="116" height="30" rx="8" fill="#0D2523" stroke="#53FFB7" stroke-opacity="0.55"/>
+      <text x="16" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#E8FFF5">1080&#215;1920</text>
+
+      <rect x="128" y="0" width="136" height="30" rx="8" fill="#0D2523" stroke="#53FFB7" stroke-opacity="0.55"/>
+      <text x="144" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#E8FFF5">Word Captions</text>
+
+      <rect x="276" y="0" width="118" height="30" rx="8" fill="#0D2523" stroke="#53FFB7" stroke-opacity="0.55"/>
+      <text x="294" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#E8FFF5">HDR Grade</text>
+
+      <rect x="406" y="0" width="112" height="30" rx="8" fill="#0D2523" stroke="#53FFB7" stroke-opacity="0.55"/>
+      <text x="424" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#E8FFF5">Tech Cards</text>
+
+      <rect x="530" y="0" width="118" height="30" rx="8" fill="#0D2523" stroke="#53FFB7" stroke-opacity="0.55"/>
+      <text x="548" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#E8FFF5">Mint Theme</text>
+    </g>
+  </g>
+
+  <!-- Right Graphic: 9:16 Vertical Reel Phone Preview -->
+  <g transform="translate(928, 30)">
+    <rect x="0" y="0" width="154" height="260" rx="22" fill="#091019" stroke="#53FFB7" stroke-opacity="0.65" stroke-width="2"/>
+    <rect x="10" y="10" width="134" height="240" rx="14" fill="#101D2B"/>
+
+    <!-- Top Animated Card inside Reel -->
+    <rect x="20" y="26" width="114" height="36" rx="7" fill="#091019" fill-opacity="0.92" stroke="#53FFB7" stroke-opacity="0.35"/>
+    <text x="29" y="49" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" fill="#53FFB7">01</text>
+    <rect x="50" y="34" width="44" height="5" rx="2.5" fill="#53FFB7"/>
+    <rect x="50" y="44" width="70" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.92"/>
+    <rect x="25" y="56" width="66" height="2.5" rx="1.25" fill="#53FFB7"/>
+
+    <!-- Center Play Icon -->
+    <circle cx="77" cy="118" r="24" fill="#53FFB7" fill-opacity="0.16" stroke="#53FFB7" stroke-opacity="0.6" stroke-width="1.5"/>
+    <polygon points="71,106 71,130 91,118" fill="#53FFB7"/>
+
+    <!-- Word-by-Word Caption Panel -->
+    <rect x="18" y="168" width="118" height="30" rx="7" fill="#091019" fill-opacity="0.92"/>
+    <rect x="26" y="179" width="28" height="8" rx="4" fill="#FFFFFF"/>
+    <rect x="59" y="179" width="34" height="8" rx="4" fill="#53FFB7"/>
+    <rect x="98" y="179" width="28" height="8" rx="4" fill="#FFFFFF"/>
+
+    <!-- Audio Waveform -->
+    <rect x="26" y="214" width="5" height="12" rx="2.5" fill="#53FFB7" fill-opacity="0.7"/>
+    <rect x="36" y="209" width="5" height="22" rx="2.5" fill="#53FFB7"/>
+    <rect x="46" y="216" width="5" height="8" rx="2.5" fill="#53FFB7" fill-opacity="0.7"/>
+    <rect x="56" y="211" width="5" height="18" rx="2.5" fill="#53FFB7"/>
+    <rect x="66" y="214" width="5" height="12" rx="2.5" fill="#53FFB7" fill-opacity="0.8"/>
+    <rect x="76" y="208" width="5" height="24" rx="2.5" fill="#53FFB7"/>
+    <rect x="86" y="213" width="5" height="14" rx="2.5" fill="#53FFB7" fill-opacity="0.8"/>
+    <rect x="96" y="210" width="5" height="20" rx="2.5" fill="#53FFB7"/>
+    <rect x="106" y="215" width="5" height="10" rx="2.5" fill="#53FFB7" fill-opacity="0.7"/>
+    <rect x="116" y="212" width="5" height="16" rx="2.5" fill="#53FFB7"/>
+    <rect x="126" y="217" width="5" height="6" rx="2.5" fill="#53FFB7" fill-opacity="0.6"/>
+  </g>
+</svg>

@@ -7,7 +7,7 @@
   <a href="https://agentskills.io/specification"><img src="https://img.shields.io/badge/Standard-Agent%20Skills%20(SKILL.md)-0EA5E9?style=for-the-badge" alt="Agent Skills Standard" /></a>
   <a href="https://github.com/zhsaikot/AI-skills-zhs/actions/workflows/validate-skills.yml"><img src="https://github.com/zhsaikot/AI-skills-zhs/actions/workflows/validate-skills.yml/badge.svg" alt="Validate Skills CI" /></a>
   <a href="https://github.com/zhsaikot/AI-skills-zhs/stargazers"><img src="https://img.shields.io/github/stars/zhsaikot/AI-skills-zhs?style=for-the-badge&color=F59E0B" alt="GitHub Stars" /></a>
-  <img src="https://img.shields.io/badge/Skills-5-6366F1?style=for-the-badge" alt="5 Skills" />
+  <img src="https://img.shields.io/badge/Skills-6-6366F1?style=for-the-badge" alt="6 Skills" />
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <strong>A production-grade collection of open Agent Skills (<code>SKILL.md</code>)</strong> built for real-world <strong>WordPress engineering</strong> (Elementor Pro, Gutenberg/FSE, TRT-compliant Themes), <strong>Bangladesh Business Growth Research</strong>, and <strong>YouTube Video Polishing</strong> — compatible with every major AI coding agent supporting the <a href="https://agentskills.io/specification">Agent Skills Standard</a>.
+  <strong>A production-grade collection of open Agent Skills (<code>SKILL.md</code>)</strong> built for real-world <strong>WordPress engineering</strong> (Elementor Pro, Gutenberg/FSE, TRT-compliant Themes), <strong>Bangladesh Business Growth Research</strong>, <strong>YouTube Video Polishing</strong>, and <strong>Bengali Tech Reels &amp; Shorts</strong> — compatible with every major AI coding agent supporting the <a href="https://agentskills.io/specification">Agent Skills Standard</a>.
 </p>
 
 <p align="center">
@@ -45,6 +45,7 @@
 | [**`wordpress-theme-development`**](skills/wordpress-theme-development/SKILL.md) | WordPress / Themes | Production Classic (PHP) & Block/FSE themes meeting WordPress.org TRT compliance & security standards | Antigravity, Gemini CLI, Claude Code, Cursor, Copilot, Codex |
 | [**`bd-business-growth-research`**](skills/bd-business-growth-research/SKILL.md) | Business & Growth (BD) | Market/competitor research, customer validation, Meta Ads, GA4, SEO, pricing & unit economics in Bangladesh | Antigravity, Gemini CLI, Claude Code, Cursor, Copilot, Codex |
 | [**`youtube-video-polish`**](skills/youtube-video-polish/SKILL.md) | Creator / Post-Production | Refining long-form YouTube videos & clips for any channel (cuts, captions, audio balance & branded outro) | Antigravity, Gemini CLI, Claude Code, Cursor, Copilot, Codex |
+| [**`bangla-reels`**](skills/bangla-reels/SKILL.md) | Creator / Vertical Video | 1080×1920 Bengali tech reels & Shorts with word captions (`Hind Siliguri`), animated cards, HDR grading & Mint/Sunset themes | Antigravity, Gemini CLI, Claude Code, Cursor, Copilot, Codex |
 
 ---
 
@@ -101,10 +102,14 @@
       WordPress.org TRT-compliant production Classic (PHP) and Block/FSE themes with strict security, i18n &amp; accessibility.<br />
       <a href="skills/wordpress-theme-development/README.md">📖 Details</a> &bull; <a href="skills/wordpress-theme-development/SKILL.md">⚙️ SKILL.md</a> &bull; <a href="skills/wordpress-theme-development/PROMPT-STARTERS.md">💬 Prompts</a>
     </td>
-    <td width="50%" valign="middle" align="center">
-      <h3>➕ Built to Grow</h3>
-      <p>Following the open <strong>Agent Skills Standard</strong>.<br />Clone once, pull updates anytime to stay in sync.</p>
-      <code>git pull origin main</code>
+    <td width="50%" valign="top">
+      <a href="skills/bangla-reels/README.md">
+        <img src="assets/banners/bangla-reels.svg" alt="Bangla Reels Skill" width="100%" />
+      </a>
+      <br />
+      <strong><code>bangla-reels</code></strong><br />
+      1080&#215;1920 Bengali tech reels &amp; Shorts &#8212; word-by-word Bangla captions, animated cards, HDR screen grading &amp; Mint/Sunset themes.<br />
+      <a href="skills/bangla-reels/README.md">📖 Details</a> &bull; <a href="skills/bangla-reels/SKILL.md">⚙️ SKILL.md</a> &bull; <a href="skills/bangla-reels/PROMPT-STARTERS.md">💬 Prompts</a>
     </td>
   </tr>
 </table>
@@ -148,6 +153,13 @@
 |---|---|
 | Rewrites the whole editing pipeline, adds flashy meme zooms or unrelated B-roll, alters speaker pacing, or risks breaking upload automation. | Acts as a non-destructive polish layer: preserves source narrative, target duration &amp; upload pipeline while refining natural cuts, synced captions, speech loudness, and a clean 5–8s branded outro. |
 
+### 6. `bangla-reels`
+> **Prompt:** *"bangla-reels skill ব্যবহার করে এই ভিডিওটা Mint থিমে এডিট করো—বিরতি ও ভুল টেক বাদ দাও, বাংলা word highlight, animated cards আর HDR মনিটরের ঝলক ঠিক করে 1080×1920 MP4 দাও।"*
+
+| Without Skill | With `bangla-reels` |
+|---|---|
+| Breaks Bengali conjuncts, blows out HDR monitor highlights, overwrites previous designs, and skips editable timelines or word-by-word timing. | Preserves raw footage in a versioned job folder, renders crisp `Hind Siliguri` word-by-word Mint captions, animated callout cards, `zscale` + `mobius` HDR grading, clean voice audio, SRT, `review.jpg`, and editable `project.json`. |
+
 ---
 
 ## 🔄 How It Installs
@@ -170,7 +182,7 @@ flowchart LR
 ### Option 1: GitHub CLI (`gh skill install`) — Recommended Multi-Tool Setup
 
 Requires [GitHub CLI](https://cli.github.com/) (`v2.90.0+`). Replace `<skill-name>` with any of:
-`bd-business-growth-research`, `elementor-ai-developer`, `gutenberg-ai-developer`, `wordpress-theme-development`, or `youtube-video-polish`.
+`bangla-reels`, `bd-business-growth-research`, `elementor-ai-developer`, `gutenberg-ai-developer`, `wordpress-theme-development`, or `youtube-video-polish`.
 
 ```bash
 # Google Antigravity
@@ -275,6 +287,7 @@ AI-skills-zhs/
 ├── .agents/
 │   └── skills/                  # Mirror of skills/ for zero-setup workspace auto-discovery
 ├── skills/                      # Source of truth (Agent Skills Standard: SKILL.md)
+│   ├── bangla-reels/
 │   ├── bd-business-growth-research/
 │   ├── elementor-ai-developer/
 │   ├── gutenberg-ai-developer/

@@ -151,11 +151,16 @@ def validate_sync():
     for rel in sorted(s_files & a_files):
         p1 = os.path.join(SKILLS_DIR, rel.replace("/", os.sep))
         p2 = os.path.join(AGENTS_DIR, rel.replace("/", os.sep))
-        c1 = read_text(p1).replace("\r\n", "\n")
-        c2 = read_text(p2).replace("\r\n", "\n")
-        if rel.endswith("/README.md"):
-            c1 = c1.replace("../../assets/banners/", "../../../assets/banners/")
-        if c1 != c2:
+        try:
+            c1 = read_text(p1).replace("\r\n", "\n")
+            c2 = read_text(p2).replace("\r\n", "\n")
+            if rel.endswith("/README.md"):
+                c1 = c1.replace("../../assets/banners/", "../../../assets/banners/")
+            same = c1 == c2
+        except UnicodeDecodeError:
+            with open(p1, "rb") as f1, open(p2, "rb") as f2:
+                same = f1.read() == f2.read()
+        if not same:
             errors.append(f"Sync drift: content differs for {rel}")
 
     if not any("Sync drift" in e for e in errors):

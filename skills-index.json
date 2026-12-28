@@ -79,6 +79,20 @@
       "prompt_starters_url": "https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/youtube-video-polish/PROMPT-STARTERS.md",
       "banner_url": "https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/assets/banners/youtube-video-polish.svg",
       "install_command": "gh skill install zhsaikot/AI-skills-zhs youtube-video-polish --agent claude-code"
+    },
+    {
+      "id": "bangla-reels",
+      "name": "Bangla Reels",
+      "category": "Video",
+      "version": "1.0.0",
+      "description": "Edit Bengali tech reels and YouTube Shorts (1080x1920) from local footage with Bangla word-by-word captions (Hind Siliguri), animated tech callout cards, HDR-to-SDR screen grading, voice cleanup, and versioned Mint/Sunset themes.",
+      "tags": ["bengali", "reels", "shorts", "video-editing", "ffmpeg", "bangla-captions", "hdr-grading", "mint-theme"],
+      "compatible_agents": ["antigravity", "gemini-cli", "claude-code", "cursor", "github-copilot", "codex"],
+      "raw_skill_url": "https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/bangla-reels/SKILL.md",
+      "readme_url": "https://github.com/zhsaikot/AI-skills-zhs/blob/main/skills/bangla-reels/README.md",
+      "prompt_starters_url": "https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/bangla-reels/PROMPT-STARTERS.md",
+      "banner_url": "https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/assets/banners/bangla-reels.svg",
+      "install_command": "gh skill install zhsaikot/AI-skills-zhs bangla-reels --agent antigravity"
     }
   ]
 }

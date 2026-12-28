@@ -4,6 +4,15 @@ All notable changes to **AI-skills-zhs** will be documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **`bangla-reels`** (`skills/bangla-reels/` & `.agents/skills/bangla-reels/`): Bengali tech reels and YouTube Shorts (`1080×1920`) editing skill with `scripts/reel.py`, `references/editing.md`, sample `project.json`, `themes/mint.json` (default) & `themes/sunset.json`, bundled `Hind Siliguri` font (`assets/fonts/Hind.ttf` + `OFL.txt`), `README.md`, `PROMPT-STARTERS.md`, and Mint-themed SVG banner (`assets/banners/bangla-reels.svg` & `docs/assets/banners/bangla-reels.svg`).
+- Updated `README.md` (6 skills badge, overview table, visual gallery, example prompts, install list, directory tree), `skills-index.json`, `llms.txt`, `docs/llms.txt`, `docs/index.html`, and `docs/sitemap.xml`.
+
+### Fixed
+- **`scripts/validate-skills.py`**: Made `validate_sync()` binary-safe by falling back to raw-byte comparison when syncing non-UTF-8 assets such as `.ttf` fonts.
+
 ## [1.2.0] - 2026-12-22
 
 Phase 2: Growth, SEO & Discoverability Upgrade.

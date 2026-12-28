@@ -19,6 +19,8 @@
   - Prompt Starters: https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/bd-business-growth-research/PROMPT-STARTERS.md
 - [youtube-video-polish](https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/youtube-video-polish/SKILL.md): Channel-agnostic YouTube video and long-form clip polish layer preserving existing workflow and brand identity while refining cuts, mobile-safe captions, `-14 LUFS` audio loudness, End Screen safe zones, and branded 5–8s subscribe outros.
   - Prompt Starters: https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/youtube-video-polish/PROMPT-STARTERS.md
+- [bangla-reels](https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/bangla-reels/SKILL.md): Edit Bengali tech reels and YouTube Shorts (`1080×1920`) from local footage with word-by-word Bangla captions (`Hind Siliguri`), animated tech callout cards, HDR-to-SDR screen grading (`zscale` + `mobius`), voice cleanup, subtle SFX/music, and versioned Mint/Sunset themes.
+  - Prompt Starters: https://raw.githubusercontent.com/zhsaikot/AI-skills-zhs/main/skills/bangla-reels/PROMPT-STARTERS.md
 
 ## Installation
 

@@ -28,5 +28,9 @@
   "gamma": 1.03,
   "contrast": 1.03,
   "crf": 16,
-  "safeZone": "reels"
+  "safeZone": "reels",
+  "captionStyle": "bold-box",
+  "cardStyle": "sticker-bold",
+  "borderWidth": 5,
+  "activeTextColor": "#091019"
 }

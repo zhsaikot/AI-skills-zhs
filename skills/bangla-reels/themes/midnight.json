@@ -7,7 +7,7 @@
   "mutedText": "#94A3B8",
   "panel": "#020617",
   "border": "#1E293B",
-  "opacity": 0.90,
+  "opacity": 0.9,
   "radius": 20,
   "captionSize": 88,
   "captionX": 508,
@@ -28,5 +28,8 @@
   "gamma": 1.02,
   "contrast": 1.03,
   "crf": 16,
-  "safeZone": "reels"
+  "safeZone": "reels",
+  "captionStyle": "split-badge",
+  "cardStyle": "midnight-rail",
+  "borderWidth": 2
 }

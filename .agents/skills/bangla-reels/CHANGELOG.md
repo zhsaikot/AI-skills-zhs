@@ -1,5 +1,13 @@
 # Changelog — ZHS Reel Studio (`bangla-reels`)
 
+## [2.1.0] - 2026-12-28
+
+### Added
+- **8 distinct caption layout systems** (`pill-highlight`, `split-badge`, `underline-clean`, `bold-box`, `editorial-rule`, `glass-stroke`, `neon-terminal`, `cinema-bar`) and **9 info-card architectures** (`numbered-underline`, `pill-badge`, `minimal-chip`, `sticker-bold`, `editorial-header`, `glass-frame`, `terminal-brackets`, `cinema-lower`, `midnight-rail`) in `graphics.py`.
+- Unique visual layout tokens assigned to all 8 v2 themes while preserving legacy `mint.json` & `sunset.json`.
+- **Smart video-aware placement optimizer** (`layout.py` + `zhs_reel.py layout` CLI) using edge/contrast density scoring and platform safe zones.
+- Plug-and-play expansion guide (`references/design-systems.md`) and updated `assets/banners/themes-preview.jpg`.
+
 ## [2.0.0] - 2026-12-28
 
 ### Added

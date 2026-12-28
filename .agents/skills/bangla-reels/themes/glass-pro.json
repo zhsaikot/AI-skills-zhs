@@ -28,5 +28,8 @@
   "gamma": 1.02,
   "contrast": 1.01,
   "crf": 16,
-  "safeZone": "reels"
+  "safeZone": "reels",
+  "captionStyle": "glass-stroke",
+  "cardStyle": "glass-frame",
+  "borderWidth": 2
 }

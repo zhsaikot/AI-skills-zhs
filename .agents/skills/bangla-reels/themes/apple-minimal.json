@@ -28,5 +28,8 @@
   "gamma": 1.02,
   "contrast": 1.0,
   "crf": 16,
-  "safeZone": "reels"
+  "safeZone": "reels",
+  "captionStyle": "underline-clean",
+  "cardStyle": "minimal-chip",
+  "borderWidth": 2
 }

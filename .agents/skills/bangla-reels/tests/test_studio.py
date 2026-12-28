@@ -101,6 +101,18 @@ class TestZhsReelStudio(unittest.TestCase):
         self.assertEqual(select_component_for_text("এটার দাম মাত্র ৫০০ টাকা"), "PriceTag")
         self.assertEqual(select_component_for_text("সাবধান এই ভুল করবেন না"), "WarningCard")
 
+    def test_distinct_theme_layouts_and_placement(self) -> None:
+        from zhs_reel_studio.layout import suggest_optimal_placement
+
+        styles_seen = set()
+        for tid in ("mint", "zhs-signature", "apple-minimal", "cyber-purple", "glass-pro", "editorial", "cinematic", "creator-pop"):
+            t, _ = load_theme(tid, SKILL_ROOT)
+            styles_seen.add((t["captionStyle"], t["cardStyle"]))
+        self.assertGreaterEqual(len(styles_seen), 8)
+
+        pos = suggest_optimal_placement(None, safe_zone_name="reels", subject_zone="screen_top")
+        self.assertGreater(pos["captionY"], pos["cardY"] + 400)
+
     def test_creator_memory_isolated_path(self) -> None:
         import os
 

@@ -164,7 +164,38 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
             fx += rf"\fscx0\t(0,{ms},\fscx100)"
         add_event(a, b, 2, fx + r"\p1", f"m 0 0 l {w} 0 {w} {h} 0 {h}")
 
-    # --- Captions (word-by-word with real font measurement) ---
+    # --- Style tokens for genuinely distinct layout architectures ---
+    caption_style = str(theme.get("captionStyle", "pill-highlight"))
+    card_style = str(theme.get("cardStyle", "numbered-underline"))
+    border_w = int(theme.get("borderWidth", 0))
+    active_text_col = hex_to_ass(theme.get("activeTextColor", "#091019"))
+
+    def draw_outlined_panel(
+        a: float,
+        b: float,
+        x: int,
+        y: int,
+        w: int,
+        h: int,
+        slide: bool = False,
+        fill: str | None = None,
+        op: float | None = None,
+        r: int | None = None,
+        stroke: str | None = None,
+        stroke_w: int = 0,
+        layer: int = 0,
+    ) -> None:
+        bord_tag = rf"\3c{stroke}\bord{stroke_w}" if stroke and stroke_w > 0 else r"\bord0"
+        add_event(
+            a,
+            b,
+            layer,
+            move_tag(x, y, slide)
+            + rf"\an7\1c{fill or panel_col}\1a{ass_alpha(opacity if op is None else op)}{bord_tag}\shad0\p1",
+            rounded_rect_path(w, h, radius if r is None else r),
+        )
+
+    # --- Captions (word-by-word with real font measurement + distinct layout systems) ---
     cx = int(theme["captionX"])
     cy = int(theme["captionY"])
     max_panel_w = 1080 - safe_zone["left"] - safe_zone["right"]
@@ -180,15 +211,45 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
             max_width=max(420, min(860, max_panel_w - 60)),
         )
         panel_h = max(132, int(size * 1.66))
+        if caption_style == "cinema-bar":
+            panel_w = min(980, max(panel_w + 120, 760))
+            panel_h = max(124, int(size * 1.58))
+        elif caption_style == "neon-terminal":
+            panel_w = min(960, panel_w + 56)
+
         px = max(20, min(1080 - panel_w - 20, cx - panel_w // 2))
         py = max(safe_zone["top"], min(1920 - panel_h - 40, cy - panel_h // 2))
         if py + panel_h > 1920 - safe_zone["bottom"]:
             layout_warnings.append(f"Caption #{idx} enters bottom safe zone ({safe_zone_name}).")
 
-        draw_panel(a, b, px, py, panel_w, panel_h, slide=False, layer=0)
+        if caption_style == "underline-clean":
+            # No heavy box! Floating typography + sleek animated accent underline
+            draw_bar(a, b, px + 36, py + panel_h - 14, panel_w - 72, 5, accent, animate_grow=True)
+        elif caption_style == "split-badge":
+            draw_outlined_panel(a, b, px, py, panel_w, panel_h, r=radius, stroke=border_col, stroke_w=2, layer=0)
+            draw_bar(a, b, px, py + 18, 10, panel_h - 36, accent)
+        elif caption_style == "bold-box":
+            draw_outlined_panel(a, b, px, py, panel_w, panel_h, r=max(14, radius), stroke=accent, stroke_w=max(4, border_w), layer=0)
+        elif caption_style == "editorial-rule":
+            draw_outlined_panel(a, b, px, py, panel_w, panel_h, r=4, layer=0)
+            draw_bar(a, b, px, py, 10, panel_h, accent)
+            draw_bar(a, b, px + 10, py + panel_h - 3, panel_w - 10, 3, border_col)
+        elif caption_style == "glass-stroke":
+            draw_outlined_panel(a, b, px, py, panel_w, panel_h, op=min(0.74, opacity), r=max(24, radius), stroke=accent, stroke_w=2, layer=0)
+        elif caption_style == "neon-terminal":
+            draw_outlined_panel(a, b, px, py, panel_w, panel_h, r=6, stroke=accent, stroke_w=3, layer=0)
+            add_event(a, b, 2, rf"\pos({px + 28},{py + panel_h // 2})\an4\fs{max(28, size // 2)}\1c{accent}", "//", style="Mono")
+        elif caption_style == "cinema-bar":
+            draw_outlined_panel(a, b, px, py, panel_w, panel_h, op=0.80, r=6, layer=0)
+            draw_bar(a, b, px, py, panel_w, 3, accent)
+        else:
+            # pill-highlight (default Mint)
+            draw_panel(a, b, px, py, panel_w, panel_h, slide=False, layer=0)
+
         srt_lines.append(f"{idx}\n{format_timestamp(a, False)} --> {format_timestamp(b, False)}\n{phrase}\n")
 
         word_entries = []
+        text_x = px + panel_w // 2 + (16 if caption_style == "neon-terminal" else 0)
         for j, word in enumerate(raw_words):
             t0, t1 = times[j], times[j + 1]
             word_entries.append({"word": word, "start": round(t0, 3), "end": round(t1, 3)})
@@ -196,9 +257,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
             for k, val in enumerate(raw_words):
                 is_active = bool(theme.get("highlight", True)) and j == k
                 is_keyword = val.lower().strip("!?.,:;।") in keywords
-                col = accent if is_active else (secondary if is_keyword else fg)
-                tokens.append(rf"{{\1c{col}}}{val}")
-            add_event(t0, t1, 3, rf"\pos({px + panel_w // 2},{py + panel_h // 2})\an5\fs{size}\bord3\shad2", " ".join(tokens))
+                if caption_style == "bold-box" and is_active:
+                    tokens.append(rf"{{\1c{accent}\3c{active_text_col}\bord4\fscx108\fscy108}}{val}{{\rA\fs{size}\bord3\shad2}}")
+                else:
+                    col = accent if is_active else (secondary if is_keyword else fg)
+                    tokens.append(rf"{{\1c{col}}}{val}")
+            bord = 5 if caption_style == "underline-clean" else 3
+            add_event(t0, t1, 3, rf"\pos({text_x},{py + panel_h // 2})\an5\fs{size}\bord{bord}\shad2", " ".join(tokens))
 
         caption_json.append({"index": idx, "start": a, "end": b, "text": phrase, "words": word_entries})
 
@@ -245,12 +310,76 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
 
         elif gtype == "FeatureCard":
             num = sanitize_ass_text(g.get("number", f"{i:02}"))
-            h = 155
-            draw_panel(a, b, x, y, w, h, slide=True, layer=1)
-            add_event(a, b, 2, move_tag(x + 76, y + 77, True) + rf"\an5\fs56\1c{accent}", num)
-            add_event(a, b, 2, move_tag(x + 145, y + 45, True) + rf"\an4\fs{tag_sz}\1c{accent}", tag)
-            add_event(a, b, 2, move_tag(x + 145, y + 101, True) + rf"\an4\fs{title_sz}\1c{fg}", title)
-            draw_bar(a, b, x + 30, y + 144, w - 60, 4, accent, animate_grow=True)
+            if card_style == "pill-badge":
+                # ZHS Signature: Eyebrow pill + left dual-tone bar + crisp bordered card
+                h = 172
+                draw_outlined_panel(a, b, x, y, w, h, slide=True, r=radius, stroke=border_col, stroke_w=2, layer=1)
+                draw_bar(a, b, x, y + 22, 10, h - 44, accent)
+                pill_w = min(320, max(150, len(tag) * 17 + 44))
+                draw_outlined_panel(a, b, x + 36, y + 24, pill_w, 44, slide=True, fill=accent, op=0.18, r=22, stroke=accent, stroke_w=1, layer=2)
+                add_event(a, b, 3, move_tag(x + 36 + pill_w // 2, y + 46, True) + rf"\an5\fs26\1c{accent}", tag)
+                add_event(a, b, 3, move_tag(x + 36, y + 116, True) + rf"\an4\fs{title_sz}\1c{fg}", title)
+            elif card_style == "minimal-chip":
+                # Apple Minimal: Ultra-compact floating pill chip + dot indicator
+                chip_w = min(w, max(440, len(title) * 32 + 170))
+                h = 112
+                draw_outlined_panel(a, b, x, y + 18, chip_w, h, slide=True, op=min(0.78, opacity), r=56, stroke=border_col, stroke_w=2, layer=1)
+                draw_outlined_panel(a, b, x + 34, y + 58, 32, 32, slide=True, fill=accent, op=1.0, r=16, layer=2)
+                add_event(a, b, 3, move_tag(x + 86, y + 74, True) + rf"\an4\fs{min(54, title_sz)}\1c{fg}", title)
+            elif card_style == "sticker-bold":
+                # Creator Pop: Accent top tab + thick bright border card
+                h = 160
+                draw_outlined_panel(a, b, x, y + 28, w, h - 18, slide=True, r=20, stroke=accent, stroke_w=5, layer=1)
+                tab_w = min(300, max(160, len(tag) * 18 + 44))
+                draw_outlined_panel(a, b, x + 28, y, tab_w, 46, slide=True, fill=accent, op=1.0, r=14, layer=2)
+                add_event(a, b, 3, move_tag(x + 28 + tab_w // 2, y + 23, True) + rf"\an5\fs26\1c{active_text_col}", tag)
+                add_event(a, b, 3, move_tag(x + 42, y + 104, True) + rf"\an4\fs{title_sz}\1c{fg}", title)
+            elif card_style == "editorial-header":
+                # Editorial: Sharp magazine layout with double horizontal rules
+                h = 158
+                draw_outlined_panel(a, b, x, y, w, h, slide=True, r=2, layer=1)
+                draw_bar(a, b, x, y, 12, h, accent)
+                draw_bar(a, b, x + 32, y + 58, w - 64, 2, accent)
+                draw_bar(a, b, x + 32, y + h - 18, w - 64, 2, border_col)
+                add_event(a, b, 3, move_tag(x + 32, y + 32, True) + rf"\an4\fs28\1c{accent}", f"{num}  —  {tag}")
+                add_event(a, b, 3, move_tag(x + 32, y + 104, True) + rf"\an4\fs{title_sz}\1c{fg}", title)
+            elif card_style == "glass-frame":
+                # Glass Pro: Frosted luminous glass card with crisp bright outline
+                h = 156
+                draw_outlined_panel(a, b, x, y, w, h, slide=True, op=0.68, r=28, stroke=accent, stroke_w=2, layer=1)
+                add_event(a, b, 3, move_tag(x + 40, y + 48, True) + rf"\an4\fs{tag_sz}\1c{accent}", f"◆  {tag}")
+                add_event(a, b, 3, move_tag(x + 40, y + 104, True) + rf"\an4\fs{title_sz}\1c{fg}", title)
+            elif card_style == "terminal-brackets":
+                # Cyber Purple: Sharp neon frame + monospace [01] tag + corner ticks
+                h = 160
+                draw_outlined_panel(a, b, x, y, w, h, slide=True, r=6, stroke=accent, stroke_w=3, layer=1)
+                draw_bar(a, b, x, y, 28, 6, secondary)
+                draw_bar(a, b, x + w - 28, y + h - 6, 28, 6, secondary)
+                add_event(a, b, 3, move_tag(x + 34, y + 46, True) + rf"\an4\fs28\1c{secondary}", f"[ {num} ] {tag}", style="Mono")
+                add_event(a, b, 3, move_tag(x + 34, y + 106, True) + rf"\an4\fs{title_sz}\1c{fg}", title)
+            elif card_style == "cinema-lower":
+                # Cinematic / Sunset: Wide sleek strip with thin top hairline + clean tracking
+                band_w = min(940, max(w, 860))
+                h = 148
+                draw_outlined_panel(a, b, x, y, band_w, h, slide=True, op=0.78, r=6, layer=1)
+                draw_bar(a, b, x, y, band_w, 4, accent)
+                add_event(a, b, 3, move_tag(x + 38, y + 44, True) + rf"\an4\fs{tag_sz}\1c{accent}", f"{tag}   •   {num}")
+                add_event(a, b, 3, move_tag(x + 38, y + 102, True) + rf"\an4\fs{title_sz}\1c{fg}", title)
+            elif card_style == "midnight-rail":
+                # Midnight: Thin vertical glow rail + status dot
+                h = 152
+                draw_outlined_panel(a, b, x, y, w, h, slide=True, r=14, stroke=border_col, stroke_w=2, layer=1)
+                draw_bar(a, b, x + 22, y + 24, 6, h - 48, accent)
+                add_event(a, b, 3, move_tag(x + 52, y + 46, True) + rf"\an4\fs{tag_sz}\1c{accent}", f"● {tag}")
+                add_event(a, b, 3, move_tag(x + 52, y + 104, True) + rf"\an4\fs{title_sz}\1c{fg}", title)
+            else:
+                # numbered-underline (classic Mint default!)
+                h = 155
+                draw_panel(a, b, x, y, w, h, slide=True, layer=1)
+                add_event(a, b, 2, move_tag(x + 76, y + 77, True) + rf"\an5\fs56\1c{accent}", num)
+                add_event(a, b, 2, move_tag(x + 145, y + 45, True) + rf"\an4\fs{tag_sz}\1c{accent}", tag)
+                add_event(a, b, 2, move_tag(x + 145, y + 101, True) + rf"\an4\fs{title_sz}\1c{fg}", title)
+                draw_bar(a, b, x + 30, y + 144, w - 60, 4, accent, animate_grow=True)
 
         elif gtype == "StatCounter":
             value = sanitize_ass_text(g.get("value", title))

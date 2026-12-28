@@ -43,6 +43,11 @@ THEME_DEFAULTS: dict[str, Any] = {
     "contrast": 1.0,
     "crf": 16,
     "safeZone": "reels",
+    "captionStyle": "pill-highlight",
+    "cardStyle": "numbered-underline",
+    "borderWidth": 0,
+    "activeTextColor": "#091019",
+    "showAccentBar": True,
 }
 
 REQUIRED_THEME_KEYS = ("font", "accent", "text", "panel", "opacity", "captionSize", "captionX", "captionY")

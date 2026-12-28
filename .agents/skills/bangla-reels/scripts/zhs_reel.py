@@ -15,6 +15,7 @@ if str(SRC_DIR) not in sys.path:
 from zhs_reel_studio import __version__
 from zhs_reel_studio.analysis import extract_speech_wav, generate_edl, transcribe_bengali
 from zhs_reel_studio.env import doctor
+from zhs_reel_studio.layout import suggest_optimal_placement
 from zhs_reel_studio.memory import load_memory, save_memory
 from zhs_reel_studio.renderer import render_project
 from zhs_reel_studio.schema import migrate_v1_to_v2, validate_project
@@ -55,6 +56,12 @@ def main(argv: list[str] | None = None) -> int:
     p_mem = sub.add_parser("memory", help="Read or update local personal creator memory (outside repo).")
     p_mem.add_argument("--set-theme", help="Update default_theme preference.")
     p_mem.add_argument("--set-handle", help="Update creator social handle.")
+
+    p_lay = sub.add_parser("layout", help="Suggest clean video-aware card/caption coordinates.")
+    p_lay.add_argument("source", type=Path, help="Input video file.")
+    p_lay.add_argument("--safe-zone", default="reels", choices=["reels", "shorts", "tiktok", "clean"])
+    p_lay.add_argument("--subject", default=None, choices=["talking_head", "screen_top", "screen_full", "center", "lower_subject"])
+    p_lay.add_argument("--sample-time", type=float, default=1.0)
 
     args = parser.parse_args(argv)
 
@@ -114,6 +121,16 @@ def main(argv: list[str] | None = None) -> int:
             _print_json({"updated": str(path), "memory": load_memory()})
         else:
             _print_json(load_memory())
+        return 0
+
+    if args.command == "layout":
+        rec = suggest_optimal_placement(
+            args.source,
+            safe_zone_name=args.safe_zone,
+            subject_zone=args.subject,
+            sample_time=args.sample_time,
+        )
+        _print_json(rec)
         return 0
 
     return 1

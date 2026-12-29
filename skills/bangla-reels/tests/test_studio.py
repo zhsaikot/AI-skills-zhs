@@ -86,7 +86,7 @@ class TestZhsReelStudio(unittest.TestCase):
         ass, srt, meta = build_ass_and_srt(project, theme, 15.0)
         self.assertIn("Dialogue:", ass)
         self.assertIn("বাংলা AI রিল", srt)
-        self.assertEqual(meta["graphicsCount"], 15)
+        self.assertEqual(meta["graphicsCount"], len(VALID_GRAPHICS_TYPES))
 
     def test_analysis_helpers(self) -> None:
         segs = [
@@ -112,6 +112,45 @@ class TestZhsReelStudio(unittest.TestCase):
 
         pos = suggest_optimal_placement(None, safe_zone_name="reels", subject_zone="screen_top")
         self.assertGreater(pos["captionY"], pos["cardY"] + 400)
+
+    def test_v3_modular_engines_30_themes_15_captions_28_infographics(self) -> None:
+        from zhs_reel_studio.auto_design import recommend_designs
+        from zhs_reel_studio.caption_engine import CAPTION_STYLES
+        from zhs_reel_studio.infographic_engine import INFOGRAPHIC_TYPES
+
+        # All 30 themes (10 existing + 20 new) valid and loadable
+        all_themes = list_themes()
+        self.assertGreaterEqual(len(all_themes), 30)
+        for item in all_themes:
+            loaded, _ = load_theme(item["id"], SKILL_ROOT)
+            self.assertEqual(validate_theme(loaded, item["id"]), [])
+
+        # All 15 independent caption styles render valid ASS
+        self.assertEqual(len(CAPTION_STYLES), 15)
+        theme, _ = load_theme("zhs-elite", SKILL_ROOT)
+        for style in CAPTION_STYLES:
+            p = {
+                "schemaVersion": 2, "source": "x.mp4", "theme": "zhs-elite",
+                "captionStyle": style, "fps": 30, "clips": [{"in": 0, "out": 2}],
+                "captions": [[0.0, 2.0, "বাংলা", 0.6, "টেক", 1.2, "রিল"]], "cards": [], "graphics": [],
+            }
+            ass, _, _ = build_ass_and_srt(p, theme, 2.0)
+            self.assertIn("Dialogue:", ass, f"Caption style failed: {style}")
+
+        # All 28 tech & gaming infographics render cleanly
+        self.assertEqual(len(INFOGRAPHIC_TYPES), 28)
+        g_list = [{"type": gt, "start": float(i), "end": float(i) + 0.8, "tag": "TEST", "title": "বাংলা"} for i, gt in enumerate(INFOGRAPHIC_TYPES)]
+        p_info = {
+            "schemaVersion": 2, "source": "x.mp4", "theme": "zhs-elite", "fps": 30,
+            "clips": [{"in": 0, "out": 30}], "captions": [], "cards": [], "graphics": g_list,
+        }
+        ass_i, _, meta_i = build_ass_and_srt(p_info, theme, 30.0)
+        self.assertEqual(meta_i["graphicsCount"], 28)
+        self.assertIn("Dialogue:", ass_i)
+
+        # Auto Design Mode returns 3 tailored recommendations
+        rec = recommend_designs("আজকে নতুন RTX GPU গেমিং FPS বেঞ্চমার্ক দেখব", footage_type="facecam_gameplay")
+        self.assertEqual(len(rec["recommendations"]), 3)
 
     def test_creator_memory_isolated_path(self) -> None:
         import os

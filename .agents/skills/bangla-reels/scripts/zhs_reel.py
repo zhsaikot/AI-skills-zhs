@@ -14,7 +14,10 @@ if str(SRC_DIR) not in sys.path:
 
 from zhs_reel_studio import __version__
 from zhs_reel_studio.analysis import extract_speech_wav, generate_edl, transcribe_bengali
+from zhs_reel_studio.auto_design import recommend_designs
+from zhs_reel_studio.caption_engine import CAPTION_STYLES
 from zhs_reel_studio.env import doctor
+from zhs_reel_studio.infographic_engine import INFOGRAPHIC_TYPES
 from zhs_reel_studio.layout import suggest_optimal_placement
 from zhs_reel_studio.memory import load_memory, save_memory
 from zhs_reel_studio.renderer import render_project
@@ -60,8 +63,13 @@ def main(argv: list[str] | None = None) -> int:
     p_lay = sub.add_parser("layout", help="Suggest clean video-aware card/caption coordinates.")
     p_lay.add_argument("source", type=Path, help="Input video file.")
     p_lay.add_argument("--safe-zone", default="reels", choices=["reels", "shorts", "tiktok", "clean"])
-    p_lay.add_argument("--subject", default=None, choices=["talking_head", "screen_top", "screen_full", "center", "lower_subject"])
+    p_lay.add_argument("--subject", default=None, choices=["talking_head", "mobile_monitor", "fullscreen_gameplay", "desktop_screen", "mobile_screen", "product_closeup", "facecam_gameplay", "landscape", "vertical", "multicam", "screen_top", "screen_full", "center", "lower_subject"])
     p_lay.add_argument("--sample-time", type=float, default=1.0)
+
+    p_ad = sub.add_parser("auto-design", help="Recommend 3 tailored design stacks for any tech/gaming video.")
+    p_ad.add_argument("--category", default=None)
+    p_ad.add_argument("--footage", default="talking_head")
+    p_ad.add_argument("--transcript", default="")
 
     args = parser.parse_args(argv)
 
@@ -131,6 +139,10 @@ def main(argv: list[str] | None = None) -> int:
             sample_time=args.sample_time,
         )
         _print_json(rec)
+        return 0
+
+    if args.command == "auto-design":
+        _print_json(recommend_designs(transcript=args.transcript, category=args.category, footage_type=args.footage))
         return 0
 
     return 1

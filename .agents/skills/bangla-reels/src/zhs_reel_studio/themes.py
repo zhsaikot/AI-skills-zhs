@@ -48,6 +48,11 @@ THEME_DEFAULTS: dict[str, Any] = {
     "borderWidth": 0,
     "activeTextColor": "#091019",
     "showAccentBar": True,
+    "animationProfile": "zhs-elite",
+    "soundProfile": "clean-digital",
+    "transition": "cut",
+    "glow": False,
+    "animSpeed": 1.0,
 }
 
 REQUIRED_THEME_KEYS = ("font", "accent", "text", "panel", "opacity", "captionSize", "captionX", "captionY")

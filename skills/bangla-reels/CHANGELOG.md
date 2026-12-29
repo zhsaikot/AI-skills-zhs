@@ -1,5 +1,21 @@
 # Changelog — ZHS Reel Studio (`bangla-reels`)
 
+## [3.0.0] - 2026-12-28
+
+### Added
+- **20 genuinely distinct premium design systems** (`liquid-glass`, `spatial-ui`, `kinetic-bold`, `neon-matrix`, `esports-elite`, `aaa-cinematic`, `hud-interface`, `swiss-modern`, `luxury-black`, `tech-blueprint`, `bento-grid`, `newsroom-pro`, `retro-pixel`, `holographic`, `minimal-white`, `dark-terminal`, `manga-impact`, `documentary-pro`, `dynamic-gradient`, `zhs-elite`) — **30 total themes** preserving all 10 existing designs.
+- **10 cleanly separated modular engines**: `animation_engine.py`, `caption_engine.py`, `infographic_engine.py`, `transition_engine.py`, `sound_engine.py`, `branding_engine.py`, `auto_design.py`, `layout.py`, `color.py`, `themes.py`.
+- **15 independent Bengali-Unicode-safe caption styles** (`karaoke`, `word-pop`, `highlight-pill`, `kinetic-stack`, `cinematic-subtitle`, `sliding-mask`, `floating-words`, `bounce-caption`, `outline-fill`, `dual-tone`, `typewriter`, `spotlight`, `marker-highlight`, `giant-keyword`, `gradient-sweep`).
+- **28 reusable tech & gaming infographic components** (`infographic_engine.py`) with zero fabricated data.
+- **Intelligent Auto Design Mode** (`auto_design.py` + `zhs_reel.py auto-design` CLI) returning 3 overridable design stacks across 20 content categories.
+- **Adaptive layout** supporting all 10 footage types (`layout.py`).
+- **Interactive local Design Gallery** (`gallery/index.html`) + rendered color & grayscale proof sheets (`flagships-preview.jpg`, `flagships-grayscale.jpg`, `designs-20-preview.jpg`, `designs-20-grayscale.jpg`).
+- **Full Delivery Package workflow** in `SKILL.md`: every completed reel edit includes YouTube Shorts Title/Description/Tags, Instagram Reels Caption/Hashtags, and a video-specific premium `9:16` AI-generated thumbnail using local/Drive creator portrait references (kept strictly outside Git).
+
+### Fixed
+- Expanded `mask_wipe` clip bounds in `animation_engine.py` so `Swiss Modern` card text is never clipped.
+- Set crisp `\bord0\shad0` ink rendering on light-panel `marker-highlight` captions (`Swiss Modern`, `Minimal White`).
+
 ## [2.1.0] - 2026-12-28
 
 ### Added

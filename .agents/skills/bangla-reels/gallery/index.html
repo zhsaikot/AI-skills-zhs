@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZHS Reel Studio v3 — Interactive Design Gallery (30 Themes)</title>
+  <style>
+    :root { --bg: #070b12; --card: #0f172a; --border: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #10f5a0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    header { padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    h1 { margin: 0; font-size: 20px; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    select, button, input[type="color"] { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; font-size: 12px; cursor: pointer; }
+    button.active { border-color: var(--accent); color: var(--accent); }
+    main { display: grid; grid-template-columns: 1fr 330px; gap: 18px; padding: 18px 24px; }
+    @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
+    .stage-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .phone { aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; border: 2px solid var(--border); position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; }
+    .bg-dark { background: radial-gradient(circle at 30% 25%, #1e293b, #020617); }
+    .bg-bright { background: linear-gradient(160deg, #e2e8f0, #94a3b8); }
+    .bg-talking { background: linear-gradient(180deg, #1f2937 0%, #374151 45%, #111827 100%); }
+    .bg-gaming { background: radial-gradient(circle at 70% 20%, #7c3aed55, #0f172a 55%, #020617); }
+    .bg-screen { background: repeating-linear-gradient(0deg, #0b1120 0 24px, #111827 24px 25px); }
+    .grayscale { filter: grayscale(1); }
+    .card-box { padding: 12px 14px; transition: all .22s ease; }
+    .cap-box { text-align: center; padding: 10px 14px; font-weight: 700; font-size: 16px; transition: all .22s ease; }
+    aside { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; height: fit-content; display: flex; flex-direction: column; gap: 10px; }
+    label { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+    .grid-themes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-height: 240px; overflow-y: auto; }
+    .tbtn { text-align: left; font-size: 11px; padding: 7px 8px; }
+    .export-btn { background: var(--accent); color: #020617; font-weight: 700; border: none; padding: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>ZHS Reel Studio v3 — Interactive Design Gallery</h1>
+      <div class="sub">20 New Premium Design Systems + 10 Preserved Themes • 15 Caption Styles • Side-by-Side &amp; Grayscale Check</div>
+    </div>
+    <div class="controls">
+      <select id="backdrop">
+        <option value="bg-dark">Backdrop: Dark Studio</option>
+        <option value="bg-bright">Backdrop: Bright Footage</option>
+        <option value="bg-talking">Backdrop: Talking Head</option>
+        <option value="bg-gaming">Backdrop: Gaming</option>
+        <option value="bg-screen">Backdrop: Screen Recording</option>
+      </select>
+      <button id="toggleCompare">Compare Side-by-Side</button>
+      <button id="toggleGray">Grayscale Check</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage-wrap" id="stage"></section>
+    <aside>
+      <strong>Design Systems (20 Flagship + Classic)</strong>
+      <div class="grid-themes" id="themeList"></div>
+      <label>Caption Style (15)
+        <select id="capStyle"></select>
+      </label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <label>Accent <input type="color" id="accentCol" /></label>
+        <label>Panel <input type="color" id="panelCol" /></label>
+      </div>
+      <label>Opacity <input type="range" id="opacity" min="0.4" max="1" step="0.02" /></label>
+      <label>Border Radius <input type="range" id="radius" min="0" max="40" step="1" /></label>
+      <label>Animation Speed <input type="range" id="speed" min="0.5" max="1.6" step="0.05" /></label>
+      <label>Branding Handle <input type="text" id="handle" placeholder="@zhsaikot" style="background:#070b12;color:#fff;border:1px solid #334155;border-radius:6px;padding:6px;" /></label>
+      <button class="export-btn" id="exportBtn">Export Custom Preset JSON</button>
+      <div class="sub">Static renders: <code>assets/banners/designs-20-preview.jpg</code> &amp; <code>flagships-grayscale.jpg</code></div>
+    </aside>
+  </main>
+
+  <script>
+    const THEMES = [
+      { id:"liquid-glass", name:"Liquid Glass", accent:"#7DD3FC", panel:"#0F172A", text:"#F8FAFC", op:0.56, r:38, cap:"spotlight", card:"liquid-glass" },
+      { id:"spatial-ui", name:"Spatial UI", accent:"#60A5FA", panel:"#111827", text:"#F8FAFC", op:0.72, r:34, cap:"spotlight", card:"spatial-ui" },
+      { id:"kinetic-bold", name:"Kinetic Bold", accent:"#FFE600", panel:"#0D0D0D", text:"#09090B", op:0.94, r:8, cap:"kinetic-stack", card:"kinetic-bold" },
+      { id:"neon-matrix", name:"Neon Matrix", accent:"#00FF66", panel:"#050E09", text:"#E2FFE8", op:0.92, r:4, cap:"typewriter", card:"neon-matrix" },
+      { id:"esports-elite", name:"Esports Elite", accent:"#FF2E63", panel:"#0C0E1A", text:"#FFFFFF", op:0.94, r:6, cap:"word-pop", card:"esports-elite" },
+      { id:"aaa-cinematic", name:"AAA Cinematic", accent:"#EAB308", panel:"#0A0A0A", text:"#FEFCE8", op:0.78, r:2, cap:"cinematic-subtitle", card:"aaa-cinematic" },
+      { id:"hud-interface", name:"HUD Interface", accent:"#38BDF8", panel:"#061320", text:"#F0F9FF", op:0.76, r:2, cap:"outline-fill", card:"hud-interface" },
+      { id:"swiss-modern", name:"Swiss Modern", accent:"#E11D48", panel:"#F4F4F5", text:"#18181B", op:0.96, r:0, cap:"marker-highlight", card:"swiss-modern" },
+      { id:"luxury-black", name:"Luxury Black", accent:"#D4AF37", panel:"#0A0908", text:"#FAF9F6", op:0.95, r:2, cap:"floating-words", card:"luxury-black" },
+      { id:"tech-blueprint", name:"Tech Blueprint", accent:"#93C5FD", panel:"#0B2545", text:"#FFFFFF", op:0.90, r:2, cap:"sliding-mask", card:"tech-blueprint" },
+      { id:"bento-grid", name:"Bento Grid", accent:"#34D399", panel:"#111827", text:"#F8FAFC", op:0.90, r:26, cap:"dual-tone", card:"bento-grid" },
+      { id:"newsroom-pro", name:"Newsroom Pro", accent:"#DC2626", panel:"#0F172A", text:"#FFFFFF", op:0.95, r:2, cap:"karaoke", card:"newsroom-pro" },
+      { id:"retro-pixel", name:"Retro Pixel", accent:"#FACC15", panel:"#1E1B4B", text:"#FFFFFF", op:1.0, r:0, cap:"bounce-caption", card:"retro-pixel" },
+      { id:"holographic", name:"Holographic", accent:"#F472B6", panel:"#16102B", text:"#FFFFFF", op:0.78, r:26, cap:"gradient-sweep", card:"holographic" },
+      { id:"minimal-white", name:"Minimal White", accent:"#2563EB", panel:"#FFFFFF", text:"#0F172A", op:0.96, r:18, cap:"marker-highlight", card:"minimal-white" },
+      { id:"dark-terminal", name:"Dark Terminal", accent:"#22C55E", panel:"#0D1117", text:"#E2E8F0", op:0.95, r:14, cap:"typewriter", card:"dark-terminal" },
+      { id:"manga-impact", name:"Manga Impact", accent:"#FFFFFF", panel:"#09090B", text:"#09090B", op:1.0, r:0, cap:"giant-keyword", card:"manga-impact" },
+      { id:"documentary-pro", name:"Documentary Pro", accent:"#D97706", panel:"#1C1917", text:"#F5F5F4", op:0.80, r:0, cap:"cinematic-subtitle", card:"documentary-pro" },
+      { id:"dynamic-gradient", name:"Dynamic Gradient", accent:"#FB7185", panel:"#1E1033", text:"#FFFFFF", op:0.88, r:30, cap:"gradient-sweep", card:"dynamic-gradient" },
+      { id:"zhs-elite", name:"ZHS Elite", accent:"#10F5A0", panel:"#07111A", text:"#FFFFFF", op:0.92, r:14, cap:"dual-tone", card:"zhs-elite" },
+      { id:"mint", name:"Mint (Classic)", accent:"#53FFB7", panel:"#091019", text:"#FFFFFF", op:0.87, r:20, cap:"highlight-pill", card:"numbered-underline" },
+    ];
+    const CAPS = ["karaoke","word-pop","highlight-pill","kinetic-stack","cinematic-subtitle","sliding-mask","floating-words","bounce-caption","outline-fill","dual-tone","typewriter","spotlight","marker-highlight","giant-keyword","gradient-sweep"];
+
+    let active = { ...THEMES[0] };
+    let compare = false;
+    let gray = false;
+    let backdrop = "bg-dark";
+
+    const capSel = document.getElementById("capStyle");
+    CAPS.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; capSel.appendChild(o); });
+
+    function renderPhone(t, label) {
+      const cardBg = (t.card === "kinetic-bold" || t.card === "manga-impact") ? t.accent : t.panel;
+      const cardText = (t.card === "kinetic-bold" || t.card === "manga-impact") ? "#09090B" : t.text;
+      const clip = t.card === "kinetic-bold" ? "polygon(6% 0, 100% 0, 94% 100%, 0 100%)" :
+                   (t.card === "esports-elite" || t.card === "zhs-elite") ? "polygon(0 12px, 12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%)" : "none";
+      const border = t.card === "swiss-modern" || t.card === "editorial" ? `border-left:10px solid ${t.accent}` : `border:2px solid ${t.accent}`;
+      const capBorder = t.cap === "floating-words" ? `border-bottom:3px solid ${t.accent};background:transparent;` : `background:${t.panel};opacity:${t.op};border-radius:${t.r}px;border:1.5px solid ${t.accent};`;
+      const handle = document.getElementById("handle").value.trim();
+      return `
+        <div class="phone ${backdrop} ${gray ? "grayscale" : ""}">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:#e2e8f0;opacity:.8;">
+            <span>${label}</span><span>${handle || "@zhs"}</span>
+          </div>
+          <div class="card-box" style="background:${cardBg};opacity:${t.op};border-radius:${t.r}px;${border};clip-path:${clip};color:${cardText};">
+            <div style="font-size:10px;font-weight:700;letter-spacing:.7px;opacity:.85;">${t.card.toUpperCase()}</div>
+            <div style="font-size:18px;font-weight:800;margin-top:3px;">${t.name}</div>
+          </div>
+          <div style="flex:1"></div>
+          <div class="cap-box" style="${capBorder};color:${t.card==='swiss-modern'||t.card==='minimal-white'?t.text:'#fff'};">
+            বাংলা <span style="color:${t.accent}">টেক</span> রিল
+          </div>
+        </div>`;
+    }
+
+    function draw() {
+      const stage = document.getElementById("stage");
+      stage.innerHTML = renderPhone(active, "ACTIVE") + (compare ? renderPhone(THEMES[20], "CLASSIC MINT") : "");
+      document.getElementById("accentCol").value = active.accent;
+      document.getElementById("panelCol").value = active.panel;
+      document.getElementById("opacity").value = active.op;
+      document.getElementById("radius").value = active.r;
+      capSel.value = active.cap;
+    }
+
+    const list = document.getElementById("themeList");
+    THEMES.forEach(t => {
+      const b = document.createElement("button");
+      b.className = "tbtn";
+      b.innerHTML = `<span style="display:inline-block;width:8px;height:8px;border-radius:99px;background:${t.accent};margin-right:5px;"></span>${t.name}`;
+      b.onclick = () => { active = { ...t }; draw(); };
+      list.appendChild(b);
+    });
+
+    document.getElementById("backdrop").onchange = e => { backdrop = e.target.value; draw(); };
+    document.getElementById("toggleCompare").onclick = e => { compare = !compare; e.target.classList.toggle("active", compare); draw(); };
+    document.getElementById("toggleGray").onclick = e => { gray = !gray; e.target.classList.toggle("active", gray); draw(); };
+    capSel.onchange = e => { active.cap = e.target.value; draw(); };
+    document.getElementById("accentCol").oninput = e => { active.accent = e.target.value; draw(); };
+    document.getElementById("panelCol").oninput = e => { active.panel = e.target.value; draw(); };
+    document.getElementById("opacity").oninput = e => { active.op = parseFloat(e.target.value); draw(); };
+    document.getElementById("radius").oninput = e => { active.r = parseInt(e.target.value, 10); draw(); };
+    document.getElementById("handle").oninput = draw;
+    document.getElementById("exportBtn").onclick = () => {
+      const out = { name: active.name + " Custom", font: "Hind Siliguri", accent: active.accent, text: active.text, panel: active.panel, opacity: active.op, radius: active.r, captionStyle: active.cap, cardStyle: active.card, animSpeed: parseFloat(document.getElementById("speed").value) };
+      const blob = new Blob([JSON.stringify(out, null, 2) + "\n"], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${active.id}-custom.json`; a.click();
+    };
+    draw();
+  </script>
+</body>
+</html>

@@ -15,21 +15,17 @@ PLATFORM_SAFE_ZONES: dict[str, dict[str, int]] = {
 }
 
 VALID_GRAPHICS_TYPES = {
-    "HookTitle",
-    "FeatureCard",
-    "StatCounter",
-    "ComparisonCard",
-    "StepIndicator",
-    "TechLogoReveal",
-    "PriceTag",
-    "CodeBlock",
-    "ScreenHighlight",
-    "AnimatedArrow",
-    "ProgressBar",
-    "BeforeAfter",
-    "WarningCard",
-    "SocialCTA",
-    "EndCard",
+    # Legacy v2 components
+    "HookTitle", "FeatureCard", "StatCounter", "ComparisonCard", "StepIndicator",
+    "TechLogoReveal", "PriceTag", "CodeBlock", "ScreenHighlight", "AnimatedArrow",
+    "ProgressBar", "BeforeAfter", "WarningCard", "SocialCTA", "EndCard",
+    # Universal v3 Infographic Library (28 components)
+    "ProductSpec", "PriceReveal", "FeatureHighlight", "AnimatedStat",
+    "PercentageCounter", "BenchmarkChart", "FpsCounter", "BatteryIndicator",
+    "CameraSpec", "ProductComparison", "VsScreen", "ProsCons", "RatingCard",
+    "KeyboardShortcut", "CursorHighlight", "ScreenMagnifier",
+    "TerminalAnimation", "AiPromptViz", "BreakingNews", "TimelineViz",
+    "GameTitleReveal", "AchievementToast", "LowerThird", "EndScreen",
 }
 
 

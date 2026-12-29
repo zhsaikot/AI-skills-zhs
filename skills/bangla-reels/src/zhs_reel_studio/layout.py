@@ -12,6 +12,16 @@ from .schema import PLATFORM_SAFE_ZONES
 # Preset vertical slots (in 1080x1920 playres coordinates) keyed by subject location
 SUBJECT_ZONE_SLOTS: dict[str, dict[str, int]] = {
     "talking_head": {"cardY": 164, "captionY": 1340},
+    "mobile_monitor": {"cardY": 146, "captionY": 1440},
+    "fullscreen_gameplay": {"cardY": 136, "captionY": 1480},
+    "desktop_screen": {"cardY": 146, "captionY": 1440},
+    "mobile_screen": {"cardY": 142, "captionY": 1490},
+    "product_closeup": {"cardY": 154, "captionY": 1450},
+    "facecam_gameplay": {"cardY": 140, "captionY": 1160},
+    "landscape": {"cardY": 160, "captionY": 1420},
+    "vertical": {"cardY": 164, "captionY": 1340},
+    "multicam": {"cardY": 152, "captionY": 1380},
+    # Legacy aliases
     "screen_top": {"cardY": 146, "captionY": 1440},
     "screen_full": {"cardY": 142, "captionY": 1480},
     "center": {"cardY": 158, "captionY": 1410},

@@ -66,8 +66,9 @@ def build_and_mix_audio(
         fade_in_d = min(0.009, max(0.003, d * 0.2))
         fade_out_st = max(0.0, d - fade_out_d - 0.001)
         graph.append(
-            f"[0:a:0]atrim=start={a:.4f}:duration={d:.4f},asetpts=PTS-STARTPTS,"
-            f"apad=whole_dur={d:.4f},atrim=duration={d:.4f},"
+            f"[0:a:0]atrim=start={a:.6f}:duration={d:.6f},asetpts=PTS-STARTPTS,"
+            f"aresample=48000:async=1:first_pts=0,aformat=channel_layouts=stereo,"
+            f"apad=whole_dur={d:.6f},atrim=0:{d:.6f},asetpts=PTS-STARTPTS,"
             f"afade=t=in:d={fade_in_d:.4f},afade=t=out:st={fade_out_st:.4f}:d={fade_out_d:.4f}[a{i}]"
         )
 
@@ -77,7 +78,7 @@ def build_and_mix_audio(
         f"highpass=f=80,afftdn=nr={denoise:.1f}:nf=-40,"
         f"equalizer=f=3000:t=q:w=1:g=1.5,"
         f"loudnorm=I={target_lufs:.1f}:LRA=7:TP={true_peak:.1f},"
-        f"aresample=48000,aformat=channel_layouts=stereo[voice]"
+        f"aresample=48000:async=1:first_pts=0,aformat=channel_layouts=stereo[voice]"
     )
 
     input_idx = 0
@@ -86,8 +87,8 @@ def build_and_mix_audio(
         args += ["-stream_loop", "-1", "-i", music_path]
         fade_st = max(0.0, total_duration - 0.5)
         graph.append(
-            f"[{input_idx}:a]aresample=48000,aformat=channel_layouts=stereo,"
-            f"atrim=duration={total_duration:.4f},volume={music_db:.1f}dB,"
+            f"[{input_idx}:a]aresample=48000:async=1:first_pts=0,aformat=channel_layouts=stereo,"
+            f"atrim=0:{total_duration:.6f},asetpts=PTS-STARTPTS,volume={music_db:.1f}dB,"
             f"afade=t=out:st={fade_st:.4f}:d=0.5[bed_raw]"
         )
         if ducking:
@@ -114,14 +115,19 @@ def build_and_mix_audio(
                 ms = max(0, round(float(row[0]) * 1000) - (170 if kind == "whoosh" else 0))
                 label = f"[{kind}{j}]"
                 graph.append(
-                    f"[{input_idx}:a]aresample=48000,aformat=channel_layouts=stereo,"
+                    f"[{input_idx}:a]aresample=48000:async=1:first_pts=0,aformat=channel_layouts=stereo,"
                     f"atrim=duration=0.6,afade=t=out:st=0.42:d=0.17,volume={gain:.1f}dB,adelay={ms}:all=1{label}"
                 )
                 mix_inputs.append(label)
 
+    # Clamp final audio strictly to exact video duration after loudnorm/alimiter to prevent tail drift
     graph.append(
         "".join(mix_inputs)
-        + f"amix=inputs={len(mix_inputs)}:duration=first:normalize=0,alimiter=limit=0.91:level=0:latency=1[a]"
+        + f"amix=inputs={len(mix_inputs)}:duration=first:normalize=0,"
+        f"alimiter=limit=0.91:level=0:latency=1,"
+        f"aresample=48000:async=1:first_pts=0,"
+        f"apad=whole_dur={total_duration:.6f},"
+        f"atrim=0:{total_duration:.6f},asetpts=PTS-STARTPTS[a]"
     )
-    run_ffmpeg([*args, "-filter_complex", ";".join(graph), "-map", "[a]", dest_wav], overwrite=True)
+    run_ffmpeg([*args, "-filter_complex", ";".join(graph), "-map", "[a]", "-t", f"{total_duration:.6f}", dest_wav], overwrite=True)
     return measure_audio_stats(dest_wav)

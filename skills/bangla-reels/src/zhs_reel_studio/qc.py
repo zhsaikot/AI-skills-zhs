@@ -47,7 +47,7 @@ def run_qc(
         issues.append(f"Video duration {v_dur:.3f}s deviates from expected {expected_duration:.3f}s.")
     if expected_frames and nb_frames and nb_frames != expected_frames:
         issues.append(f"Frame count mismatch: expected {expected_frames}, got {nb_frames}.")
-    if av_drift > 0.08:
+    if av_drift > 0.05:
         issues.append(f"Audio/video drift too large: {av_drift:.3f}s.")
 
     font_path = resolve_font_path(str(theme.get("font", "Hind Siliguri")))

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ZHS Reel Studio v3.3 CLI — doctor, validate, migrate, themes, analyze, render, qc, memory."""
+"""ZHS Reel Studio v3.4 CLI — doctor, validate, migrate, themes, analyze, render, qc, memory."""
 
 from __future__ import annotations
 
@@ -39,6 +39,7 @@ def main(argv: list[str] | None = None) -> int:
 
     assets = sub.add_parser("assets", help="Print a word-timed list of required Arena logos.")
     assets.add_argument("project", type=Path)
+    assets.add_argument("--offline", action="store_true", help="Only check local artwork")
     p_val = sub.add_parser("validate", help="Validate a project.json (v1 or v2).")
     p_val.add_argument("project", type=Path)
 
@@ -123,7 +124,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "assets":
         from zhs_reel_studio.arena import inventory
-        _print_json(inventory(json.loads(args.project.read_text(encoding="utf-8-sig")), args.project.resolve().parent))
+        _print_json(inventory(json.loads(args.project.read_text(encoding="utf-8-sig")), args.project.resolve().parent, fetch=not args.offline))
         return 0
 
     if args.command == "direct":

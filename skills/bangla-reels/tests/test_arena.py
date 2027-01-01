@@ -20,7 +20,7 @@ class ArenaTests(unittest.TestCase):
     def test_missing_and_custom(self):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp)
-            p = {"arena": {}, "captions":[[0,2,"Steam"], [2,4,"Jet",2.4,"Drive"]]}
+            p = {"arena": {"autoLogos":False}, "captions":[[0,2,"Steam"], [2,4,"Jet",2.4,"Drive"]]}
             with self.assertRaisesRegex(ValueError,"steam.png"):
                 prepare(p,home,home,home,False)
             self.assertIn("steam.png",(home/"assets.md").read_text(encoding="utf8"))

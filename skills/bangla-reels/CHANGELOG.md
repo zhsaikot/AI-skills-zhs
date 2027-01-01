@@ -1,5 +1,11 @@
 # Changelog — ZHS Reel Studio (`bangla-reels`)
 
+## [3.4.0]
+
+- Added local-first Arena logo resolution, downloaded image checks, source records and offline controls.
+- Added ordered game recording folders, including synced Drive, and a shot-level list of gaps.
+- Added host instructions for connected Drive and verified online fallback before asking for missing media.
+
 ## [3.3.0]
 
 - Added Arena controller illustration, numeric dials, artwork from local PNG/WebP files and stacked Bengali caption animation.

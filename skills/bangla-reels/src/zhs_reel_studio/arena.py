@@ -4,10 +4,15 @@ import re
 import unicodedata
 from pathlib import Path
 
+from .logos import acquire, provenance
 from .fonts import fit_caption_size
 from .text import sanitize_ass_text
 
 NAMES = {
+    "GitHub": ["গিটহাব"], "OBS Studio": ["OBS"], "Twitch": ["টুইচ"],
+    "Visual Studio Code": ["vs code","vscode"], "Windows": ["উইন্ডোজ"],
+    "Spotify": ["স্পটিফাই"], "Telegram": ["টেলিগ্রাম"], "WhatsApp": ["হোয়াটসঅ্যাপ"],
+    "Linux": ["লিনাক্স"], "Reddit": ["রেডিট"], "Docker": ["ডকার"],
     "Antigravity": ["anti gravity", "এন্টিক্যাপ্টি", "এন্টিগ্র্যাভিটি", "অ্যান্টিগ্র্যাভিটি", "এন্টিগ্রাভিটি", "অ্যান্টিগ্রাভিটি"],
     "ChatGPT": ["chat gpt", "চ্যাটজিপিটি", "চ্যাট জিপিটি"],
     "YouTube": ["ইউটিউব"], "Steam": ["স্টিম"], "Xbox": ["এক্সবক্স"],
@@ -90,7 +95,7 @@ def cues(project):
     return events
 
 
-def inventory(project, folder, out=None):
+def inventory(project, folder, out=None, *, fetch=False):
     cfg = project.get("arena") or {}
     root = (folder / cfg.get("assets", "assets")).resolve()
     # A file named after a product also registers it, even without a dictionary entry.
@@ -104,12 +109,23 @@ def inventory(project, folder, out=None):
                 brands[name] = {"file": f.name, **brands.get(name,{})}
     items = cues(dict(project, arena=dict(cfg, brands=brands)))
     missing = []
+    checked = {}
     for item in items:
         if "file" not in item:
             continue
         path = (root / item["file"]).resolve()
         if root not in path.parents or path.suffix.lower() not in (".png",".webp"):
             raise ValueError("Use local PNG/WebP files inside arena.assets")
+        settings = brands.get(item["title"], {})
+        if path not in checked:
+            if path.is_file():
+                source = provenance(path)
+                checked[path] = {"sourceUrl":source} if source else {}
+            elif fetch and cfg.get("autoLogos", True) and settings.get("download", True):
+                checked[path] = acquire(item["title"], path, settings)
+            else:
+                checked[path] = {"reason":"local only"}
+        item.update(checked[path])
         item["available"] = path.is_file()
         if not item["available"]:
             missing.append(item["file"])
@@ -120,6 +136,10 @@ def inventory(project, folder, out=None):
         for c in items:
             status = ("আছে" if c.get("available") else "দিতে হবে") if "file" in c else "নিজে তৈরি হবে"
             lines.append(f"- {c['start']:.2f}–{c['end']:.2f}s — {c['title']} {c['label']} · {status} {c.get('file','')}")
+            if c.get("sourceUrl"):
+                lines.append("  - উৎস " + c["sourceUrl"])
+            if c.get("reason"):
+                lines.append("  - " + c["reason"])
         (out/"assets.md").write_text("\n".join(lines)+"\n", encoding="utf8")
         (out/"assets.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf8")
     return report
@@ -155,7 +175,7 @@ def caption(idx, words, times, wide, emit, cfg):
 def prepare(project, folder, out, cache, preview):
     from .arena_art import paint
     from .paths import stable_hash, file_fingerprint
-    report = inventory(project, folder, out)
+    report = inventory(project, folder, out, fetch=True)
     if report["missing"] and not preview:
         raise ValueError("Missing Arena assets. See assets.md or use --preview. Supply " + ", ".join(report["missing"]))
     root = Path(report["folder"])

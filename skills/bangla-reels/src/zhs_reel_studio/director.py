@@ -7,6 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 from .arena import inventory
+from .footage import collect
 from .auto_design import recommend_designs
 from .env import ffprobe_json, require_binary
 from .paths import resolve_media_path, rewrite_project_paths
@@ -102,6 +103,9 @@ def plan(project, folder, profile=None, category=None, footage="talking_head", a
         theme.update(animSpeed=1.28 if fast else .92, panel="#0B1220", text="#F8FAFF",
                      activeTextColor="#08111B", opacity=.94 if light else .89)
         theme["accent"] = profile["accent"] or "#74ECD7"
+    library = collect(project, folder)
+    if library:
+        report["gameFootage"] = library
     assets = project.get("broll", [])
     taken = {c["brollIndex"] for c in project["clips"] if "brollIndex" in c}
     matches = []
@@ -118,6 +122,8 @@ def plan(project, folder, profile=None, category=None, footage="talking_head", a
             for time, word in zip([row[0], *row[3::2]], row[2::2]):
                 if start <= time < end:
                     spoken.update(tokens(word))
+        requested = [r for r,group in zip(library,project.get("gameFootage",[]))
+                     if any(tokens(tag) and tokens(tag) <= spoken for tag in [group["game"],*group.get("aliases",[])])]
         candidates = []
         for j, asset in enumerate(assets):
             if j in taken:
@@ -129,13 +135,23 @@ def plan(project, folder, profile=None, category=None, footage="talking_head", a
             path = resolve_media_path(assets[j]["source"], folder)
             if not path or not path.is_file():
                 continue
-            data = ffprobe_json(path)
-            stream = next((s for s in data["streams"] if s["codec_type"] == "video"), None)
-            if stream and float(stream.get("duration") or data["format"]["duration"]) >= end-start+assets[j].get("in",0):
+            try:
+                data = ffprobe_json(path)
+                stream = next((s for s in data["streams"] if s["codec_type"] == "video"), None)
+                length = float(stream.get("duration") or data["format"]["duration"]) if stream else 0
+            except (RuntimeError, ValueError, KeyError, OSError, TypeError):
+                report.setdefault("unreadableAssets", []).append(j)
+                continue
+            if length >= end-start+assets[j].get("in",0):
                 clip["brollIndex"] = j
                 taken.add(j)
                 matches.append(dict(shot=idx+1, tags=tags, asset=j))
                 break
+        for r in requested:
+            chosen = assets[clip["brollIndex"]] if "brollIndex" in clip else {}
+            applied = chosen.get("game") == r["game"] or any(
+                tokens(tag) == tokens(r["game"]) for tag in chosen.get("tags", []))
+            r["shots" if applied else "unmatched"].append(dict(shot=idx+1,start=start,end=end))
     matched = inventory(project, folder)["cues"]
     if matched or report["detected_category"] in ("pc-gaming","mobile-gaming","game-review","gaming-highlights","benchmark"):
         project.setdefault("arena", {})
@@ -211,7 +227,7 @@ def direct(path, out, reference=None, category=None, footage="talking_head", aut
         raise ValueError("; ".join(errors))
     out.mkdir(parents=True, exist_ok=False)
     if "arena" in project:
-        report["assets"] = inventory(project, path.parent, out)
+        report["assets"] = inventory(project, path.parent, out, fetch=True)
     for name, data in (("project", rewrite_project_paths(project, path.parent, out)), ("direction", report),
                       ("style", dict(project["theme"], look=project["look"], captionStyle=project["captionStyle"]))):
         (out / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")

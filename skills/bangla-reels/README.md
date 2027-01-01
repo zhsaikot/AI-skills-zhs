@@ -6,12 +6,16 @@
   <img src="https://img.shields.io/badge/Category-Bengali%20Tech%20Reels-10B981?style=flat-square" alt="Bengali Tech Reels" />
   <img src="https://img.shields.io/badge/Format-16x9%20and%209x16-0EA5E9?style=flat-square" alt="Landscape and portrait" />
   <img src="https://img.shields.io/badge/Default%20Theme-Mint-53FFB7?style=flat-square&amp;labelColor=091019" alt="Mint Default Theme" />
-  <img src="https://img.shields.io/badge/Version-3.3.0-8B5CF6?style=flat-square" alt="Version 3.3.0" />
+  <img src="https://img.shields.io/badge/Version-3.4.0-8B5CF6?style=flat-square" alt="Version 3.4.0" />
 </p>
 
 # Bangla Reels Skill
 
 Edit **Bengali tech and gaming videos** (`1920×1080` and `1080×1920`) from local footage using a non-destructive, editable, versioned workflow — complete with word-by-word Bangla captions, animated tech callout cards, natural HDR-to-SDR screen grading, voice cleanup, and reusable themes.
+
+## Asset sourcing 3.4
+
+[Logo downloads and game footage from local or synced Drive folders](references/sources.md). Missing supported logos are fetched automatically for Arena jobs. Use `arena.autoLogos=false` to stay offline.
 
 ## Arena 3.3
 

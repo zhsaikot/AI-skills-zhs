@@ -1,5 +1,10 @@
 # Changelog — ZHS Reel Studio (`bangla-reels`)
 
+## [3.5.0]
+
+- Added a reusable categorized logo library, web tool pronunciation matching and optional Devicon rendering.
+- Added light backgrounds for dark artwork. Existing flat asset folders remain supported.
+
 ## [3.4.0]
 
 - Added local-first Arena logo resolution, downloaded image checks, source records and offline controls.

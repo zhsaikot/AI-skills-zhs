@@ -7,6 +7,8 @@ from pathlib import Path
 from urllib.error import URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from .library import DEV
+
 OFFICIAL = {
     "antigravity": "https://antigravity.google/assets/image/antigravity-logo.png",
 }
@@ -81,15 +83,30 @@ def provenance(path):
 def acquire(name, path: Path, settings):
     """Never replace creator files or accept network addresses from a timeline."""
     key = name.casefold()
-    slug = settings.get("catalog", CATALOG.get(key))
+    slug = settings.get("catalog", CATALOG.get(key, DEV.get(key)))
     urls = [OFFICIAL[key]] if key in OFFICIAL else []
+    if key in DEV and "catalog" not in settings:
+        icon = DEV[key]
+        from importlib.util import find_spec
+        if find_spec("resvg_py"):
+            urls.append(f"https://raw.githubusercontent.com/devicons/devicon/master/icons/{icon}/{icon}-original.svg")
     if isinstance(slug,str) and re.fullmatch("[a-z0-9][a-z0-9-]{0,79}",slug):
         urls.append(f"https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/{slug}.png")
     if not urls:
         return {"reason":"no verified source"}
     for url in urls:
         try:
-            image = normalize(download(url),path.suffix.lower())
+            data = download(url)
+            if url.endswith(".svg"):
+                from resvg_py import svg_to_bytes
+                svg = data.decode("utf-8")
+                if re.search(r"<!DOCTYPE|<!ENTITY|<image|<script|@import|href\s*=\s*[\"'](?!#)|url\(\s*(?!#)",svg,re.I):
+                    continue
+                try:
+                    data = svg_to_bytes(svg_string=svg,width=512,height=512,skip_system_fonts=True)
+                except (ValueError,RuntimeError):
+                    continue
+            image = normalize(data,path.suffix.lower())
         except (OSError, URLError, ValueError, SyntaxError, OverflowError):
             continue
         path.parent.mkdir(parents=True,exist_ok=True)

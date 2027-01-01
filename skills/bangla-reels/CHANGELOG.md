@@ -2,6 +2,8 @@
 
 ## [3.5.0]
 
+- Preserve raster fallback when the optional SVG converter is missing or incompatible.
+
 - Added a reusable categorized logo library, web tool pronunciation matching and optional Devicon rendering.
 - Added light backgrounds for dark artwork. Existing flat asset folders remain supported.
 

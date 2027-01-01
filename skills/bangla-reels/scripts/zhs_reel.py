@@ -84,7 +84,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "validate":
         data = json.loads(args.project.read_text(encoding="utf-8-sig"))
-        errors = validate_project(data)
+        errors = validate_project(data, project_dir=args.project.resolve().parent)
         _print_json({"ok": len(errors) == 0, "errors": errors})
         return 0 if not errors else 1
 

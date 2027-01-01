@@ -4,6 +4,7 @@
 
 - Optional word-anchored impact and rail titles, resolved storyboard.json and overlap warnings.
 - Per-clip eased background push-in independent of ASS captions, with cache invalidation.
+- Motion titles share caption vocabulary correction, and title width is checked during validation before creating a render output.
 - See [motion guide](references/motion.md) for an editable tech and gaming example.
 
 ## [3.0.0] - 2026-12-28

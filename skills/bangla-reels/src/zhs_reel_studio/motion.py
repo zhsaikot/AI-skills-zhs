@@ -2,6 +2,7 @@
 from math import isfinite
 
 from .fonts import fit_caption_size, measure_text_width
+from .text import normalize_caption_word, sanitize_ass_text
 
 
 def resolve_beats(project, duration):
@@ -26,6 +27,7 @@ def resolve_beats(project, duration):
         style = beat.get("style", "impact")
         if style not in ("impact", "rail"):
             raise ValueError(f"{prefix} style must be impact or rail")
+        word = normalize_caption_word(word, project.get("vocabulary") or {})
         title = beat.get("title", word)
         if not isinstance(title, str) or not title.strip() or any(c in title for c in "{}\\\r\n"):
             raise ValueError(f"{prefix} requires a plain single-line title")
@@ -61,6 +63,24 @@ def push_filter(clip, frames, fps):
             "setsar=1,format=yuv420p,")
 
 
+def motion_title_size(beat, zone, font):
+    """Use the same safe-zone/font fit for preflight and drawing."""
+    width = 1080 - zone["right"] - zone["left"] - 40
+    title = beat["title"]
+    size, _ = fit_caption_size(title, font, 92 if beat["style"] == "rail" else 140, width - 64)
+    if measure_text_width(title, font, size) > width - 64:
+        raise ValueError(
+            f"motionBeats caption {beat['caption']}, word {beat['word']}: "
+            "Shorten motion title to fit the selected font and safe zone."
+        )
+    return size
+
+
+def validate_beat_layout(beats, zone, font):
+    for beat in beats:
+        motion_title_size(beat, zone, sanitize_ass_text(font))
+
+
 def draw_beats(beats, zone, font, accent, foreground, panel, emit):
     left = zone["left"] + 20
     width = 1080 - zone["right"] - left - 20
@@ -68,9 +88,7 @@ def draw_beats(beats, zone, font, accent, foreground, panel, emit):
     for beat in beats:
         a, b, title = beat["start"], beat["end"], beat["title"]
         rail = beat["style"] == "rail"
-        size, _ = fit_caption_size(title, font, 92 if rail else 140, width - 64)
-        if measure_text_width(title, font, size) > width - 64:
-            raise ValueError("Shorten motion title: " + title)
+        size = motion_title_size(beat, zone, font)
         x = left + 40 if rail else left + width // 2
         y = top + 90
         ms = min(250, round((b-a)*550))

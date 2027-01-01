@@ -27,7 +27,7 @@ Example project for a narrated source at least three seconds long. Replace the s
 }
 ~~~
 
-Both indices start at 1. Moving a word timestamp moves its beat. Recheck indices after splitting or reordering caption rows. Title defaults to the indexed word. Durations are 0.25–5 seconds (default 0.85), clipped at the edit end. Order beats chronologically without overlaps. Timing follows the supplied word timestamps at ASS and video frame precision. The foreground title eases in independently of the footage. No extra ASR or external service is invoked.
+Both indices start at 1. Moving a word timestamp moves its beat. Recheck indices after splitting or reordering caption rows. Title defaults to the indexed word after the same vocabulary/spelling corrections as captions. An explicit title is kept as supplied. Durations are 0.25–5 seconds (default 0.85), clipped at the edit end. Order beats chronologically without overlaps. Timing follows the supplied word timestamps at ASS and video frame precision. The foreground title eases in independently of the footage. No extra ASR or external service is invoked. Validation measures title fit using the selected font and safe zone before rendering; shorten titles that cannot fit at the minimum size.
 
 pushIn is an additional 0–0.15 fractional zoom across a clip, slowing to a stop. It compounds with static zoom and uses focusX/focusY. Oversampling costs CPU. Leave it off for detailed UI and edge-sensitive footage. No word or camera settings change source audio.
 

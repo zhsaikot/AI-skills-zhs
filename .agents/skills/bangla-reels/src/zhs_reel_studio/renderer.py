@@ -11,6 +11,7 @@ from .audio import build_and_mix_audio
 from .color import build_color_filter, build_framing_filter, detect_color_info
 from .env import FONTS_DIR, ffprobe_json, run_ffmpeg, select_video_encoder
 from .graphics import build_ass_and_srt
+from .motion import push_filter
 from .paths import file_fingerprint, resolve_media_path, rewrite_project_paths, stable_hash
 from .qc import run_qc
 from .schema import migrate_v1_to_v2, validate_project
@@ -47,7 +48,7 @@ def render_project(
     raw_project = json.loads(project_path.read_text(encoding="utf-8-sig"))
 
     # Validate before touching disk
-    errors = validate_project(raw_project)
+    errors = validate_project(raw_project, project_dir=project_dir)
     if errors:
         raise ValueError("Project validation failed:\n- " + "\n- ".join(errors))
 
@@ -73,7 +74,7 @@ def render_project(
     is_hdr = color_info["is_hdr"] if hdr_setting == "auto" else bool(hdr_setting)
 
     # Re-validate captions/cards against exact rounded duration
-    errors = validate_project(project, duration_limit=total_duration)
+    errors = validate_project(project, duration_limit=total_duration, project_dir=project_dir, theme=theme)
     if errors:
         raise ValueError("Timeline timing validation failed:\n- " + "\n- ".join(errors))
 
@@ -90,6 +91,9 @@ def render_project(
         shutil.copytree(FONTS_DIR, fonts_cache)
 
     ass_text, srt_text, graphics_meta = build_ass_and_srt(project, theme, total_duration)
+    (out_dir / "storyboard.json").write_text(
+        json.dumps(graphics_meta["motionBeats"], indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     (out_dir / "titles.ass").write_text(ass_text, encoding="utf-8-sig")
     (cache_dir / "titles.ass").write_text(ass_text, encoding="utf-8-sig")
     (out_dir / "captions.srt").write_text(srt_text, encoding="utf-8")
@@ -132,6 +136,7 @@ def render_project(
         framing = str(clip.get("framing", "cover"))
         focus_x = float(clip.get("focusX", 0.5))
         focus_y = float(clip.get("focusY", 0.39))
+        push = push_filter(clip, n, fps)
         key = stable_hash(
             {
                 "src": src_fp,
@@ -142,6 +147,7 @@ def render_project(
                 "framing": framing,
                 "focus": [focus_x, focus_y],
                 "grade": grade_filter,
+                **({"push": push} if push else {}),
                 "enc": enc_opts,
                 "offset": frame_offset,
                 "ass": ass_hash,
@@ -152,7 +158,7 @@ def render_project(
         if not (resume and shot_path.is_file()):
             frame_vf = build_framing_filter(fps, z, color_info, framing=framing, focus_x=focus_x, focus_y=focus_y)
             vf = (
-                f"{frame_vf},{grade_filter},"
+                f"{frame_vf},{grade_filter},{push}"
                 f"setpts=PTS-STARTPTS+{frame_offset},"
                 f"ass=titles.ass:fontsdir=fonts:shaping=complex,"
                 f"setpts=PTS-STARTPTS"

@@ -175,6 +175,60 @@ class TestZhsReelStudio(unittest.TestCase):
         project["clips"][0]["pushIn"] = 0.9
         self.assertTrue(validate_project(project))
 
+    def test_motion_title_uses_caption_vocabulary(self) -> None:
+        theme, _ = load_theme("mint", SKILL_ROOT)
+        project = {
+            "schemaVersion": 2, "source": "in.mp4", "theme": "mint", "fps": 30,
+            "clips": [{"in": 0, "out": 3}],
+            "captions": [[0, 2, "ANTIGRAVTY", 0.7, "ডেমো"]],
+            "vocabulary": {"antigravty": "Antigravity", "ডেমো": "বাংলা ডেমো"},
+            "motionBeats": [{"caption": 1, "word": 1, "duration": 0.5},
+                            {"caption": 1, "word": 2, "title": "Custom label"}],
+        }
+        self.assertEqual(validate_project(project), [])
+        ass, srt, meta = build_ass_and_srt(project, theme, 3)
+        self.assertIn("Antigravity বাংলা ডেমো", srt)
+        beats = meta["motionBeats"]
+        self.assertEqual((beats[0]["spoken"], beats[0]["title"], beats[0]["start"]),
+                         ("Antigravity", "Antigravity", 0.0))
+        self.assertEqual((beats[1]["spoken"], beats[1]["title"], beats[1]["start"]),
+                         ("বাংলা ডেমো", "Custom label", 0.7))
+        titles = [line for line in ass.splitlines() if line.startswith("Dialogue: 7,")]
+        self.assertTrue(titles[0].endswith("Antigravity"))
+        self.assertTrue(titles[1].endswith("Custom label"))
+        self.assertNotIn("ANTIGRAVTY", ass)
+
+    def test_motion_width_preflight_cli_and_renderer(self) -> None:
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            job = Path(tmp)
+            path = job / "project.json"
+            (job / "custom.json").write_text(json.dumps({"font": "Hind Siliguri", "safeZone": "tiktok"}))
+            project = {
+                "schemaVersion": 2, "source": "not-created.mp4", "theme": "custom.json",
+                "fps": 30, "clips": [{"in": 0, "out": 3}],
+                "captions": [[0, 2, "নতুন"]],
+                "motionBeats": [{"caption": 1, "word": 1, "title": "A" * 300}],
+            }
+            for style in ("impact", "rail"):
+                project["motionBeats"][0]["style"] = style
+                errors = validate_project(project, project_dir=job)
+                self.assertEqual(len(errors), 1)
+                self.assertIn("Shorten motion title", errors[0])
+                path.write_text(json.dumps(project, ensure_ascii=False), encoding="utf-8")
+                result = subprocess.run(
+                    [sys.executable, str(SKILL_ROOT / "scripts/zhs_reel.py"), "validate", str(path)],
+                    cwd=SKILL_ROOT, capture_output=True, text=True, encoding="utf-8",
+                    env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"},
+                )
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn("Shorten motion title", json.loads(result.stdout)["errors"][0])
+                with self.assertRaisesRegex(ValueError, "Shorten motion title"):
+                    render_project(path, job / "out")
+                self.assertFalse((job / "out").exists())
+            project["motionBeats"][0]["title"] = "নতুন ফিচার"
+            self.assertEqual(validate_project(project, project_dir=job), [])
+
     def test_creator_memory_isolated_path(self) -> None:
         import os
 

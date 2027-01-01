@@ -48,7 +48,7 @@ def render_project(
     raw_project = json.loads(project_path.read_text(encoding="utf-8-sig"))
 
     # Validate before touching disk
-    errors = validate_project(raw_project)
+    errors = validate_project(raw_project, project_dir=project_dir)
     if errors:
         raise ValueError("Project validation failed:\n- " + "\n- ".join(errors))
 
@@ -74,7 +74,7 @@ def render_project(
     is_hdr = color_info["is_hdr"] if hdr_setting == "auto" else bool(hdr_setting)
 
     # Re-validate captions/cards against exact rounded duration
-    errors = validate_project(project, duration_limit=total_duration)
+    errors = validate_project(project, duration_limit=total_duration, project_dir=project_dir, theme=theme)
     if errors:
         raise ValueError("Timeline timing validation failed:\n- " + "\n- ".join(errors))
 

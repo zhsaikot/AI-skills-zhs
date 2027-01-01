@@ -11,6 +11,7 @@ from .caption_engine import render_caption_phrase
 from .infographic_engine import render_infographic
 from .motion import draw_beats, resolve_beats
 from .schema import PLATFORM_SAFE_ZONES
+from .text import apply_vocabulary, normalize_caption_word, sanitize_ass_text
 
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 
@@ -32,25 +33,6 @@ def format_timestamp(seconds: float, ass: bool = True) -> str:
     hours, sec = divmod(sec, 3600)
     minutes, sec = divmod(sec, 60)
     return f"{hours:01}:{minutes:02}:{sec:02}.{rem:02}" if ass else f"{hours:02}:{minutes:02}:{sec:02},{rem:03}"
-
-
-def sanitize_ass_text(text: Any) -> str:
-    s = str(text)
-    for bad, rep in (("{", "("), ("}", ")"), ("\\", "/"), ("\r", " "), ("\n", " ")):
-        s = s.replace(bad, rep)
-    return s.strip()
-
-
-def apply_vocabulary(word: str, vocab: dict[str, str]) -> str:
-    if not vocab:
-        return word
-    if word in vocab:
-        return vocab[word]
-    low = word.lower()
-    for k, v in vocab.items():
-        if k.lower() == low:
-            return v
-    return word
 
 
 def rounded_rect_path(w: int, h: int, r: int = 20) -> str:
@@ -168,7 +150,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
     cap_override = project.get("captionStyle")
     for idx, row in enumerate(project.get("captions", []), 1):
         a, b = float(row[0]), float(row[1])
-        raw_words = [apply_vocabulary(sanitize_ass_text(w), vocab) for w in row[2::2]]
+        raw_words = [normalize_caption_word(w, vocab) for w in row[2::2]]
         times = [a, *[float(t) for t in row[3::2]], b]
         srt_lines.append(f"{idx}\n{format_timestamp(a, False)} --> {format_timestamp(b, False)}\n{' '.join(raw_words)}\n")
         entry, warns = render_caption_phrase(

@@ -93,6 +93,9 @@ def paint(c, folder, target):
         if c["available"]:
             with Image.open(folder/c["file"]) as src:
                 logo=ImageOps.contain(src.convert("RGBA"),(155*s,155*s),Image.Resampling.LANCZOS)
+                from PIL import ImageStat
+                if ImageStat.Stat(logo.convert("L"), logo.getchannel("A")).mean[0] < 88:
+                    ring(x,y,111,"#F2F5FB")
                 im.alpha_composite(logo,(x*s-logo.width//2,y*s-logo.height//2))
         else:
             label(x,y,"?",115,lime,120)

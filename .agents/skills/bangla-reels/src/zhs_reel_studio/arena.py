@@ -5,6 +5,7 @@ import unicodedata
 from pathlib import Path
 
 from .logos import acquire, provenance, valid_local_image
+from .library import ALIASES, CATEGORY, index
 from .fonts import fit_caption_size
 from .text import normalize_caption_word, sanitize_ass_text
 
@@ -21,6 +22,8 @@ NAMES = {
     "Fortnite": ["ফোর্টনাইট"], "Minecraft": ["মাইনক্রাফট"], "GTA": ["জিটিএ"],
     "Gemini": ["জেমিনি"], "Claude": ["ক্লড"], "Unity": ["ইউনিটি"],
 }
+for product in CATEGORY:
+    NAMES.setdefault(product, []).extend(ALIASES.get(product, []))
 PAD = {"গেম", "গেমিং", "game", "gaming", "gameplay", "গেমপ্লে", "controller", "কন্ট্রোলার"}
 UNIT = {"fps":"FPS", "এফপিএস":"FPS", "hz":"Hz", "হার্টজ":"Hz", "ms":"ms", "জিবি":"GB", "gb":"GB", "%":"%"}
 
@@ -101,14 +104,8 @@ def inventory(project, folder, out=None, *, fetch=False):
     cfg = project.get("arena") or {}
     root = (folder / cfg.get("assets", "assets")).resolve()
     # A file named after a product also registers it, even without a dictionary entry.
-    brands = dict(cfg.get("brands", {}))
-    names = {n.casefold():n for n in [*NAMES, *brands]}
-    if root.is_dir():
-        for f in sorted(root.iterdir()):
-            if f.suffix.lower() in (".png", ".webp") and f.is_file():
-                key = f.stem.replace("-", " ").replace("_", " ")
-                name = names.get(key.casefold(), key)
-                brands[name] = {"file": f.name, **brands.get(name,{})}
+    brands = {n:dict(v) for n,v in cfg.get("brands", {}).items()}
+    index(root, NAMES, brands)
     items = cues(dict(project, arena=dict(cfg, brands=brands)))
     missing = []
     checked = {}
@@ -188,7 +185,7 @@ def prepare(project, folder, out, cache, preview):
     root = Path(report["folder"])
     for c in report["cues"]:
         source = file_fingerprint(root/c["file"]) if c.get("available") else None
-        sprite = "arena"+stable_hash([4,source,{k:v for k,v in c.items() if k not in ("start","end")}])+".png"
+        sprite = "arena"+stable_hash([5,source,{k:v for k,v in c.items() if k not in ("start","end")}])+".png"
         if not (cache/sprite).exists():
             paint(c,root,cache/sprite)
         c["sprite"] = sprite

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ZHS Reel Studio v3.4 CLI — doctor, validate, migrate, themes, analyze, render, qc, memory."""
+"""ZHS Reel Studio v3.5 CLI — doctor, validate, migrate, themes, analyze, render, qc, memory."""
 
 from __future__ import annotations
 
@@ -37,6 +37,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("doctor", help="Check Python, FFmpeg, filters, codecs, fonts, and optional AI tools.")
     sub.add_parser("themes", help="List available modular design themes.")
 
+    library = sub.add_parser("init-library", help="Create the shared web, tech and gaming folder structure")
+    library.add_argument("folder", type=Path)
     assets = sub.add_parser("assets", help="Print a word-timed list of required Arena logos.")
     assets.add_argument("project", type=Path)
     assets.add_argument("--offline", action="store_true", help="Only check local artwork")
@@ -120,6 +122,11 @@ def main(argv: list[str] | None = None) -> int:
             segments = tx["segments"]
         edl = generate_edl(args.source, args.out, segments=segments)
         _print_json({"ok": True, "edl": str(args.out), "silences": len(edl["silences"]), "hooks": len(edl["hook_candidates"])})
+        return 0
+
+    if args.command == "init-library":
+        from zhs_reel_studio.library import initialize
+        _print_json(initialize(args.folder))
         return 0
 
     if args.command == "assets":

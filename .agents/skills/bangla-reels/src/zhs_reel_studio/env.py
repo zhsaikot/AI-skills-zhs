@@ -127,6 +127,10 @@ def doctor() -> dict[str, Any]:
     missing_encoders = [e for e in REQUIRED_ENCODERS if e not in encoders]
     available_hw = [e for e in HW_ENCODERS if e in encoders]
 
+    from .motion_renderer import find_chromium, html_engine_available
+
+    chrome_bin = find_chromium()
+    has_pw = has_python_module("playwright")
     checks = {
         "python": {
             "version": platform.python_version(),
@@ -138,6 +142,12 @@ def doctor() -> dict[str, Any]:
         "filters": {"missing": missing_filters, "ok": bool(ffmpeg) and not missing_filters},
         "encoders": {"missing": missing_encoders, "gpu_candidates": available_hw, "ok": bool(ffmpeg) and not missing_encoders},
         "fonts": {"bundled": font_files, "ok": "Hind.ttf" in font_files},
+        "html_motion_engine": {
+            "chromium": chrome_bin,
+            "playwright": has_pw,
+            "available": html_engine_available(),
+            "fallback": "ASS/libass",
+        },
         "optional_ai": {
             "pillow": has_python_module("PIL"),
             "faster_whisper": has_python_module("faster_whisper"),

@@ -1,5 +1,18 @@
 # Changelog — ZHS Reel Studio (`bangla-reels`)
 
+## [4.0.0] - 2027-01-01
+
+### Added (merged cleanly on top of 3.5.0)
+- **Broadcast-grade HTML/SVG Infographic Engine (`html_templates.py`, `motion_renderer.py`)**: Playwright + headless Chromium alpha-channel PNG overlays composited via FFmpeg `overlay` with sparse-hold caching and content-hash reuse (zero Remotion license fees; automatic fallback to ASS/libass; `--engine auto|html|ass`).
+- **Offline Bengali font hierarchy**: bundled OFL `HindSiliguri-Regular.ttf` (400) and `HindSiliguri-SemiBold.ttf` (600) alongside `Hind.ttf` (700) for HarfBuzz shaping.
+- **18+ rich data-viz & editorial infographic templates**: `BenchmarkChart`, `LineChart`, `DonutGauge`, `SpecBento`, `ProductComparison`/`VsScreen`, `ProsCons`, `FlowDiagram`, `TimelineViz`, `CodeBlock`, `TerminalAnimation`, `AiPromptViz`, `LowerThird`, `ChapterCard`, `ScreenCallout`/`AnimatedArrow`, `PriceReveal`, `RatingCard`, `KeyboardShortcut`, `FpsCounter`, `SocialCTA`, and safe-zone-compliant `EndScreen`.
+- **Long-Form YouTube Pipeline (`longform.py`)**: `format: "landscape"` (`1920×1080` & `3840×2160` 4K), `24/25/30/50/60` FPS, multi-source `clips[].source`, `chapters[]` validation & `chapters.txt` export, collision-free `ChapterCard` bumpers, optional webcam `pip`, `-14.0 LUFS / -1.0 dBTP` defaults for widescreen, `metadata_template.json`, `--draft`, `--preview-sec`, `render-graphic`, and `chapters` CLI commands.
+- **Chromium/Playwright diagnostics** inside `doctor()` (`html_motion_engine`).
+- New references: `references/infographics.md` and `references/longform.md`, plus showcase previews in `gallery/`.
+
+### Preserved from 3.5.0
+- Dual-format `--aspect 9:16|16:9|both`, `--preview` (`shots.json`), `direct`, `motionBeats` (`storyboard.json`), `pushIn`, `Arena` mode, `init-library`, `assets` (`--offline`), `gameFootage`, and final-frame-preserving mux.
+
 ## [3.5.0]
 
 - Preserve raster fallback when the optional SVG converter is missing or incompatible.

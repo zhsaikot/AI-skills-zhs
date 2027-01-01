@@ -319,6 +319,89 @@ class TestZhsReelStudio(unittest.TestCase):
             res2 = render_project(proj_path, out, resume=True)
             self.assertTrue(res2["qc_ok"])
 
+    def test_v4_longform_chapters_and_html_templates(self) -> None:
+        from zhs_reel_studio.html_templates import HTML_INFOGRAPHIC_TYPES, build_graphic_html
+        from zhs_reel_studio.longform import export_chapters_txt, resolve_resolution, validate_chapters
+
+        theme, _ = load_theme("mint", SKILL_ROOT)
+        self.assertGreaterEqual(len(HTML_INFOGRAPHIC_TYPES), 40)
+        self.assertEqual(resolve_resolution({"format": "landscape"}), (1920, 1080))
+        self.assertEqual(resolve_resolution({"format": "landscape"}, draft=True), (1280, 720))
+        self.assertEqual(resolve_resolution({"format": "landscape", "resolution": [3840, 2160]}), (3840, 2160))
+
+        ch = [{"time": 0.0, "title": "ইন্ট্রো"}, {"time": 35.0, "title": "বেঞ্চমার্ক"}, {"time": 95.0, "title": "সিদ্ধান্ত"}]
+        errs, warns = validate_chapters(ch, total_duration=120.0)
+        self.assertEqual(errs, [])
+        self.assertEqual(warns, [])
+        txt = export_chapters_txt(ch, total_duration=120.0)
+        self.assertIn("00:00 ইন্ট্রো", txt)
+        self.assertIn("01:35 সিদ্ধান্ত", txt)
+
+        doc = build_graphic_html(
+            {"type": "BenchmarkChart", "tag": "TEST", "title": "বাংলা <script>x</script>", "bars": [{"label": "A", "value": 90}, {"label": "B", "value": 60}]},
+            theme, width=1920, height=1080,
+        )
+        self.assertIn("বাংলা", doc)
+        self.assertNotIn("<script>x</script>", doc)
+        self.assertIn("&lt;script&gt;", doc)
+
+        proj_lf = {
+            "schemaVersion": 4,
+            "format": "landscape",
+            "fps": 24,
+            "theme": "mint",
+            "safeZone": "youtube_long",
+            "clips": [
+                {"source": "a.mp4", "in": 0, "out": 2},
+                {"source": "b.mp4", "in": 0, "out": 2},
+            ],
+            "chapters": [{"time": 0, "title": "Start"}, {"time": 2, "title": "Part 2"}],
+            "graphics": [{"type": "LineChart", "start": 0.5, "end": 3.5, "labels": ["1", "2"], "series": [{"name": "S", "values": [10, 20]}]}],
+        }
+        self.assertEqual(validate_project(proj_lf), [])
+
+    @unittest.skipUnless(find_binary("ffmpeg") and find_binary("ffprobe"), "FFmpeg required for long-form render test")
+    def test_v4_longform_multisource_render_with_outro_and_strict_sync(self) -> None:
+        from zhs_reel_studio.motion_renderer import html_engine_available
+
+        with tempfile.TemporaryDirectory() as tmp:
+            job = Path(tmp) / "lf"
+            out = job / "export-v01"
+            job.mkdir()
+            c1 = job / "c1.mp4"
+            c2 = job / "c2.mp4"
+            run_ffmpeg(["-f", "lavfi", "-i", "color=c=#0B1624:s=1280x720:d=3:r=30", "-f", "lavfi", "-i", "sine=frequency=330:duration=3", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", c1])
+            run_ffmpeg(["-f", "lavfi", "-i", "color=c=#12263A:s=1280x720:d=3:r=30", "-f", "lavfi", "-i", "sine=frequency=440:duration=3", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", c2])
+
+            proj = {
+                "schemaVersion": 4,
+                "format": "landscape",
+                "resolution": [1280, 720],
+                "theme": "mint",
+                "fps": 30,
+                "overlayEngine": "html" if html_engine_available() else "ass",
+                "safeZone": "youtube_long",
+                "clips": [
+                    {"source": "c1.mp4", "in": 0.0, "out": 2.0},
+                    {"source": "c2.mp4", "in": 0.0, "out": 2.0},
+                ],
+                "chapters": [{"time": 0.0, "title": "শুরু"}, {"time": 2.0, "title": "চার্ট"}],
+                "captions": [[0.2, 1.8, "বাংলা", 0.9, "টেস্ট"]],
+                "graphics": [
+                    {"type": "BenchmarkChart", "start": 0.3, "end": 1.8, "title": "Sample", "bars": [{"label": "A", "value": 80}, {"label": "B", "value": 50}]}
+                ],
+                "outro": {"enabled": True, "duration": 5.0, "channelName": "ZHS Tech"},
+            }
+            pfile = job / "project.json"
+            pfile.write_text(json.dumps(proj, ensure_ascii=False, indent=2), encoding="utf-8")
+            res = render_project(pfile, out)
+            self.assertTrue(res["qc_ok"], res)
+            qc = json.loads((out / "qc_report.json").read_text(encoding="utf-8"))
+            self.assertEqual((qc["video"]["width"], qc["video"]["height"]), (1280, 720))
+            self.assertLessEqual(qc["audio"]["av_drift_sec"], 0.05)
+            self.assertTrue((out / "reel.mp4").is_file())
+            self.assertTrue((out / "chapters.txt").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -12,13 +12,17 @@ from typing import Any
 from .motion import push_filter, resolve_beats, validate_beat_layout
 from .themes import load_theme
 
-SUPPORTED_SCHEMA_VERSIONS = (1, 2)
+SUPPORTED_SCHEMA_VERSIONS = (1, 2, 3, 4)
+SUPPORTED_FPS = (24, 25, 30, 50, 60)
 
 PLATFORM_SAFE_ZONES: dict[str, dict[str, int]] = {
     "reels": {"top": 130, "bottom": 340, "left": 56, "right": 140},
     "shorts": {"top": 140, "bottom": 360, "left": 56, "right": 150},
+    "shorts_strict": {"top": 288, "bottom": 672, "left": 48, "right": 192},
     "tiktok": {"top": 140, "bottom": 380, "left": 56, "right": 160},
     "clean": {"top": 64, "bottom": 80, "left": 48, "right": 48},
+    "youtube_long": {"top": 64, "bottom": 120, "left": 88, "right": 88},
+    "youtube_endscreen": {"top": 80, "bottom": 140, "left": 96, "right": 96},
 }
 
 VALID_GRAPHICS_TYPES = {
@@ -33,6 +37,9 @@ VALID_GRAPHICS_TYPES = {
     "KeyboardShortcut", "CursorHighlight", "ScreenMagnifier",
     "TerminalAnimation", "AiPromptViz", "BreakingNews", "TimelineViz",
     "GameTitleReveal", "AchievementToast", "LowerThird", "EndScreen",
+    # Rich v4 HTML/SVG Broadcast Infographics
+    "LineChart", "DonutGauge", "SpecBento", "ComparisonTable",
+    "FlowDiagram", "ChapterCard", "ScreenCallout",
 }
 
 
@@ -141,9 +148,22 @@ def validate_project(
 
     errors.extend(_validate_sources(project))
 
-    for required in ("source", "theme", "fps", "clips"):
+    for required in ("theme", "fps", "clips"):
         if required not in project:
             errors.append(f"Missing required project field '{required}'.")
+
+    fmt = str(project.get("format", "landscape" if project.get("aspectRatio") == "16:9" else "vertical")).lower()
+    if fmt not in ("vertical", "landscape"):
+        errors.append(f"'format' must be 'vertical' or 'landscape', got {fmt!r}.")
+
+    res = project.get("resolution")
+    if res is not None:
+        if not (isinstance(res, list) and len(res) == 2 and all(isinstance(x, int) and x >= 320 for x in res)):
+            errors.append(f"'resolution' must be [width, height] integers >= 320, got {res!r}.")
+
+    overlay_engine = project.get("overlayEngine", "auto")
+    if overlay_engine not in ("auto", "html", "ass"):
+        errors.append(f"'overlayEngine' must be 'auto', 'html', or 'ass', got {overlay_engine!r}.")
 
     if project.get("aspectRatio", "9:16") not in tuple(CANVASES):
         errors.append("aspectRatio must be 9:16 or 16:9")
@@ -168,23 +188,28 @@ def validate_project(
             if type(item.get("in", 0)) not in (int, float) or not 0 <= item.get("in", 0) < float("inf"):
                 errors.append("B-roll in must be a nonnegative number")
     fps = project.get("fps")
-    if fps not in (30, 60):
-        errors.append(f"'fps' must be 30 or 60, got {fps!r}.")
+    if fps not in SUPPORTED_FPS:
+        errors.append(f"'fps' must be one of {SUPPORTED_FPS}, got {fps!r}.")
 
     hdr = project.get("hdr", "auto")
     if hdr not in ("auto", True, False):
         errors.append(f"'hdr' must be 'auto', true, or false, got {hdr!r}.")
 
+    top_source = project.get("source")
     clips = project.get("clips", [])
     if not isinstance(clips, list) or not clips:
         errors.append("'clips' must be a non-empty list.")
         total_duration = 0.0
+        if not top_source:
+            errors.append("Missing required project field 'source'.")
     else:
         total_duration = 0.0
         for idx, clip in enumerate(clips):
             if not isinstance(clip, dict) or "in" not in clip or "out" not in clip:
                 errors.append(f"Clip #{idx + 1} must be an object with 'in' and 'out'.")
                 continue
+            if not (clip.get("source") or top_source):
+                errors.append(f"Clip #{idx + 1} missing 'source' and no top-level 'source' set.")
             if "allowBroll" in clip and type(clip["allowBroll"]) is not bool:
                 errors.append(f"Clip #{idx + 1} allowBroll must be boolean")
             if "brollIndex" in clip:
@@ -200,7 +225,7 @@ def validate_project(
                 errors.append(f"Clip #{idx + 1} has invalid range in={a}, out={b}, visual={v}.")
             if not (1.0 <= z <= 1.5):
                 errors.append(f"Clip #{idx + 1} zoom={z} must be between 1.0 and 1.5.")
-            if fps in (30, 60):
+            if fps in SUPPORTED_FPS:
                 frames = round((b - a) * fps)
                 if frames < 3:
                     errors.append(f"Clip #{idx + 1} is shorter than 3 frames ({frames}).")
@@ -270,7 +295,15 @@ def validate_project(
             if not (0.0 <= a < b <= max_end):
                 errors.append(f"Graphic #{idx} ({gtype}) invalid timing ({a}..{b}, max={max_end:.2f}).")
 
-    safe_zone = project.get("safeZone", "reels")
+    chapters = project.get("chapters", [])
+    if not isinstance(chapters, list):
+        errors.append("'chapters' must be a list.")
+    else:
+        from .longform import validate_chapters
+        ch_errs, _ch_warns = validate_chapters(chapters, total_duration=duration_limit)
+        errors.extend(ch_errs)
+
+    safe_zone = project.get("safeZone", "youtube_long" if fmt == "landscape" else "reels")
     if safe_zone not in PLATFORM_SAFE_ZONES:
         errors.append(f"Unknown safeZone '{safe_zone}'. Valid: {', '.join(sorted(PLATFORM_SAFE_ZONES))}.")
 

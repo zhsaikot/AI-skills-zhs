@@ -21,6 +21,9 @@ def run_qc(
     audio_stats: dict[str, Any] | None = None,
     dest_report: Path | None = None,
     canvas: tuple[int, int] = (1080, 1920),
+    overlay_engine: str = "ass",
+    chapters_count: int = 0,
+    extra_warnings: list[str] | None = None,
 ) -> dict[str, Any]:
     """Validate rendered output and write a structured QC report."""
     meta = ffprobe_json(output_mp4)
@@ -28,7 +31,7 @@ def run_qc(
     a_stream = next((s for s in meta.get("streams", []) if s.get("codec_type") == "audio"), None)
 
     issues: list[str] = []
-    warnings: list[str] = list(graphics_meta.get("warnings", []))
+    warnings: list[str] = list(graphics_meta.get("warnings", [])) + list(extra_warnings or [])
 
     if not v_stream:
         issues.append("Missing video stream.")
@@ -62,6 +65,8 @@ def run_qc(
     report = {
         "ok": len(issues) == 0,
         "output": str(output_mp4),
+        "format": "landscape" if canvas[0] > canvas[1] else "vertical",
+        "overlay_engine": overlay_engine,
         "video": {
             "width": width,
             "height": height,
@@ -77,6 +82,7 @@ def run_qc(
         "font_resolved": str(font_path) if font_path else None,
         "captions": graphics_meta.get("captionCount", 0),
         "graphics": graphics_meta.get("graphicsCount", 0),
+        "chapters": chapters_count,
         "warnings": warnings,
         "issues": issues,
     }

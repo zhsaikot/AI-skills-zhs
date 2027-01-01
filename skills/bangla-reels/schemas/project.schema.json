@@ -1,13 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://zhsaikot.github.io/AI-skills-zhs/schemas/project.schema.json",
-  "title": "ZHS Reel Studio Project",
+  "title": "ZHS Reel Studio Project (v4 Dual Studio, Arena & Long-Form)",
   "type": "object",
-  "required": ["source", "theme", "fps", "clips"],
+  "required": ["theme", "fps", "clips"],
   "properties": {
-    "schemaVersion": { "type": "integer", "enum": [1, 2], "default": 2 },
+    "schemaVersion": { "type": "integer", "enum": [1, 2, 3, 4], "default": 4 },
     "source": { "type": "string", "minLength": 1 },
     "theme": { "oneOf": [{ "type": "string" }, { "type": "object" }] },
+    "format": { "type": "string", "enum": ["vertical", "landscape"], "default": "vertical" },
+    "resolution": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 320 } },
+    "overlayEngine": { "type": "string", "enum": ["auto", "html", "ass"], "default": "auto" },
     "aspectRatio": { "enum": ["9:16", "16:9"], "default": "9:16" },
     "look": { "enum": ["classic", "studio", "folio", "signal", "orbit", "broadcast", "cinema", "metric"] },
     "gameFootage": {
@@ -52,9 +55,9 @@
         "cardWidth": {"type":"integer","minimum":1,"maximum":1700}
       }
     },
-    "fps": { "type": "integer", "enum": [30, 60] },
+    "fps": { "type": "integer", "enum": [24, 25, 30, 50, 60] },
     "hdr": { "oneOf": [{ "const": "auto" }, { "type": "boolean" }] },
-    "safeZone": { "type": "string", "enum": ["reels", "shorts", "tiktok", "clean"] },
+    "safeZone": { "type": "string", "enum": ["reels", "shorts", "shorts_strict", "tiktok", "clean", "youtube_long", "youtube_endscreen"] },
     "music": { "type": ["string", "null"] },
     "pop": { "type": ["string", "null"] },
     "whoosh": { "type": ["string", "null"] },
@@ -67,6 +70,7 @@
         "type": "object",
         "required": ["in", "out"],
         "properties": {
+          "source": { "type": "string", "minLength": 1 },
           "in": { "type": "number", "minimum": 0 },
           "out": { "type": "number", "exclusiveMinimum": 0 },
           "allowBroll": {"type": "boolean"},
@@ -77,6 +81,19 @@
           "focusX": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
           "focusY": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
           "framing": { "type": "string", "enum": ["cover", "contain_blur", "screen"] }
+        }
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["time", "title"],
+        "properties": {
+          "time": { "type": "number", "minimum": 0 },
+          "title": { "type": "string", "minLength": 1 },
+          "subtitle": { "type": "string" },
+          "showCard": { "type": "boolean" }
         }
       }
     },
@@ -104,6 +121,7 @@
         "properties": {
           "type": { "type": "string" },
           "look": { "$ref": "#/properties/look" },
+          "slot": { "type": "string" },
           "wide": {
             "type": "object", "additionalProperties": false,
             "properties": {
@@ -128,6 +146,8 @@
           "tags": {"type": "array", "items": {"type": "string"}}
         }
       }
-    }
+    },
+    "pip": { "type": ["object", "null"] },
+    "outro": { "type": ["object", "null"] }
   }
 }

@@ -1,85 +1,62 @@
 ---
 name: bangla-reels
-description: Edit Bengali tech and gaming videos in 16:9 and 9:16, including YouTube Shorts with ZHS Reel Studio v3 (30 modular themes including 20 distinct flagship/premium design systems, 15 Bengali-safe caption styles, 28 tech & gaming infographic components, 10 separated engines, Auto Design Mode, HDR-to-SDR grading, audio ducking, QC report, and interactive Design Gallery). Use for Bangla or Banglish requests such as reel edit koro, আগের স্টাইলে বানাও, or caption design বদলাও.
+description: Edit Bengali tech, web development, and gaming videos in 9:16, 16:9, and 4K with ZHS Reel Studio v4 (Playwright HTML/SVG animated infographics, 30 modular themes, 15 Bengali-safe caption styles, Dual Studio, Arena, shared logo library, motionBeats, multi-source cuts, chapters.txt, End Screen safe zones, HDR-to-SDR grading, audio ducking, and QC). Use for Bangla or Banglish requests such as reel edit koro, long video edit koro, infographic dao, or আগের স্টাইলে বানাও.
 license: MIT
 metadata:
-  version: "3.5.0"
+  version: "4.0.0"
   author: "MD. Ziaul Hasan"
-  domain: "ZHS Reel Studio — Universal Tech & Gaming Reels"
+  domain: "ZHS Reel Studio — Tech, Web Dev & Gaming (9:16 / 16:9 / 4K)"
 ---
 
-# ZHS Reel Studio (Bangla Reels v3)
+# ZHS Reel Studio (Bangla Reels v4.0)
 
-Respond in concise conversational Bengali unless requested otherwise. Always preserve original footage and work in a dedicated per-video job folder. Preserve all existing themes and projects; keep **Mint** as the default theme unless overridden by creator memory or user choice.
+Respond in concise conversational Bengali unless requested otherwise. Always preserve original raw footage and work in a dedicated per-video job folder. Preserve all 30 existing themes and v1/v2/v3.5 projects; keep **Mint** (`#53FFB7`) as the default theme unless overridden by creator memory or user choice. Never fabricate benchmarks, prices, specs, or ratings.
 
 ## Web development and tech first
 
-Default to tech and web development for this creator. Keep code, terminal output, browser previews and cursor actions readable. Treat gaming as a separate topic. Before sourcing logos check [the shared library](references/library.md). Reuse ZHS Video Assets/Logos from the selected local or synced Drive workspace as arena.assets for new jobs. Respect explicit project paths. Use the web folders for tools, frameworks and databases. Do not request a logo already present there.
+Default to tech and web development for this creator. Keep code, terminal output, browser previews and cursor actions readable. Treat gaming as a separate topic. Before sourcing logos check [the shared library](references/library.md). Reuse `ZHS Video Assets/Logos` from the selected local or synced Drive workspace as `arena.assets` for new jobs. Respect explicit project paths. Use the web folders for tools, frameworks and databases. Do not request a logo already present there.
 
 ## Find assets first
 
 Follow [asset sourcing and Drive](references/sources.md) before requesting assets. Keep the creator's own screen recording as the primary visual. For game-specific cutaways use their local selects and connected Drive game folder, then authorized online sources. Use the automatic logo lookup and search official sources for misses. Ask only for the remaining essential items with timestamps. Respect offline projects.
 
-## Gaming and spoken products
+## Gaming and spoken products (Arena)
 
-Read [Arena](references/arena.md) first for gaming, benchmarks, logos and speech-driven graphics. On fresh gaming jobs use arena and its kinetic captions. Review the actual transcript for app, brand, game and hardware names. Register missing names and Bengali aliases, run assets, complete the sourcing checks above, and tell the creator in Bengali which files are missing, the exact timestamps and what will be generated. Use existing authorized artwork first. Preview both formats while waiting. Confirm uncertain product names. Do not fill the same moment with duplicate cards.
+Read [Arena](references/arena.md) first for gaming, benchmarks, logos and speech-driven graphics. On fresh gaming jobs use `arena` and its kinetic captions. Review the actual transcript for app, brand, game and hardware names, register missing names and Bengali aliases, run `assets`, and preview both formats while waiting.
 
-## Formats and art direction
+## Formats, long-form & art direction
 
-Read [dual-format production](references/dual.md) for raw inputs, reference analysis, tagged B-roll and rendering. Use look=studio on other new jobs unless directed otherwise. Respect existing designs on revisions. For both formats run render with --aspect both --preview, inspect each layout, correct framing and render --aspect both to a fresh destination. Check each output independently.
+Read [dual-format production](references/dual.md) for raw inputs, reference analysis, tagged B-roll and `--aspect both --preview`. Read [long-form YouTube guide](references/longform.md) for `16:9` / `4K` multi-source edits, `chapters.txt`, `-14.0 LUFS / -1.0 dBTP` loudness, webcam `pip`, and YouTube Studio End Screen safe zones. Read [motion beats](references/motion.md) for word-anchored `motionBeats` and per-clip `pushIn`.
 
-## Motion storyboard (optional)
+## Rich HTML/SVG Infographics (v4.0)
 
-For reference-driven hooks and motion edits read [motion beats](references/motion.md).
-Pick a few meaningful words from the final, proofread captions. Use motionBeats and
-per-clip pushIn when framing permits. Use visual cutaways for real demonstrations.
-Keep existing cuts and audio for design-only edits. Review storyboard.json and
-render the hook before polishing. Check against actual speech, faces and HUD elements.
+Read [HTML/SVG infographics](references/infographics.md) for Playwright + headless Chromium transparent overlays (`BenchmarkChart`, `LineChart`, `DonutGauge`, `SpecBento`, `ProductComparison`, `ProsCons`, `FlowDiagram`, `TimelineViz`, `CodeBlock`, `TerminalAnimation`, `AiPromptViz`, `LowerThird`, `ChapterCard`, `ScreenCallout`, `PriceReveal`, `RatingCard`, `SocialCTA`, `EndScreen`) rendered offline with bundled **Hind Siliguri (400/600/700)** HarfBuzz Bengali shaping and sparse-hold caching. Automatic fallback to ASS/libass when Chromium/Playwright is unavailable.
 
 ## Quick Commands (`scripts/zhs_reel.py`)
 
 ```bash
 python3 scripts/zhs_reel.py doctor
-python3 scripts/zhs_reel.py themes
-python3 scripts/zhs_reel.py auto-design --category pc-gaming --footage facecam_gameplay
-python3 scripts/zhs_reel.py layout input.mp4 --safe-zone reels [--subject talking_head]
-python3 scripts/zhs_reel.py analyze input.mp4 --out edl.json [--transcribe]
-python3 scripts/zhs_reel.py validate project.json
-python3 scripts/zhs_reel.py migrate project-v1.json project-v2.json
-python3 scripts/zhs_reel.py render project.json export-v01 [--resume] [--gpu] [--before-after]
-python3 scripts/zhs_reel.py memory
+python3 scripts/zhs_reel.py init-library "ZHS Video Assets"
+python3 scripts/zhs_reel.py assets job/project.json [--offline]
+python3 scripts/zhs_reel.py direct raw.mp4 draft --transcript words.json --auto-titles
+python3 scripts/zhs_reel.py render-graphic spec.json preview.mp4 --theme mint --format landscape
+python3 scripts/zhs_reel.py chapters project.json --out chapters.txt
+python3 scripts/zhs_reel.py render project.json proof --aspect both --preview
+python3 scripts/zhs_reel.py render project.json export-draft --draft --preview-sec 30
+python3 scripts/zhs_reel.py render project.json export-v01 [--aspect 9:16|16:9|both] [--resume] [--gpu] [--before-after] [--engine auto|html|ass]
 ```
 
 Legacy v1 fallback remains preserved at `scripts/reel.py`.
 
-## Modular Engines (`src/zhs_reel_studio/`)
-
-1. **Theme Engine** (`themes.py`) — 30 validated themes (10 preserved + 20 new distinct architectures).
-2. **Layout Engine** (`layout.py`) — adaptive framing across 10 footage types with frame clutter scoring.
-3. **Caption Engine** (`caption_engine.py`) — 15 Bengali-Unicode-safe caption styles (never breaks conjuncts).
-4. **Animation Engine** (`animation_engine.py`) — easing curves, spring overshoot, mask wipes, glow control.
-5. **Infographic Engine** (`infographic_engine.py`) — 28 reusable tech & gaming components (never fabricates data).
-6. **Transition Engine** (`transition_engine.py`) — 10 pacing-matched FFmpeg transition presets.
-7. **Sound Design Engine** (`sound_engine.py`) — 10 audio profiles with ducking & loudness checks.
-8. **Color Grading Engine** (`color.py`) — SDR/HDR/HLG/PQ detection, adaptive tone mapping, exposure probe.
-9. **Branding Engine** (`branding_engine.py`) — configurable creator watermark & handle identity.
-10. **Content Analysis & Auto Design** (`analysis.py`, `auto_design.py`) — recommends 3 tailored design stacks for any of 20 tech/gaming categories, with manual override at every level.
-
 ## Full Delivery Package (After Every Edit)
 
-After finishing any video edit, always deliver the complete upload-ready package tailored strictly to that video:
-- **Video & Editable Files:** `1080×1920` (portrait) or `1920×1080` (wide) `reel.mp4` per requested format, `captions.srt`, `review.jpg`, `before_after.jpg`, `qc_report.json`, and portable `timeline.json`/`titles.ass`.
-- **YouTube Shorts Copy:** 3 high-CTR Title options, SEO Description (with `[link]` placeholder when applicable), and comma-separated Tags.
-- **Instagram Reels Copy:** Engaging Bengali caption + relevant hashtags grounded only in what the video actually shows and says.
-- **Premium Thumbnail** Generate a video-specific, high-contrast cover for each requested aspect ratio (recompose titles and portrait for landscape) using `generate_image` (or layered fallback if Bengali text needs correction via `Hind Siliguri` + `libass`): dark obsidian backdrop (`#071019`), glowing theme accent (Mint `#53FFB7` default), tilted frameless app/game UI card derived from the video's real footage, bold compact Bengali hook, and creator portrait cutout preserving exact likeness from local/Drive portrait references. Keep portraits and raw footage strictly outside the public Git repo.
+- **Video & Editable Files:** `1080×1920` (portrait) or `1920×1080`/`4K` (wide) `reel.mp4` per requested format, `captions.srt`, `chapters.txt` (when chapters exist), `metadata_template.json`, `storyboard.json`, `review.jpg`, `before_after.jpg`, `qc_report.json`, and portable `timeline.json`/`titles.ass`.
+- **Platform Copy:** YouTube Title (3 options) / Description (with verified timestamps) / Tags, plus Instagram caption & hashtags for vertical Reels.
+- **Premium Thumbnail:** Video-specific high-contrast cover per requested aspect ratio using `generate_image` with saved local/Drive creator portrait references (kept strictly outside Git).
 
 ## References & Interactive Preview
 
-- `gallery/index.html` — Interactive Design Gallery (compare, grayscale check, backdrop switcher, custom JSON export)
+- `references/library.md`, `references/sources.md`, `references/arena.md`, `references/dual.md`, `references/motion.md`
+- `references/infographics.md`, `references/longform.md`, `references/design-systems.md`, `references/components.md`, `references/color-audio.md`, `references/remotion-evaluation.md`, `references/roadmap.md`, `references/troubleshooting.md`
+- `gallery/index.html` — Interactive Design Gallery
 - `editor/` — React + TypeScript + Vite Live Visual Design Editor
-- `references/design-systems.md` — all layout architectures and day-by-day expansion guide
-- `references/components.md` — motion-graphics & infographic component reference
-- `references/color-audio.md` — HDR tone-mapping and audio engineering targets
-- `references/remotion-evaluation.md` — Remotion vs FFmpeg licensing/dependency decision
-- `references/roadmap.md` — technical audit and fixed bugs
-- `references/troubleshooting.md` — Windows-first setup and diagnostics

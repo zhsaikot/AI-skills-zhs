@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZHS Reel Studio v3 — Interactive Design Gallery (30 Themes)</title>
+  <title>ZHS Reel Studio v3.4 — Interactive Design Gallery (30 Themes)</title>
   <style>
     :root { --bg: #070b12; --card: #0f172a; --border: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #10f5a0; }
     * { box-sizing: border-box; }
@@ -31,15 +31,57 @@
     .grid-themes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-height: 240px; overflow-y: auto; }
     .tbtn { text-align: left; font-size: 11px; padding: 7px 8px; }
     .export-btn { background: var(--accent); color: #020617; font-weight: 700; border: none; padding: 10px; }
+    .stage-wrap {align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+    .phone {container-type:inline-size;width:100%;max-width:410px;justify-self:center;padding:0;box-shadow:0 22px 65px #0005}
+    .phone.wide {aspect-ratio:16/9;max-width:none;border-radius:14px}
+    .phone>.info {position:absolute;inset:3% 6% auto;font-size:clamp(8px,2.4cqw,12px);display:flex;justify-content:space-between;color:#fff;text-shadow:0 1px 3px #000}
+    .phone .studio {position:absolute;left:6.5%;top:9%;width:75%;aspect-ratio:5.2;display:flex;gap:4%;align-items:center;padding:1.6% 3%;background:var(--paper);color:var(--ink);border-radius:1.6cqw;animation:land var(--speed) cubic-bezier(.16,1,.3,1) both;box-shadow:0 6px 18px #0003}
+    .phone .studio small {font-size:2cqw;font-weight:750;letter-spacing:.08em;display:block;color:var(--hi)}
+    .phone .studio strong {font-size:4.2cqw;line-height:1.3;display:block;animation:land var(--speed) .06s both}
+    .studio b {color:var(--paper);background:var(--hi);font-size:3cqw;padding:.3cqw 1cqw;border-radius:.7cqw}
+    .studio.orbit {border-radius:3cqw}
+    .studio.orbit b {display:grid;place-items:center;width:11cqw;height:11cqw;background:color-mix(in srgb,var(--hi) 18%,transparent);border-radius:2.6cqw;color:var(--hi);font-size:5cqw}
+    .studio.folio {border-radius:0;border-left:.65cqw solid var(--hi);justify-content:space-between}
+    .studio.folio b {order:2;color:var(--ink);background:none;border-left:1px solid #888;padding:1cqw 1.8cqw}
+    .studio.signal {clip-path:polygon(0 0,100% 0,96% 100%,0 100%);border-radius:0;padding-left:0}
+    .studio.signal b {height:130%;display:grid;place-items:center;width:12cqw;clip-path:polygon(0 0,100% 0,80% 100%,0 100%);border-radius:0;font-size:4cqw}
+    .studio.broadcast:after {content:"";position:absolute;inset:auto 2% 0;height:3%;background:var(--hi);transform-origin:left;animation:meter 3s linear infinite}
+    .phone .cap-box {position:absolute;top:70%;left:47%;transform:translate(-50%,-50%);font-size:5cqw;padding:1.5cqw 4cqw;white-space:nowrap;border-radius:2cqw}
+    .studio.cinema,.studio.metric {background:none;box-shadow:none;color:white;text-shadow:0 1px 5px #000,0 0 10px #000}
+    .studio.cinema {text-align:center;justify-content:center}
+    .studio.cinema strong {font-size:6.4cqw}
+    .studio.cinema:after {content:"";width:20%;height:2px;background:var(--hi);position:absolute;bottom:-10%}
+    .studio.cinema b,.studio.metric b {display:none}
+    .studio.metric small:before {content:"▂▄▆█";margin-right:1em;color:var(--hi)}
+    .studio.metric strong {font-size:7cqw;color:var(--hi)}
+    .studio.cinema small,.studio.metric small {color:white}
+    .wide .studio {left:5%;top:10%;transform-origin:top left;scale:.55}
+    .wide .cap-box {top:81%;left:50%;font-size:2.7cqw;padding:.7cqw 2cqw}
+    .phone .card-box {margin:14% 6% auto}
+    .wide .card-box {margin:6% 5% auto;width:60%;scale:.7;transform-origin:top left}
+    @keyframes land {from {translate:0 12px;opacity:0}}
+    @keyframes meter {from {transform:scaleX(0)}}
+    @media(prefers-reduced-motion:reduce){.phone *,.phone *:after{animation:none!important}}
+    #arenaDemo{margin:20px auto;max-width:1380px;display:flex;align-items:center;justify-content:space-around;gap:18px;flex-wrap:wrap;padding:20px 3%;color:white;background:radial-gradient(ellipse at 75% 10%,#3d286a,transparent 60%),#0a081c;border-radius:20px}
+    #arenaDemo strong{font:italic 900 38px system-ui;color:#dbff54}
+    #arenaDemo a{color:#82f9ff;text-decoration:underline}
+    #arenaDemo img{width:min(300px,80vw);animation:spawn 3s infinite}
+    #arenaDemo img:last-child{width:210px;object-fit:cover;height:160px}
+    #arenaDemo .say{font:bold 32px 'Hind Siliguri',sans-serif;text-align:center;line-height:1.22;text-shadow:0 4px #812499,2px 6px 5px #000}
+    #arenaDemo .say b{display:block;transform:rotate(-3deg);font-size:54px;color:#dbff54;animation:spawn 3s .14s infinite}
+    @keyframes spawn{0%{opacity:0;transform:translateY(14px) scale(.8)}9%{opacity:1;transform:scale(1.06)}16%,92%{opacity:1;transform:scale(1)}100%{opacity:0}}
+    @media(prefers-reduced-motion: reduce){#arenaDemo *{animation:none!important}}
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1>ZHS Reel Studio v3 — Interactive Design Gallery</h1>
+      <h1>ZHS Reel Studio v3.4 — Interactive Design Gallery</h1>
       <div class="sub">20 New Premium Design Systems + 10 Preserved Themes • 15 Caption Styles • Side-by-Side &amp; Grayscale Check</div>
     </div>
     <div class="controls">
+      <select id="aspect" aria-label="Aspect ratio"><option>9:16</option><option>16:9</option></select>
+      <select id="look" aria-label="Feature layout"><option>orbit</option><option>signal</option><option>folio</option><option>broadcast</option><option>cinema</option><option>metric</option><option>classic</option></select>
       <select id="backdrop">
         <option value="bg-dark">Backdrop: Dark Studio</option>
         <option value="bg-bright">Backdrop: Bright Footage</option>
@@ -51,6 +93,13 @@
       <button id="toggleGray">Grayscale Check</button>
     </div>
   </header>
+  <section id="arenaDemo">
+    <div><strong>ARENA</strong><br>Gaming · 9:16 + 16:9<br>
+    <a href="../references/arena.json" download>Download starter project</a></div>
+    <img src="gamepad.png" alt="Automatic controller illustration">
+    <div class="say">গেম<b>বানালাম!</b></div>
+    <img src="dial.png" alt="Example FPS dial">
+  </section>
 
   <main>
     <section class="stage-wrap" id="stage"></section>
@@ -68,8 +117,8 @@
       <label>Border Radius <input type="range" id="radius" min="0" max="40" step="1" /></label>
       <label>Animation Speed <input type="range" id="speed" min="0.5" max="1.6" step="0.05" /></label>
       <label>Branding Handle <input type="text" id="handle" placeholder="@zhsaikot" style="background:#070b12;color:#fff;border:1px solid #334155;border-radius:6px;padding:6px;" /></label>
-      <button class="export-btn" id="exportBtn">Export Custom Preset JSON</button>
-      <div class="sub">Static renders: <code>assets/banners/designs-20-preview.jpg</code> &amp; <code>flagships-grayscale.jpg</code></div>
+      <button class="export-btn" id="exportBtn">Export Theme JSON</button>
+      <div class="sub">Aspect is a project setting. Layout sketch • use render --preview to verify actual fonts, timing and framing.<//div>
     </aside>
   </main>
 
@@ -107,6 +156,8 @@
     const capSel = document.getElementById("capStyle");
     CAPS.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; capSel.appendChild(o); });
 
+    const look = document.getElementById("look"), aspect = document.getElementById("aspect");
+    const escapeHTML = value => value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
     function renderPhone(t, label) {
       const cardBg = (t.card === "kinetic-bold" || t.card === "manga-impact") ? t.accent : t.panel;
       const cardText = (t.card === "kinetic-bold" || t.card === "manga-impact") ? "#09090B" : t.text;
@@ -114,16 +165,20 @@
                    (t.card === "esports-elite" || t.card === "zhs-elite") ? "polygon(0 12px, 12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%)" : "none";
       const border = t.card === "swiss-modern" || t.card === "editorial" ? `border-left:10px solid ${t.accent}` : `border:2px solid ${t.accent}`;
       const capBorder = t.cap === "floating-words" ? `border-bottom:3px solid ${t.accent};background:transparent;` : `background:${t.panel};opacity:${t.op};border-radius:${t.r}px;border:1.5px solid ${t.accent};`;
-      const handle = document.getElementById("handle").value.trim();
+      const handle = escapeHTML(document.getElementById("handle").value.trim());
+      const kind = label === "ACTIVE" ? look.value : "classic";
+      const speed = 260 / Number(document.getElementById("speed").value);
       return `
-        <div class="phone ${backdrop} ${gray ? "grayscale" : ""}">
-          <div style="display:flex;justify-content:space-between;font-size:11px;color:#e2e8f0;opacity:.8;">
+        <div class="phone ${aspect.value==="16:9"?"wide":""} ${backdrop} ${gray ? "grayscale" : ""}">
+          <div class="info">
             <span>${label}</span><span>${handle || "@zhs"}</span>
           </div>
-          <div class="card-box" style="background:${cardBg};opacity:${t.op};border-radius:${t.r}px;${border};clip-path:${clip};color:${cardText};">
+          ${kind !== "classic" ? `<div class="studio ${kind}" style="--ink:${t.text};--paper:${t.panel};--hi:${t.accent};--speed:${speed}ms;opacity:${t.op}">
+            <b>${kind==="orbit"?"▂▅▇▅▂":"01"}</b><div><small>FIELD TEST &nbsp; / &nbsp; ${kind.toUpperCase()}</small><strong>${t.name}</strong></div>
+          </div>` : `<div class="card-box" style="background:${cardBg};opacity:${t.op};border-radius:${t.r}px;${border};clip-path:${clip};color:${cardText};">
             <div style="font-size:10px;font-weight:700;letter-spacing:.7px;opacity:.85;">${t.card.toUpperCase()}</div>
             <div style="font-size:18px;font-weight:800;margin-top:3px;">${t.name}</div>
-          </div>
+          </div>`}
           <div style="flex:1"></div>
           <div class="cap-box" style="${capBorder};color:${t.card==='swiss-modern'||t.card==='minimal-white'?t.text:'#fff'};">
             বাংলা <span style="color:${t.accent}">টেক</span> রিল
@@ -153,6 +208,7 @@
     document.getElementById("backdrop").onchange = e => { backdrop = e.target.value; draw(); };
     document.getElementById("toggleCompare").onclick = e => { compare = !compare; e.target.classList.toggle("active", compare); draw(); };
     document.getElementById("toggleGray").onclick = e => { gray = !gray; e.target.classList.toggle("active", gray); draw(); };
+    aspect.onchange = look.onchange = document.getElementById("speed").onchange = draw;
     capSel.onchange = e => { active.cap = e.target.value; draw(); };
     document.getElementById("accentCol").oninput = e => { active.accent = e.target.value; draw(); };
     document.getElementById("panelCol").oninput = e => { active.panel = e.target.value; draw(); };
@@ -160,7 +216,7 @@
     document.getElementById("radius").oninput = e => { active.r = parseInt(e.target.value, 10); draw(); };
     document.getElementById("handle").oninput = draw;
     document.getElementById("exportBtn").onclick = () => {
-      const out = { name: active.name + " Custom", font: "Hind Siliguri", accent: active.accent, text: active.text, panel: active.panel, opacity: active.op, radius: active.r, captionStyle: active.cap, cardStyle: active.card, animSpeed: parseFloat(document.getElementById("speed").value) };
+      const out = { look: look.value, name: active.name + " Custom", font: "Hind Siliguri", accent: active.accent, text: active.text, panel: active.panel, opacity: active.op, radius: active.r, captionStyle: active.cap, cardStyle: active.card, animSpeed: parseFloat(document.getElementById("speed").value) };
       const blob = new Blob([JSON.stringify(out, null, 2) + "\n"], { type: "application/json" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${active.id}-custom.json`; a.click();
     };

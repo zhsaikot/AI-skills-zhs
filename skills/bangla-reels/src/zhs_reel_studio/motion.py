@@ -44,7 +44,7 @@ def resolve_beats(project, duration):
     return result
 
 
-def push_filter(clip, frames, fps):
+def push_filter(clip, frames, fps, canvas=(1080, 1920)):
     """Zoom after grading and before ASS. One output frame per input frame."""
     if "pushIn" not in clip:
         return ""
@@ -58,14 +58,14 @@ def push_filter(clip, frames, fps):
         raise ValueError("pushIn focusX and focusY must be within 0–1")
     # Oversample for subpixel motion. Clamp progress if the decoder reads ahead.
     z = f"1+{amount}*(1-pow(1-min(1,on/{max(1, frames-1)}),3))"
-    return (f"scale=2160:3840:flags=bicubic,format=yuv444p,zoompan=z='{z}':"
-            f"x='(iw-iw/zoom)*{x}':y='(ih-ih/zoom)*{y}':d=1:s=1080x1920:fps={fps},"
+    return (f"scale={canvas[0]*2}:{canvas[1]*2}:flags=bicubic,format=yuv444p,zoompan=z='{z}':"
+            f"x='(iw-iw/zoom)*{x}':y='(ih-ih/zoom)*{y}':d=1:s={canvas[0]}x{canvas[1]}:fps={fps},"
             "setsar=1,format=yuv420p,")
 
 
 def motion_title_size(beat, zone, font):
     """Use the same safe-zone/font fit for preflight and drawing."""
-    width = 1080 - zone["right"] - zone["left"] - 40
+    width = zone.get("width", 1080) - zone["right"] - zone["left"] - 40
     title = beat["title"]
     size, _ = fit_caption_size(title, font, 92 if beat["style"] == "rail" else 140, width - 64)
     if measure_text_width(title, font, size) > width - 64:
@@ -83,7 +83,7 @@ def validate_beat_layout(beats, zone, font):
 
 def draw_beats(beats, zone, font, accent, foreground, panel, emit):
     left = zone["left"] + 20
-    width = 1080 - zone["right"] - left - 20
+    width = zone.get("width", 1080) - zone["right"] - left - 20
     top = zone["top"] + 40
     for beat in beats:
         a, b, title = beat["start"], beat["end"], beat["title"]

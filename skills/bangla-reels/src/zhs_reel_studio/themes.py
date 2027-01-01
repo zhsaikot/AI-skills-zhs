@@ -99,7 +99,7 @@ def list_themes() -> list[dict[str, Any]]:
         items.append(
             {
                 "id": path.stem,
-                "name": merged.get("name", path.stem.replace("-", " ").title()),
+                "name": raw.get("name", path.stem.replace("-", " ").title()),
                 "accent": merged["accent"],
                 "panel": merged["panel"],
                 "path": str(path),

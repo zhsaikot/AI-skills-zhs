@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import copy
+import re
+
+from .studio import CANVASES, LOOKS, zone_for
 from pathlib import Path
 from typing import Any
 
@@ -70,8 +73,61 @@ def migrate_v1_to_v2(project: dict[str, Any]) -> dict[str, Any]:
             a, b, tag, title = row
             graphics.append({"type": "FeatureCard", "start": a, "end": b, "tag": tag, "title": title})
     v2["graphics"] = graphics
+    v2["cards"] = []
     v2.setdefault("broll", [])
     return v2
+
+
+def _validate_sources(project: dict[str, Any]) -> list[str]:
+    """Validate source configurations against the documented JSON types before I/O."""
+    errors = []
+    def nonempty(value):
+        return isinstance(value, str) and bool(value.strip())
+    def strings(value):
+        return isinstance(value, list) and all(nonempty(x) for x in value)
+    groups = project.get("gameFootage", [])
+    if not isinstance(groups, list):
+        errors.append("gameFootage must be an array")
+    else:
+        for i, group in enumerate(groups, 1):
+            if (not isinstance(group, dict) or not nonempty(group.get("game"))
+                or not strings(group.get("folders")) or not group["folders"]
+                or not strings(group.get("aliases", []))):
+                errors.append(f"gameFootage #{i}: specify game, folders and optional aliases")
+    if "arena" not in project:
+        return errors
+    arena = project["arena"]
+    if not isinstance(arena, dict):
+        return errors + ["arena must be an object"]
+    if "assets" in arena and not nonempty(arena["assets"]):
+        errors.append("arena.assets must be a nonempty path")
+    if "autoLogos" in arena and type(arena["autoLogos"]) is not bool:
+        errors.append("arena.autoLogos must be boolean")
+    for key, minimum in (("hold", .28), ("cooldown", 0)):
+        if key in arena and (type(arena[key]) not in (int, float) or not minimum <= arena[key] < float("inf")):
+            errors.append(f"arena.{key} must be a finite number >= {minimum}")
+    if arena.get("wideSide", "right") not in ("left", "right"):
+        errors.append("arena.wideSide must be left or right")
+    for key, maximum in (("captionY", 1920), ("wideCaptionY", 1080)):
+        if key in arena and (type(arena[key]) is not int or not 1 <= arena[key] <= maximum):
+            errors.append(f"arena.{key} must be an integer from 1 to {maximum}")
+    brands = arena.get("brands", {})
+    if not isinstance(brands, dict):
+        return errors + ["arena.brands must be an object"]
+    for name, fields in brands.items():
+        if not nonempty(name) or not isinstance(fields, dict):
+            errors.append("arena.brands needs nonempty names and objects")
+            continue
+        if not strings(fields.get("aliases", [])):
+            errors.append(f"arena.brands[{name}].aliases must be a list of nonempty strings")
+        for key in ("file", "label"):
+            if key in fields and not nonempty(fields[key]):
+                errors.append(f"arena.brands[{name}].{key} must be a nonempty string")
+        if "catalog" in fields and (not isinstance(fields["catalog"], str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", fields["catalog"])):
+            errors.append(f"arena.brands[{name}].catalog must be a catalog slug")
+        if "download" in fields and type(fields["download"]) is not bool:
+            errors.append(f"arena.brands[{name}].download must be boolean")
+    return errors
 
 
 def validate_project(
@@ -83,10 +139,34 @@ def validate_project(
     if not isinstance(project, dict):
         return ["Project must be a JSON object."]
 
+    errors.extend(_validate_sources(project))
+
     for required in ("source", "theme", "fps", "clips"):
         if required not in project:
             errors.append(f"Missing required project field '{required}'.")
 
+    if project.get("aspectRatio", "9:16") not in tuple(CANVASES):
+        errors.append("aspectRatio must be 9:16 or 16:9")
+    if project.get("look", "classic") not in LOOKS:
+        errors.append("Unsupported studio look")
+    layout = project.get("wideLayout", {})
+    limits = {"captionX": 1920, "captionY": 1080, "captionSize": 128,
+              "cardX": 1920, "cardY": 1080, "cardWidth": 1700}
+    if not isinstance(layout, dict) or any(k not in limits or type(v) is not int or
+            not 0 < v <= limits[k] for k, v in layout.items()):
+        errors.append("Invalid wideLayout coordinates")
+    if not isinstance(project.get("broll", []), list):
+        errors.append("broll must be an array")
+    else:
+        for item in project.get("broll", []):
+            if not isinstance(item, dict) or not isinstance(item.get("source"), str) or not item["source"].strip():
+                errors.append("Every B-roll asset needs a local source")
+                continue
+            tags = item.get("tags", [])
+            if not isinstance(tags, list) or not all(isinstance(tag, str) for tag in tags):
+                errors.append("B-roll tags must be a list of strings")
+            if type(item.get("in", 0)) not in (int, float) or not 0 <= item.get("in", 0) < float("inf"):
+                errors.append("B-roll in must be a nonnegative number")
     fps = project.get("fps")
     if fps not in (30, 60):
         errors.append(f"'fps' must be 30 or 60, got {fps!r}.")
@@ -105,6 +185,13 @@ def validate_project(
             if not isinstance(clip, dict) or "in" not in clip or "out" not in clip:
                 errors.append(f"Clip #{idx + 1} must be an object with 'in' and 'out'.")
                 continue
+            if "allowBroll" in clip and type(clip["allowBroll"]) is not bool:
+                errors.append(f"Clip #{idx + 1} allowBroll must be boolean")
+            if "brollIndex" in clip:
+                index = clip["brollIndex"]
+                if (type(index) is not int or not isinstance(project.get("broll"), list)
+                        or not 0 <= index < len(project["broll"])):
+                    errors.append(f"Clip #{idx + 1} has an invalid brollIndex")
             a = float(clip["in"])
             b = float(clip["out"])
             v = float(clip.get("visual", a))
@@ -167,6 +254,14 @@ def validate_project(
             if not isinstance(item, dict):
                 errors.append(f"Graphic #{idx} must be an object.")
                 continue
+            wide = item.get("wide", {})
+            if not isinstance(wide, dict) or any(
+                k not in ("x", "y", "width", "height") or type(v) is not int or v < 0
+                or v > (1920 if k in ("x", "width") else 1080) for k, v in wide.items()
+            ):
+                errors.append(f"Graphic #{idx} invalid wide placement")
+            if item.get("look", "classic") not in LOOKS:
+                errors.append(f"Graphic #{idx} has invalid look")
             gtype = item.get("type")
             if gtype not in VALID_GRAPHICS_TYPES:
                 errors.append(f"Graphic #{idx} unknown type '{gtype}'.")
@@ -187,7 +282,7 @@ def validate_project(
                 effective = migrate_v1_to_v2(project)
                 zone_name = effective.get("safeZone", resolved_theme.get("safeZone", "reels"))
                 zone = PLATFORM_SAFE_ZONES.get(zone_name, PLATFORM_SAFE_ZONES["reels"])
-                validate_beat_layout(beats, zone, resolved_theme["font"])
+                validate_beat_layout(beats, zone_for(project, zone), resolved_theme["font"])
         except (OSError, ValueError, TypeError, KeyError) as exc:
             errors.append(str(exc))
     return errors

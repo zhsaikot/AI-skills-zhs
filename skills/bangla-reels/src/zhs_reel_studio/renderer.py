@@ -7,6 +7,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+from .arena import overlay, prepare
 from .audio import build_and_mix_audio
 from .color import build_color_filter, build_framing_filter, detect_color_info
 from .env import FONTS_DIR, ffprobe_json, run_ffmpeg, select_video_encoder
@@ -15,6 +16,7 @@ from .motion import push_filter
 from .paths import file_fingerprint, resolve_media_path, rewrite_project_paths, stable_hash
 from .qc import run_qc
 from .schema import migrate_v1_to_v2, validate_project
+from .studio import CANVASES
 from .themes import load_theme
 
 
@@ -41,11 +43,16 @@ def render_project(
     resume: bool = False,
     prefer_gpu: bool = False,
     before_after: bool = False,
+    aspect: str | None = None,
+    preview: bool = False,
 ) -> dict[str, Any]:
-    """Render a v1 or v2 project into 1080x1920 H.264/AAC with portable artifacts and qc_report.json."""
+    """Render a v1 or v2 project into portrait or landscape H.264/AAC with portable artifacts and qc_report.json."""
     project_path = project_path.resolve()
     project_dir = project_path.parent
     raw_project = json.loads(project_path.read_text(encoding="utf-8-sig"))
+
+    if aspect:
+        raw_project["aspectRatio"] = aspect
 
     # Validate before touching disk
     errors = validate_project(raw_project, project_dir=project_dir)
@@ -53,6 +60,10 @@ def render_project(
         raise ValueError("Project validation failed:\n- " + "\n- ".join(errors))
 
     project = migrate_v1_to_v2(raw_project)
+    canvas = CANVASES[project.get("aspectRatio", "9:16")]
+    width, height = canvas
+    thumb = "400:225" if width > height else "225:400"
+    half = f"{width//2}:{height//2}"
     source = resolve_media_path(project["source"], project_dir)
     if source is None or not source.is_file():
         raise FileNotFoundError(f"Source video not found: {project['source']}")
@@ -90,6 +101,7 @@ def render_project(
     if not fonts_cache.exists():
         shutil.copytree(FONTS_DIR, fonts_cache)
 
+    arena = prepare(project, project_dir, out_dir, cache_dir, preview) if "arena" in project else []
     ass_text, srt_text, graphics_meta = build_ass_and_srt(project, theme, total_duration)
     (out_dir / "storyboard.json").write_text(
         json.dumps(graphics_meta["motionBeats"], indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
@@ -104,42 +116,65 @@ def render_project(
     portable_timeline = rewrite_project_paths(raw_project, project_dir, out_dir)
     (out_dir / "timeline.json").write_text(json.dumps(portable_timeline, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    music_path = resolve_media_path(project.get("music"), project_dir)
-    pop_path = resolve_media_path(project.get("pop"), project_dir)
-    whoosh_path = resolve_media_path(project.get("whoosh"), project_dir)
-    audio_wav = cache_dir / "audio.wav"
-    audio_stats = build_and_mix_audio(
-        source=source,
-        dest_wav=audio_wav,
-        shots=shots,
-        total_duration=total_duration,
-        project=project,
-        theme=theme,
-        music_path=music_path,
-        pop_path=pop_path,
-        whoosh_path=whoosh_path,
-    )
+    if not preview:
+        music_path = resolve_media_path(project.get("music"), project_dir)
+        pop_path = resolve_media_path(project.get("pop"), project_dir)
+        whoosh_path = resolve_media_path(project.get("whoosh"), project_dir)
+        audio_wav = cache_dir / "audio.wav"
+        audio_stats = build_and_mix_audio(
+            source=source,
+            dest_wav=audio_wav,
+            shots=shots,
+            total_duration=total_duration,
+            project=project,
+            theme=theme,
+            music_path=music_path,
+            pop_path=pop_path,
+            whoosh_path=whoosh_path,
+        )
 
     encoder = select_video_encoder(prefer_gpu=prefer_gpu or bool((project.get("audio") or {}).get("preferGpu", False)))
     enc_opts = ["-c:v", encoder, "-crf", str(int(theme.get("crf", 16)))] if encoder == "libx264" else ["-c:v", encoder, "-b:v", "12M"]
     if encoder == "libx264":
         enc_opts += ["-preset", "veryfast"]
 
-    grade_filter = build_color_filter(is_hdr=is_hdr, theme=theme)
-    src_fp = file_fingerprint(source)
-    ass_hash = stable_hash(ass_text)
+    visuals = {}
+    ass_hash = stable_hash([ass_text, arena, project.get("arena")])
     fps = int(project["fps"])
 
     shot_files: list[str] = []
+    previews = []
+    comparison = None
     frame_offset = 0
     for idx, (clip, (_a, v, n, _d, z)) in enumerate(zip(project["clips"], shots)):
         framing = str(clip.get("framing", "cover"))
         focus_x = float(clip.get("focusX", 0.5))
         focus_y = float(clip.get("focusY", 0.39))
-        push = push_filter(clip, n, fps)
+        picture = source
+        info = color_info
+        if "brollIndex" in clip:
+            asset = project["broll"][clip["brollIndex"]]
+            picture = resolve_media_path(asset["source"], project_dir)
+            if picture is None or not picture.is_file():
+                raise FileNotFoundError(f"Missing B-roll for shot {idx+1}: {picture}")
+            if picture not in visuals:
+                data = ffprobe_json(picture)
+                video = next((s for s in data["streams"] if s["codec_type"] == "video"), None)
+                if not video:
+                    raise ValueError(f"No video stream in {picture}")
+                visuals[picture] = (detect_color_info(video), float(video.get("duration") or data["format"]["duration"]))
+            info, available = visuals[picture]
+            v = float(asset.get("in", 0))
+            if v + n/fps > available + 0.001:
+                raise ValueError(f"B-roll too short for shot {idx+1}")
+        if frame_offset <= total_frames // 2 < frame_offset + n:
+            comparison = (picture, v + (total_frames // 2 - frame_offset)/fps)
+        grade_filter = build_color_filter(is_hdr=info["is_hdr"] if picture != source else is_hdr, theme=theme)
+        push = push_filter(clip, n, fps, canvas)
         key = stable_hash(
             {
-                "src": src_fp,
+                "src": file_fingerprint(picture),
+                "canvas": canvas,
                 "v": v,
                 "n": n,
                 "z": z,
@@ -155,20 +190,33 @@ def render_project(
         )
         shot_name = f"shot_{idx:03d}_{key}.mp4"
         shot_path = cache_dir / shot_name
-        if not (resume and shot_path.is_file()):
-            frame_vf = build_framing_filter(fps, z, color_info, framing=framing, focus_x=focus_x, focus_y=focus_y)
+        if preview or not (resume and shot_path.is_file()):
+            frame_vf = build_framing_filter(fps, z, info, framing=framing, focus_x=focus_x, focus_y=focus_y, canvas=canvas)
             vf = (
                 f"{frame_vf},{grade_filter},{push}"
-                f"setpts=PTS-STARTPTS+{frame_offset},"
+                f"setpts=PTS-STARTPTS{overlay(arena,frame_offset/fps,(frame_offset+n)/fps,width>height,project.get('arena',{}))}"
+                f"settb=1/{fps},setpts=PTS-STARTPTS+{frame_offset},"
                 f"ass=titles.ass:fontsdir=fonts:shaping=complex,"
                 f"setpts=PTS-STARTPTS"
             )
+            if preview:
+                name = f"shot-{idx+1:03d}.jpg"
+                mid_frame = n // 2
+                run_ffmpeg(["-ss", f"{v:.4f}", "-i", picture, "-vf",
+                            vf + f",select=eq(n\\,{mid_frame}),scale={half}", "-frames:v", 1,
+                            "-q:v", 2, out_dir / name], cwd=cache_dir, overwrite=True)
+                if not (out_dir / name).is_file():
+                    raise ValueError(f"Missing preview frame for shot {idx+1}")
+                previews.append({"image": name, "time": (frame_offset+mid_frame)/fps,
+                                 "shot": idx+1, "brollIndex": clip.get("brollIndex")})
+                frame_offset += n
+                continue
             run_ffmpeg(
                 [
                     "-ss",
                     f"{v:.4f}",
                     "-i",
-                    source,
+                    picture,
                     "-vf",
                     vf,
                     "-an",
@@ -196,6 +244,11 @@ def render_project(
             )
         shot_files.append(shot_name)
         frame_offset += n
+
+    if preview:
+        report = out_dir / "shots.json"
+        report.write_text(json.dumps(previews, indent=2), encoding="utf-8")
+        return {"shots": len(previews), "manifest": str(report), "warnings": graphics_meta["warnings"]}
 
     concat_list = cache_dir / "list.txt"
     concat_list.write_text("".join(f"file {name}\n" for name in shot_files), encoding="utf-8")
@@ -225,7 +278,8 @@ def render_project(
             "aac",
             "-b:a",
             "224k",
-            "-shortest",
+            # Both streams are already bounded to the exact timeline. -shortest can
+            # discard the final video packet depending on AAC interleaving.
             "-movflags",
             "+faststart",
             final_mp4,
@@ -235,9 +289,9 @@ def render_project(
     )
 
     review_jpg = out_dir / "review.jpg"
-    sample_fps = max(0.2, 8.0 / max(0.5, total_duration))
+    sample_fps = 8.0 / total_duration
     run_ffmpeg(
-        ["-i", final_mp4, "-vf", f"fps={sample_fps:.4f},scale=225:400,tile=4x2", "-frames:v", 1, review_jpg],
+        ["-i", final_mp4, "-vf", f"fps={sample_fps:.4f},scale={thumb},tile=4x2", "-frames:v", 1, review_jpg],
         overwrite=True,
     )
 
@@ -247,16 +301,16 @@ def render_project(
         run_ffmpeg(
             [
                 "-ss",
-                f"{mid:.3f}",
+                f"{comparison[1]:.3f}",
                 "-i",
-                source,
+                comparison[0],
                 "-ss",
                 f"{mid:.3f}",
                 "-i",
                 final_mp4,
                 "-filter_complex",
-                "[0:v]scale=540:960:force_original_aspect_ratio=increase,crop=540:960[b];"
-                "[1:v]scale=540:960[a];[b][a]hstack=inputs=2",
+                f"[0:v]scale={half}:force_original_aspect_ratio=increase,crop={half}[b];"
+                f"[1:v]scale={half}[a];[b][a]hstack=inputs=2",
                 "-frames:v",
                 1,
                 ba_path,
@@ -269,6 +323,7 @@ def render_project(
         expected_duration=total_duration,
         expected_frames=total_frames,
         expected_fps=fps,
+        canvas=canvas,
         theme=theme,
         graphics_meta=graphics_meta,
         audio_stats=audio_stats,

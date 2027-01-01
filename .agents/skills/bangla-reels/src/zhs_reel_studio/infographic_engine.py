@@ -163,9 +163,10 @@ def render_infographic(
         return True
 
     if gtype == "GameTitleReveal":
-        draw_panel(a, b, 80, 720, 920, 260, slide=False, stroke=accent, bw=3, r=12, layer=1)
-        add_event(a, b, 2, rf"\pos(540,810)\an5\fs34\1c{accent}", tag)
-        add_event(a, b, 2, rf"\pos(540,890)\an5\fs76\1c{fg}", title)
+        cx, cy = (960, 500) if theme.get("_wide") else (540, 850)
+        draw_panel(a, b, cx - 460, cy - 130, 920, 260, slide=False, stroke=accent, bw=3, r=12, layer=1)
+        add_event(a, b, 2, rf"\pos({cx},{cy-40})\an5\fs34\1c{accent}", tag)
+        add_event(a, b, 2, rf"\pos({cx},{cy+40})\an5\fs76\1c{fg}", title)
         return True
 
     if gtype in ("TerminalAnimation", "AiPromptViz"):

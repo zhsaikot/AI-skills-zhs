@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "source": "input.mp4",
+  "fps": 30,
+  "theme": "mint",
+  "arena": {
+    "assets": "assets",
+    "hold": 1.65,
+    "cooldown": 5,
+    "wideSide": "right",
+    "captionY": 1320,
+    "wideCaptionY": 850,
+    "brands": {
+      "Antigravity": {
+        "aliases": [
+          "অ্যান্টিগ্র্যাভিটি",
+          "এন্টিক্যাপ্টি",
+          "anti gravity"
+        ],
+        "file": "antigravity.png",
+        "label": "AI TOOL"
+      }
+    }
+  },
+  "clips": [
+    {
+      "in": 0,
+      "out": 6,
+      "framing": "contain_blur"
+    }
+  ],
+  "captions": [
+    [
+      0,
+      2,
+      "Antigravity",
+      0.8,
+      "দিয়ে"
+    ],
+    [
+      2,
+      4,
+      "গেম",
+      2.8,
+      "বানালাম!"
+    ],
+    [
+      4,
+      6,
+      "এবার",
+      4.3,
+      "120",
+      5,
+      "FPS"
+    ]
+  ]
+}

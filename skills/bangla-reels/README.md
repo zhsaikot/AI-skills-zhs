@@ -57,6 +57,7 @@ flowchart LR
 
 - **Python 3.10+**
 - **FFmpeg & FFprobe** built with `libass`, `zscale` (`libzimg`), and `libx264`
+- **Pillow** for Arena logo validation and artwork (`python -m pip install Pillow`)
 - Optional: local Bengali ASR (`faster-whisper` or `whisper`) when direct audio listening is unavailable
 
 ## Included files

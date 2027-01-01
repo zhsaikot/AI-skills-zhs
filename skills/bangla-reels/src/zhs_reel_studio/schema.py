@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import re
 
 from .studio import CANVASES, LOOKS, zone_for
 from pathlib import Path
@@ -77,6 +78,58 @@ def migrate_v1_to_v2(project: dict[str, Any]) -> dict[str, Any]:
     return v2
 
 
+def _validate_sources(project: dict[str, Any]) -> list[str]:
+    """Validate source configurations against the documented JSON types before I/O."""
+    errors = []
+    def nonempty(value):
+        return isinstance(value, str) and bool(value.strip())
+    def strings(value):
+        return isinstance(value, list) and all(nonempty(x) for x in value)
+    groups = project.get("gameFootage", [])
+    if not isinstance(groups, list):
+        errors.append("gameFootage must be an array")
+    else:
+        for i, group in enumerate(groups, 1):
+            if (not isinstance(group, dict) or not nonempty(group.get("game"))
+                or not strings(group.get("folders")) or not group["folders"]
+                or not strings(group.get("aliases", []))):
+                errors.append(f"gameFootage #{i}: specify game, folders and optional aliases")
+    if "arena" not in project:
+        return errors
+    arena = project["arena"]
+    if not isinstance(arena, dict):
+        return errors + ["arena must be an object"]
+    if "assets" in arena and not nonempty(arena["assets"]):
+        errors.append("arena.assets must be a nonempty path")
+    if "autoLogos" in arena and type(arena["autoLogos"]) is not bool:
+        errors.append("arena.autoLogos must be boolean")
+    for key, minimum in (("hold", .28), ("cooldown", 0)):
+        if key in arena and (type(arena[key]) not in (int, float) or not minimum <= arena[key] < float("inf")):
+            errors.append(f"arena.{key} must be a finite number >= {minimum}")
+    if arena.get("wideSide", "right") not in ("left", "right"):
+        errors.append("arena.wideSide must be left or right")
+    for key, maximum in (("captionY", 1920), ("wideCaptionY", 1080)):
+        if key in arena and (type(arena[key]) is not int or not 1 <= arena[key] <= maximum):
+            errors.append(f"arena.{key} must be an integer from 1 to {maximum}")
+    brands = arena.get("brands", {})
+    if not isinstance(brands, dict):
+        return errors + ["arena.brands must be an object"]
+    for name, fields in brands.items():
+        if not nonempty(name) or not isinstance(fields, dict):
+            errors.append("arena.brands needs nonempty names and objects")
+            continue
+        if not strings(fields.get("aliases", [])):
+            errors.append(f"arena.brands[{name}].aliases must be a list of nonempty strings")
+        for key in ("file", "label"):
+            if key in fields and not nonempty(fields[key]):
+                errors.append(f"arena.brands[{name}].{key} must be a nonempty string")
+        if "catalog" in fields and (not isinstance(fields["catalog"], str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", fields["catalog"])):
+            errors.append(f"arena.brands[{name}].catalog must be a catalog slug")
+        if "download" in fields and type(fields["download"]) is not bool:
+            errors.append(f"arena.brands[{name}].download must be boolean")
+    return errors
+
+
 def validate_project(
     project: dict[str, Any], duration_limit: float | None = None, *,
     project_dir: Path | None = None, theme: dict[str, Any] | None = None,
@@ -85,6 +138,8 @@ def validate_project(
     errors: list[str] = []
     if not isinstance(project, dict):
         return ["Project must be a JSON object."]
+
+    errors.extend(_validate_sources(project))
 
     for required in ("source", "theme", "fps", "clips"):
         if required not in project:
@@ -130,6 +185,8 @@ def validate_project(
             if not isinstance(clip, dict) or "in" not in clip or "out" not in clip:
                 errors.append(f"Clip #{idx + 1} must be an object with 'in' and 'out'.")
                 continue
+            if "allowBroll" in clip and type(clip["allowBroll"]) is not bool:
+                errors.append(f"Clip #{idx + 1} allowBroll must be boolean")
             if "brollIndex" in clip:
                 index = clip["brollIndex"]
                 if (type(index) is not int or not isinstance(project.get("broll"), list)

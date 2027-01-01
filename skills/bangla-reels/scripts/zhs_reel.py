@@ -124,7 +124,12 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "assets":
         from zhs_reel_studio.arena import inventory
-        _print_json(inventory(json.loads(args.project.read_text(encoding="utf-8-sig")), args.project.resolve().parent, fetch=not args.offline))
+        data = json.loads(args.project.read_text(encoding="utf-8-sig"))
+        errors = validate_project(data, project_dir=args.project.resolve().parent)
+        if errors:
+            _print_json({"ok": False, "errors": errors})
+            return 1
+        _print_json(inventory(data, args.project.resolve().parent, fetch=not args.offline))
         return 0
 
     if args.command == "direct":

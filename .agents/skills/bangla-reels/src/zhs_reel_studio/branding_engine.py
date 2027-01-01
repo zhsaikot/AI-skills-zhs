@@ -11,6 +11,7 @@ def render_branding_watermark(
     accent_ass: str,
     fg_ass: str,
     add_event,
+    width=1080,
 ) -> None:
     """Render subtle non-obstructive creator handle watermark when configured."""
     if not branding:
@@ -19,7 +20,7 @@ def render_branding_watermark(
     if not handle:
         return
     pos = str(branding.get("position", "top-right"))
-    x, y, an = (990, 92, 9) if pos == "top-right" else (90, 92, 7)
+    x, y, an = (width - 90, 92, 9) if pos == "top-right" else (90, 92, 7)
     add_event(
         0.0,
         duration,

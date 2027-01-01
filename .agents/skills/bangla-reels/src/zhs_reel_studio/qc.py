@@ -20,6 +20,7 @@ def run_qc(
     graphics_meta: dict[str, Any],
     audio_stats: dict[str, Any] | None = None,
     dest_report: Path | None = None,
+    canvas: tuple[int, int] = (1080, 1920),
 ) -> dict[str, Any]:
     """Validate rendered output and write a structured QC report."""
     meta = ffprobe_json(output_mp4)
@@ -41,8 +42,8 @@ def run_qc(
     a_dur = float(a_stream.get("duration", 0.0)) if a_stream else 0.0
     av_drift = abs(v_dur - a_dur) if (v_stream and a_stream) else 0.0
 
-    if (width, height) != (1080, 1920):
-        issues.append(f"Expected 1080x1920 output, got {width}x{height}.")
+    if (width, height) != canvas:
+        issues.append(f"Expected {canvas[0]}x{canvas[1]} output, got {width}x{height}.")
     if abs(v_dur - expected_duration) > 0.08:
         issues.append(f"Video duration {v_dur:.3f}s deviates from expected {expected_duration:.3f}s.")
     if expected_frames and nb_frames and nb_frames != expected_frames:

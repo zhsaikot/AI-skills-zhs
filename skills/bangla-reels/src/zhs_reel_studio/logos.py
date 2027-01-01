@@ -52,6 +52,20 @@ def normalize(data, suffix):
         return buf.getvalue()
 
 
+def valid_local_image(path):
+    """Decode real PNG/WebP files; never mistake a corrupt local file for usable art."""
+    try:
+        from PIL import Image
+    except ImportError as exc:
+        raise ValueError("Arena artwork requires Pillow: python -m pip install Pillow") from exc
+    try:
+        with Image.open(path, formats=["PNG", "WEBP"]) as img:
+            img.load()
+            return img.convert("RGBA").getbbox() is not None
+    except (OSError, ValueError, SyntaxError, OverflowError, Image.DecompressionBombError):
+        return False
+
+
 def provenance(path):
     note = path.with_name(path.name+".source.json")
     if note.is_file() and not note.is_symlink() and path.stat().st_size <= 8*LIMIT:

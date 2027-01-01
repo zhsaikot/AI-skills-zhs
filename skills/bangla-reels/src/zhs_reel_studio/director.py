@@ -13,6 +13,7 @@ from .env import ffprobe_json, require_binary
 from .paths import resolve_media_path, rewrite_project_paths
 from .schema import validate_project
 from .themes import load_theme
+from .text import normalize_caption_word
 
 
 def analyze_reference(path: Path):
@@ -71,7 +72,7 @@ def add_titles(project, category):
     titles = []
     for row in project.get("captions", []):
         for at, word in zip([row[0], *row[3::2]], row[2::2]):
-            clean = word.strip("।.,?!: ")
+            clean = normalize_caption_word(word, project.get("vocabulary") or {}).strip("।.,?!: ")
             if not clean or len(clean) > 22 or at < last+4:
                 continue
             if clean.casefold() not in keywords and not re.fullmatch(
@@ -90,7 +91,8 @@ def add_titles(project, category):
 
 def plan(project, folder, profile=None, category=None, footage="talking_head", auto_titles=False):
     captions = project.get("captions", [])
-    transcript = " ".join(" ".join(row[2::2]) for row in captions)
+    vocab = project.get("vocabulary") or {}
+    transcript = " ".join(normalize_caption_word(word, vocab) for row in captions for word in row[2::2])
     report = recommend_designs(transcript, category, footage)
     best = report["recommendations"][0]
     theme, _ = load_theme(best["theme"], folder)
@@ -121,7 +123,7 @@ def plan(project, folder, profile=None, category=None, footage="talking_head", a
         for row in captions:
             for time, word in zip([row[0], *row[3::2]], row[2::2]):
                 if start <= time < end:
-                    spoken.update(tokens(word))
+                    spoken.update(tokens(normalize_caption_word(word, vocab)))
         requested = [r for r,group in zip(library,project.get("gameFootage",[]))
                      if any(tokens(tag) and tokens(tag) <= spoken for tag in [group["game"],*group.get("aliases",[])])]
         candidates = []

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ZHS Reel Studio v2 CLI — doctor, validate, migrate, themes, analyze, render, qc, memory."""
+"""ZHS Reel Studio v3.4 CLI — doctor, validate, migrate, themes, analyze, render, qc, memory."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from zhs_reel_studio import __version__
 from zhs_reel_studio.analysis import extract_speech_wav, generate_edl, transcribe_bengali
 from zhs_reel_studio.auto_design import recommend_designs
 from zhs_reel_studio.caption_engine import CAPTION_STYLES
+from zhs_reel_studio.director import direct
 from zhs_reel_studio.env import doctor
 from zhs_reel_studio.infographic_engine import INFOGRAPHIC_TYPES
 from zhs_reel_studio.layout import suggest_optimal_placement
@@ -36,6 +37,9 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("doctor", help="Check Python, FFmpeg, filters, codecs, fonts, and optional AI tools.")
     sub.add_parser("themes", help="List available modular design themes.")
 
+    assets = sub.add_parser("assets", help="Print a word-timed list of required Arena logos.")
+    assets.add_argument("project", type=Path)
+    assets.add_argument("--offline", action="store_true", help="Only check local artwork")
     p_val = sub.add_parser("validate", help="Validate a project.json (v1 or v2).")
     p_val.add_argument("project", type=Path)
 
@@ -49,7 +53,18 @@ def main(argv: list[str] | None = None) -> int:
     p_ana.add_argument("--transcribe", action="store_true", help="Run lazy Faster-Whisper Bengali ASR.")
     p_ana.add_argument("--model", default="small", help="Whisper model size (tiny, base, small, medium).")
 
-    p_ren = sub.add_parser("render", help="Render a project to 1080x1920 MP4 with QC report.")
+    p_direct = sub.add_parser("direct", help="Create an editable design draft and match tagged B-roll.")
+    p_direct.add_argument("project", type=Path, help="Timed project JSON or raw video")
+    p_direct.add_argument("--transcript", type=Path, help="Word-timed transcript JSON for raw video")
+    p_direct.add_argument("out_dir", type=Path)
+    p_direct.add_argument("--reference", type=Path)
+    p_direct.add_argument("--category")
+    p_direct.add_argument("--auto-titles", action="store_true", help="Suggest sparse verbatim keyword cards.")
+    p_direct.add_argument("--footage", default="talking_head")
+
+    p_ren = sub.add_parser("render", help="Render native portrait or landscape MP4 with QC.")
+    p_ren.add_argument("--aspect", choices=["9:16", "16:9", "both"])
+    p_ren.add_argument("--preview", action="store_true", help="Render one proof image per shot only.")
     p_ren.add_argument("project", type=Path)
     p_ren.add_argument("out_dir", type=Path)
     p_ren.add_argument("--resume", action="store_true", help="Reuse cached shots in out_dir/.cache.")
@@ -107,16 +122,31 @@ def main(argv: list[str] | None = None) -> int:
         _print_json({"ok": True, "edl": str(args.out), "silences": len(edl["silences"]), "hooks": len(edl["hook_candidates"])})
         return 0
 
+    if args.command == "assets":
+        from zhs_reel_studio.arena import inventory
+        data = json.loads(args.project.read_text(encoding="utf-8-sig"))
+        errors = validate_project(data, project_dir=args.project.resolve().parent)
+        if errors:
+            _print_json({"ok": False, "errors": errors})
+            return 1
+        _print_json(inventory(data, args.project.resolve().parent, fetch=not args.offline))
+        return 0
+
+    if args.command == "direct":
+        _print_json(direct(args.project, args.out_dir, args.reference, args.category, args.footage, args.auto_titles, args.transcript))
+        return 0
+
     if args.command == "render":
-        res = render_project(
-            args.project,
-            args.out_dir,
-            resume=args.resume,
-            prefer_gpu=args.gpu,
-            before_after=args.before_after,
-        )
-        _print_json(res)
-        return 0 if res["qc_ok"] else 1
+        both = args.aspect == "both"
+        results = {}
+        for ratio in (["9:16", "16:9"] if both else [args.aspect]):
+            dest = args.out_dir / ratio.replace(":", "x") if both else args.out_dir
+            results[ratio or "project"] = render_project(
+                args.project, dest, resume=args.resume, prefer_gpu=args.gpu,
+                before_after=args.before_after, aspect=ratio, preview=args.preview,
+            )
+        _print_json(results if both else next(iter(results.values())))
+        return 0 if all(item.get("qc_ok", True) for item in results.values()) else 1
 
     if args.command == "memory":
         updates = {}

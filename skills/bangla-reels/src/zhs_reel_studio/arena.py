@@ -4,9 +4,9 @@ import re
 import unicodedata
 from pathlib import Path
 
-from .logos import acquire, provenance
+from .logos import acquire, provenance, valid_local_image
 from .fonts import fit_caption_size
-from .text import sanitize_ass_text
+from .text import normalize_caption_word, sanitize_ass_text
 
 NAMES = {
     "GitHub": ["গিটহাব"], "OBS Studio": ["OBS"], "Twitch": ["টুইচ"],
@@ -39,8 +39,10 @@ def cues(project):
     for name, fields in brands.items():
         for alias in [name, *fields.get("aliases", [])]:
             aliases[tuple(map(norm, alias.split()))] = name
-    words = [(float(t), norm(w)) for r in project.get("captions", [])
-             for t,w in zip([r[0], *r[3::2]], r[2::2])]
+    vocab = project.get("vocabulary") or {}
+    words = [(float(t), norm(part)) for r in project.get("captions", [])
+             for t,w in zip([r[0], *r[3::2]], r[2::2])
+             for part in normalize_caption_word(w, vocab).split()]
     reserved = [(g["start"], g["end"]) for g in project.get("graphics", [])]
     reserved.extend(r[:2] for r in project.get("cards", []))
     events, seen = [], {}
@@ -119,14 +121,19 @@ def inventory(project, folder, out=None, *, fetch=False):
         settings = brands.get(item["title"], {})
         if path not in checked:
             if path.is_file():
-                source = provenance(path)
-                checked[path] = {"sourceUrl":source} if source else {}
+                if valid_local_image(path):
+                    source = provenance(path)
+                    checked[path] = {"sourceUrl":source} if source else {}
+                    checked[path]["available"] = True
+                else:
+                    checked[path] = {"reason":"local image invalid; replace it manually", "available":False}
             elif fetch and cfg.get("autoLogos", True) and settings.get("download", True):
                 checked[path] = acquire(item["title"], path, settings)
             else:
                 checked[path] = {"reason":"local only"}
+            if "available" not in checked[path]:
+                checked[path]["available"] = path.is_file() and valid_local_image(path)
         item.update(checked[path])
-        item["available"] = path.is_file()
         if not item["available"]:
             missing.append(item["file"])
     report = dict(folder=str(root), missing=sorted(set(missing)), cues=items)

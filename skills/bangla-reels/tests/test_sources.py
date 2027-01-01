@@ -7,8 +7,9 @@ from unittest.mock import patch
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"src"))
-from zhs_reel_studio.arena import inventory
-from zhs_reel_studio.director import plan
+from zhs_reel_studio.arena import inventory, cues, prepare
+from zhs_reel_studio.director import plan, add_titles
+from zhs_reel_studio.schema import validate_project
 from zhs_reel_studio.paths import rewrite_project_paths
 
 
@@ -58,3 +59,52 @@ class Sources(unittest.TestCase):
             self.assertEqual(r["gameFootage"][0]["unmatched"][0]["start"],2)
             new = rewrite_project_paths(p,folder,folder/"draft")
             self.assertEqual(new["gameFootage"][0]["folders"][1],"../synced")
+
+    def test_corrupt_local_logo_not_replaced_or_exported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            path = folder/"assets"/"steam.png"
+            path.parent.mkdir()
+            path.write_bytes(b"invalid")
+            p = dict(captions=[[0,2,"Steam"]])
+            with patch("zhs_reel_studio.logos.download") as req:
+                result = inventory(p, folder, fetch=True)
+                self.assertEqual(result["missing"], ["steam.png"])
+                self.assertFalse(result["cues"][0]["available"])
+                self.assertIn("invalid", result["cues"][0]["reason"])
+                req.assert_not_called()
+            self.assertEqual(path.read_bytes(), b"invalid")
+            with self.assertRaisesRegex(ValueError, "Missing Arena assets"):
+                prepare(p, folder, folder, folder, False)
+            result = prepare(p, folder, folder, folder, True)
+            self.assertTrue((folder/result[0]["sprite"]).is_file())
+
+    def test_corrected_vocabulary_drives_logo_and_game_matching(self):
+        p = dict(captions=[[0,2,"ANTIGRAVTY"]], vocabulary={"antigravty":"Antigravity"})
+        self.assertEqual(cues(p)[0]["title"], "Antigravity")
+        p = dict(captions=[[0,2,"Gup"]], vocabulary={"gup":"GPU"})
+        self.assertEqual(add_titles(p, "review")[0]["title"], "GPU")
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder/"clip.mp4").touch()
+            p = dict(fps=30, source="main.mp4", clips=[{"in":0,"out":1}],
+                     captions=[[0,1,"Valrant"]], vocabulary={"valrant":"Valorant"},
+                     broll=[{"source":"clip.mp4","tags":["Valorant"]}])
+            with patch("zhs_reel_studio.director.ffprobe_json",
+                       return_value={"streams":[{"codec_type":"video","duration":"2"}]}):
+                result = plan(p, folder, category="pc-gaming")
+            self.assertEqual(result["cutaways"][0]["asset"], 0)
+
+    def test_invalid_source_settings_rejected(self):
+        project = dict(source="main.mp4", theme="mint", fps=30, clips=[{"in":0,"out":2}])
+        for field, value in [
+            ("arena", []), ("arena", {"autoLogos":"false"}),
+            ("arena", {"hold":float("nan")}), ("arena", {"brands":{"Steam":{"aliases":"Steam"}}}),
+            ("arena", {"brands":{"Steam":{"catalog":"https://invalid.example"}}}),
+            ("gameFootage", [{}]), ("gameFootage", [{"game":"Test","folders":[]}]),
+            ("gameFootage", [{"game":"Test","folders":["own"],"aliases":"oops"}]),
+        ]:
+            with self.subTest(field=field, value=value):
+                self.assertTrue(validate_project(dict(project, **{field:value})))
+        self.assertEqual(validate_project(dict(project,arena={"autoLogos":False},
+            gameFootage=[{"game":"Test","folders":["own"]}])), [])

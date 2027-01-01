@@ -5,6 +5,9 @@
 - Added local-first Arena logo resolution, downloaded image checks, source records and offline controls.
 - Added ordered game recording folders, including synced Drive, and a shot-level list of gaps.
 - Added host instructions for connected Drive and verified online fallback before asking for missing media.
+- Validate source configuration before reading files; flag corrupt or transparent local logos without overwriting them.
+- Apply caption vocabulary corrections to logo cues, B-roll matching and automatic titles.
+- Added real multi-cue Arena portrait/landscape render tests.
 
 ## [3.3.0]
 

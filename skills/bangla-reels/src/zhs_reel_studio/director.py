@@ -6,6 +6,7 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
+from .arena import inventory
 from .auto_design import recommend_designs
 from .env import ffprobe_json, require_binary
 from .paths import resolve_media_path, rewrite_project_paths
@@ -135,7 +136,10 @@ def plan(project, folder, profile=None, category=None, footage="talking_head", a
                 taken.add(j)
                 matches.append(dict(shot=idx+1, tags=tags, asset=j))
                 break
-    if auto_titles:
+    matched = inventory(project, folder)["cues"]
+    if matched or report["detected_category"] in ("pc-gaming","mobile-gaming","game-review","gaming-highlights","benchmark"):
+        project.setdefault("arena", {})
+    if auto_titles and not matched:
         report["suggestedTitles"] = add_titles(project, report["detected_category"])
     report["cutaways"] = matches
     report["look"] = project["look"]
@@ -206,6 +210,8 @@ def direct(path, out, reference=None, category=None, footage="talking_head", aut
     if errors:
         raise ValueError("; ".join(errors))
     out.mkdir(parents=True, exist_ok=False)
+    if "arena" in project:
+        report["assets"] = inventory(project, path.parent, out)
     for name, data in (("project", rewrite_project_paths(project, path.parent, out)), ("direction", report),
                       ("style", dict(project["theme"], look=project["look"], captionStyle=project["captionStyle"]))):
         (out / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")

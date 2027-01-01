@@ -3,7 +3,7 @@ name: bangla-reels
 description: Edit Bengali tech and gaming videos in 16:9 and 9:16, including YouTube Shorts with ZHS Reel Studio v3 (30 modular themes including 20 distinct flagship/premium design systems, 15 Bengali-safe caption styles, 28 tech & gaming infographic components, 10 separated engines, Auto Design Mode, HDR-to-SDR grading, audio ducking, QC report, and interactive Design Gallery). Use for Bangla or Banglish requests such as reel edit koro, আগের স্টাইলে বানাও, or caption design বদলাও.
 license: MIT
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
   author: "MD. Ziaul Hasan"
   domain: "ZHS Reel Studio — Universal Tech & Gaming Reels"
 ---
@@ -12,9 +12,13 @@ metadata:
 
 Respond in concise conversational Bengali unless requested otherwise. Always preserve original footage and work in a dedicated per-video job folder. Preserve all existing themes and projects; keep **Mint** as the default theme unless overridden by creator memory or user choice.
 
+## Gaming and spoken products
+
+Read [Arena](references/arena.md) first for gaming, benchmarks, logos and speech-driven graphics. On fresh gaming jobs use arena and its kinetic captions. Review the actual transcript for app, brand, game and hardware names. Register missing names and Bengali aliases, run assets, and tell the creator in Bengali which files are missing, the exact timestamps and what will be generated. Use existing authorized artwork first. Preview both formats while waiting. Confirm uncertain product names. Do not fill the same moment with duplicate cards.
+
 ## Formats and art direction
 
-Read [dual-format production](references/dual.md) for raw inputs, reference analysis, tagged B-roll and rendering. Use look=studio on new jobs unless directed otherwise. Respect existing designs on revisions. For both formats run render with --aspect both --preview, inspect each layout, correct framing and render --aspect both to a fresh destination. Check each output independently.
+Read [dual-format production](references/dual.md) for raw inputs, reference analysis, tagged B-roll and rendering. Use look=studio on other new jobs unless directed otherwise. Respect existing designs on revisions. For both formats run render with --aspect both --preview, inspect each layout, correct framing and render --aspect both to a fresh destination. Check each output independently.
 
 ## Motion storyboard (optional)
 

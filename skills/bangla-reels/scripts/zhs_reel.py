@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ZHS Reel Studio v3.2 CLI — doctor, validate, migrate, themes, analyze, render, qc, memory."""
+"""ZHS Reel Studio v3.3 CLI — doctor, validate, migrate, themes, analyze, render, qc, memory."""
 
 from __future__ import annotations
 
@@ -37,6 +37,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("doctor", help="Check Python, FFmpeg, filters, codecs, fonts, and optional AI tools.")
     sub.add_parser("themes", help="List available modular design themes.")
 
+    assets = sub.add_parser("assets", help="Print a word-timed list of required Arena logos.")
+    assets.add_argument("project", type=Path)
     p_val = sub.add_parser("validate", help="Validate a project.json (v1 or v2).")
     p_val.add_argument("project", type=Path)
 
@@ -117,6 +119,11 @@ def main(argv: list[str] | None = None) -> int:
             segments = tx["segments"]
         edl = generate_edl(args.source, args.out, segments=segments)
         _print_json({"ok": True, "edl": str(args.out), "silences": len(edl["silences"]), "hooks": len(edl["hook_candidates"])})
+        return 0
+
+    if args.command == "assets":
+        from zhs_reel_studio.arena import inventory
+        _print_json(inventory(json.loads(args.project.read_text(encoding="utf-8-sig")), args.project.resolve().parent))
         return 0
 
     if args.command == "direct":

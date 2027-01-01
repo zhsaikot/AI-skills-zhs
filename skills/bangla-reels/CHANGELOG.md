@@ -1,5 +1,10 @@
 # Changelog — ZHS Reel Studio (`bangla-reels`)
 
+## [3.3.0]
+
+- Added Arena controller illustration, numeric dials, artwork from local PNG/WebP files and stacked Bengali caption animation.
+- Added edited word timing, alias matching, a missing-file report and proof placeholders.
+
 ## [3.2.0]
 
 - Added portrait and landscape rendering, per-shot proof images and independent wide placement.

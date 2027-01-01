@@ -10,6 +10,24 @@
     "theme": { "oneOf": [{ "type": "string" }, { "type": "object" }] },
     "aspectRatio": { "enum": ["9:16", "16:9"], "default": "9:16" },
     "look": { "enum": ["classic", "studio", "folio", "signal", "orbit", "broadcast", "cinema", "metric"] },
+    "arena": {
+      "type": "object",
+      "properties": {
+        "assets": {"type":"string"},
+        "hold": {"type":"number","minimum":0.28},
+        "cooldown": {"type":"number","minimum":0},
+        "wideSide": {"enum":["left","right"]},
+        "captionY": {"type":"integer","minimum":1,"maximum":1920},
+        "wideCaptionY": {"type":"integer","minimum":1,"maximum":1080},
+        "brands": {"type":"object","additionalProperties":{
+          "type":"object","properties":{
+            "aliases":{"type":"array","items":{"type":"string"}},
+            "file":{"type":"string"},
+            "label":{"type":"string"}
+          }
+        }}
+      }
+    },
     "wideLayout": {
       "type": "object", "additionalProperties": false,
       "properties": {

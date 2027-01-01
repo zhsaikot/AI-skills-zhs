@@ -7,6 +7,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+from .arena import overlay, prepare
 from .audio import build_and_mix_audio
 from .color import build_color_filter, build_framing_filter, detect_color_info
 from .env import FONTS_DIR, ffprobe_json, run_ffmpeg, select_video_encoder
@@ -100,6 +101,7 @@ def render_project(
     if not fonts_cache.exists():
         shutil.copytree(FONTS_DIR, fonts_cache)
 
+    arena = prepare(project, project_dir, out_dir, cache_dir, preview) if "arena" in project else []
     ass_text, srt_text, graphics_meta = build_ass_and_srt(project, theme, total_duration)
     (out_dir / "storyboard.json").write_text(
         json.dumps(graphics_meta["motionBeats"], indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
@@ -137,7 +139,7 @@ def render_project(
         enc_opts += ["-preset", "veryfast"]
 
     visuals = {}
-    ass_hash = stable_hash(ass_text)
+    ass_hash = stable_hash([ass_text, arena, project.get("arena")])
     fps = int(project["fps"])
 
     shot_files: list[str] = []
@@ -192,7 +194,8 @@ def render_project(
             frame_vf = build_framing_filter(fps, z, info, framing=framing, focus_x=focus_x, focus_y=focus_y, canvas=canvas)
             vf = (
                 f"{frame_vf},{grade_filter},{push}"
-                f"setpts=PTS-STARTPTS+{frame_offset},"
+                f"setpts=PTS-STARTPTS{overlay(arena,frame_offset/fps,(frame_offset+n)/fps,width>height,project.get('arena',{}))}"
+                f"settb=1/{fps},setpts=PTS-STARTPTS+{frame_offset},"
                 f"ass=titles.ass:fontsdir=fonts:shaping=complex,"
                 f"setpts=PTS-STARTPTS"
             )

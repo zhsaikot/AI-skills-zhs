@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZHS Reel Studio v3.2 — Interactive Design Gallery (30 Themes)</title>
+  <title>ZHS Reel Studio v3.3 — Interactive Design Gallery (30 Themes)</title>
   <style>
     :root { --bg: #070b12; --card: #0f172a; --border: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #10f5a0; }
     * { box-sizing: border-box; }
@@ -62,12 +62,21 @@
     @keyframes land {from {translate:0 12px;opacity:0}}
     @keyframes meter {from {transform:scaleX(0)}}
     @media(prefers-reduced-motion:reduce){.phone *,.phone *:after{animation:none!important}}
+    #arenaDemo{margin:20px auto;max-width:1380px;display:flex;align-items:center;justify-content:space-around;gap:18px;flex-wrap:wrap;padding:20px 3%;color:white;background:radial-gradient(ellipse at 75% 10%,#3d286a,transparent 60%),#0a081c;border-radius:20px}
+    #arenaDemo strong{font:italic 900 38px system-ui;color:#dbff54}
+    #arenaDemo a{color:#82f9ff;text-decoration:underline}
+    #arenaDemo img{width:min(300px,80vw);animation:spawn 3s infinite}
+    #arenaDemo img:last-child{width:210px;object-fit:cover;height:160px}
+    #arenaDemo .say{font:bold 32px 'Hind Siliguri',sans-serif;text-align:center;line-height:1.22;text-shadow:0 4px #812499,2px 6px 5px #000}
+    #arenaDemo .say b{display:block;transform:rotate(-3deg);font-size:54px;color:#dbff54;animation:spawn 3s .14s infinite}
+    @keyframes spawn{0%{opacity:0;transform:translateY(14px) scale(.8)}9%{opacity:1;transform:scale(1.06)}16%,92%{opacity:1;transform:scale(1)}100%{opacity:0}}
+    @media(prefers-reduced-motion: reduce){#arenaDemo *{animation:none!important}}
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1>ZHS Reel Studio v3.2 — Interactive Design Gallery</h1>
+      <h1>ZHS Reel Studio v3.3 — Interactive Design Gallery</h1>
       <div class="sub">20 New Premium Design Systems + 10 Preserved Themes • 15 Caption Styles • Side-by-Side &amp; Grayscale Check</div>
     </div>
     <div class="controls">
@@ -84,6 +93,13 @@
       <button id="toggleGray">Grayscale Check</button>
     </div>
   </header>
+  <section id="arenaDemo">
+    <div><strong>ARENA</strong><br>Gaming · 9:16 + 16:9<br>
+    <a href="../references/arena.json" download>Download starter project</a></div>
+    <img src="gamepad.png" alt="Automatic controller illustration">
+    <div class="say">গেম<b>বানালাম!</b></div>
+    <img src="dial.png" alt="Example FPS dial">
+  </section>
 
   <main>
     <section class="stage-wrap" id="stage"></section>

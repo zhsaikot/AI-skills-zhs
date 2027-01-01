@@ -36,6 +36,9 @@ def portable_relative(target: Path, from_dir: Path) -> str:
 def rewrite_project_paths(project: dict[str, Any], source_dir: Path, target_dir: Path) -> dict[str, Any]:
     """Rewrite relative media/theme paths so a copied timeline.json remains reopenable from target_dir."""
     updated = dict(project)
+    if "arena" in project:
+        root = (source_dir / project["arena"].get("assets", "assets")).resolve()
+        updated["arena"] = dict(project["arena"], assets=portable_relative(root, target_dir))
     for key in ("source", "music", "pop", "whoosh"):
         val = updated.get(key)
         if val:

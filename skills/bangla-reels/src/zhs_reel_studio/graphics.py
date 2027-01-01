@@ -158,6 +158,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
         raw_words = [normalize_caption_word(w, vocab) for w in row[2::2]]
         times = [a, *[float(t) for t in row[3::2]], b]
         srt_lines.append(f"{idx}\n{format_timestamp(a, False)} --> {format_timestamp(b, False)}\n{' '.join(raw_words)}\n")
+        if "arena" in project:
+            from .arena import caption
+            caption_json.append(caption(idx, raw_words, times, theme["_wide"], add_event, project["arena"]))
+            continue
         entry, warns = render_caption_phrase(
             idx=idx, a=a, b=b, words=raw_words, times=times,
             theme=theme, safe_zone=safe_zone, keywords=keywords,

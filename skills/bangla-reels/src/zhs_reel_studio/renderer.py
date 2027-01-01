@@ -278,7 +278,8 @@ def render_project(
             "aac",
             "-b:a",
             "224k",
-            "-shortest",
+            # Both streams are already bounded to the exact timeline. -shortest can
+            # discard the final video packet depending on AAC interleaving.
             "-movflags",
             "+faststart",
             final_mp4,

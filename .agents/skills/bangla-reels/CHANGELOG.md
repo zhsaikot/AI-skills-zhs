@@ -8,6 +8,7 @@
 - Validate source configuration before reading files; flag corrupt or transparent local logos without overwriting them.
 - Apply caption vocabulary corrections to logo cues, B-roll matching and automatic titles.
 - Added real multi-cue Arena portrait/landscape render tests.
+- Preserve every frame when muxing already duration-bounded narration and video; avoid intermittent final-frame truncation.
 
 ## [3.3.0]
 

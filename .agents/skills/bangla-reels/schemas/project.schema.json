@@ -10,6 +10,8 @@
     "theme": { "oneOf": [{ "type": "string" }, { "type": "object" }] },
     "format": { "type": "string", "enum": ["vertical", "landscape"], "default": "vertical" },
     "resolution": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 320 } },
+    "autoScenes": {"type":"boolean"},
+    "sceneInputs": {"type":"object","patternProperties":{"^[1-9][0-9]*$":{"oneOf":[{"const":false},{"type":"object"}]}},"additionalProperties":false},
     "overlayEngine": { "type": "string", "enum": ["auto", "html", "ass"], "default": "auto" },
     "aspectRatio": { "enum": ["9:16", "16:9"], "default": "9:16" },
     "look": { "enum": ["classic", "studio", "folio", "signal", "orbit", "broadcast", "cinema", "metric"] },

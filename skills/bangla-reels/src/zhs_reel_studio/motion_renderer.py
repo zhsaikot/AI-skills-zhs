@@ -114,7 +114,7 @@ def render_html_still(
                 html_path = Path(tf.name)
             try:
                 page.goto(html_path.as_uri(), wait_until="load")
-                page.evaluate("() => document.fonts ? document.fonts.ready : Promise.resolve()")
+                page.evaluate("() => Promise.all([document.fonts.ready,window.sceneReady,document.fonts.load('700 44px \"Hind Siliguri Local\"')])")
                 page.evaluate(f"() => {{ if (window.__setTime) window.__setTime({t_sec:.4f}, {dur_sec:.4f}); }}")
                 page.wait_for_timeout(40)
                 page.screenshot(path=str(out_png), omit_background=transparent)
@@ -166,7 +166,7 @@ def render_graphic_overlay_cache(
         try:
             page = browser.new_page(viewport={"width": base_w, "height": base_h}, device_scale_factor=dsf)
             page.goto(html_file.as_uri(), wait_until="load")
-            page.evaluate("() => document.fonts ? document.fonts.ready : Promise.resolve()")
+            page.evaluate("() => Promise.all([document.fonts.ready,window.sceneReady,document.fonts.load('700 44px \"Hind Siliguri Local\"')])")
             lines = ["ffconcat version 1.0\n"]
             last_png = ""
             for i, (ts, hold_d) in enumerate(schedule):

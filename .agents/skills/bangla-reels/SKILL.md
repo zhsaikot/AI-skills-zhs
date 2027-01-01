@@ -3,14 +3,18 @@ name: bangla-reels
 description: Edit Bengali tech, web development, and gaming videos in 9:16, 16:9, and 4K with ZHS Reel Studio v4 (Playwright HTML/SVG animated infographics, 30 modular themes, 15 Bengali-safe caption styles, Dual Studio, Arena, shared logo library, motionBeats, multi-source cuts, chapters.txt, End Screen safe zones, HDR-to-SDR grading, audio ducking, and QC). Use for Bangla or Banglish requests such as reel edit koro, long video edit koro, infographic dao, or আগের স্টাইলে বানাও.
 license: MIT
 metadata:
-  version: "4.0.0"
+  version: "4.1.0"
   author: "MD. Ziaul Hasan"
   domain: "ZHS Reel Studio — Tech, Web Dev & Gaming (9:16 / 16:9 / 4K)"
 ---
 
-# ZHS Reel Studio (Bangla Reels v4.0)
+# ZHS Reel Studio (Bangla Reels v4.1)
 
 Respond in concise conversational Bengali unless requested otherwise. Always preserve original raw footage and work in a dedicated per-video job folder. Preserve all 30 existing themes and v1/v2/v3.5 projects; keep **Mint** (`#53FFB7`) as the default theme unless overridden by creator memory or user choice. Never fabricate benchmarks, prices, specs, or ratings.
+
+## Context-aware motion design
+
+Read [12 motion designs](references/context-scenes.md) on new edits. Use direct for automatic selection. For web and tech jobs inspect footage and captions together, populate sceneInputs with real code, logo images, cutouts, UI screenshots and confirmed chart data as needed. Resolve scenes.needs in direction.json without inventing figures. Use --engine html and review both layouts when requested. Preserve hand-timed revisions.
 
 ## Web development and tech first
 

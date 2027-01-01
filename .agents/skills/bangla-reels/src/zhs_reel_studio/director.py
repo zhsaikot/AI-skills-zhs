@@ -157,6 +157,11 @@ def plan(project, folder, profile=None, category=None, footage="talking_head", a
     matched = inventory(project, folder)["cues"]
     if matched or report["detected_category"] in ("pc-gaming","mobile-gaming","game-review","gaming-highlights","benchmark"):
         project.setdefault("arena", {})
+    if project.get("autoScenes", True):
+        from .scenes import route
+        media = inventory(project, folder, fetch=True) if matched else {}
+        report["scenes"] = route(project,folder,media,offset/fps)
+        project["autoScenes"] = False
     if auto_titles and not matched:
         report["suggestedTitles"] = add_titles(project, report["detected_category"])
     report["cutaways"] = matches

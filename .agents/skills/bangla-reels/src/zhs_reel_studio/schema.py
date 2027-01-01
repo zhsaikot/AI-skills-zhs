@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 import copy
+from pathlib import Path
 from typing import Any
+
+from .motion import push_filter, resolve_beats, validate_beat_layout
+from .themes import load_theme
 
 SUPPORTED_SCHEMA_VERSIONS = (1, 2)
 
@@ -70,7 +74,10 @@ def migrate_v1_to_v2(project: dict[str, Any]) -> dict[str, Any]:
     return v2
 
 
-def validate_project(project: dict[str, Any], duration_limit: float | None = None) -> list[str]:
+def validate_project(
+    project: dict[str, Any], duration_limit: float | None = None, *,
+    project_dir: Path | None = None, theme: dict[str, Any] | None = None,
+) -> list[str]:
     """Validate v1 or v2 project dictionary and return human-readable error strings."""
     errors: list[str] = []
     if not isinstance(project, dict):
@@ -111,6 +118,10 @@ def validate_project(project: dict[str, Any], duration_limit: float | None = Non
                 if frames < 3:
                     errors.append(f"Clip #{idx + 1} is shorter than 3 frames ({frames}).")
                 total_duration += frames / fps
+                try:
+                    push_filter(clip, frames, fps)
+                except (TypeError, ValueError) as exc:
+                    errors.append(f"Clip #{idx + 1}: {exc}")
 
     max_end = (duration_limit if duration_limit is not None else total_duration) + 0.05
 
@@ -168,4 +179,15 @@ def validate_project(project: dict[str, Any], duration_limit: float | None = Non
     if safe_zone not in PLATFORM_SAFE_ZONES:
         errors.append(f"Unknown safeZone '{safe_zone}'. Valid: {', '.join(sorted(PLATFORM_SAFE_ZONES))}.")
 
+    if not errors:
+        try:
+            beats = resolve_beats(project, duration_limit if duration_limit is not None else total_duration)
+            if beats:
+                resolved_theme = theme if theme is not None else load_theme(project["theme"], project_dir or Path.cwd())[0]
+                effective = migrate_v1_to_v2(project)
+                zone_name = effective.get("safeZone", resolved_theme.get("safeZone", "reels"))
+                zone = PLATFORM_SAFE_ZONES.get(zone_name, PLATFORM_SAFE_ZONES["reels"])
+                validate_beat_layout(beats, zone, resolved_theme["font"])
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            errors.append(str(exc))
     return errors

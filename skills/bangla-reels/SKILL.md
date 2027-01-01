@@ -3,7 +3,7 @@ name: bangla-reels
 description: Edit Bengali tech reels and YouTube Shorts with ZHS Reel Studio v3 (30 modular themes including 20 distinct flagship/premium design systems, 15 Bengali-safe caption styles, 28 tech & gaming infographic components, 10 separated engines, Auto Design Mode, HDR-to-SDR grading, audio ducking, QC report, and interactive Design Gallery). Use for Bangla or Banglish requests such as reel edit koro, আগের স্টাইলে বানাও, or caption design বদলাও.
 license: MIT
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
   author: "MD. Ziaul Hasan"
   domain: "ZHS Reel Studio — Universal Tech & Gaming Reels"
 ---
@@ -11,6 +11,14 @@ metadata:
 # ZHS Reel Studio (Bangla Reels v3)
 
 Respond in concise conversational Bengali unless requested otherwise. Always preserve original footage and work in a dedicated per-video job folder. Preserve all existing themes and projects; keep **Mint** as the default theme unless overridden by creator memory or user choice.
+
+## Motion storyboard (optional)
+
+For reference-driven hooks and motion edits read [motion beats](references/motion.md).
+Pick a few meaningful words from the final, proofread captions. Use motionBeats and
+per-clip pushIn when framing permits. Use visual cutaways for real demonstrations.
+Keep existing cuts and audio for design-only edits. Review storyboard.json and
+render the hook before polishing. Check against actual speech, faces and HUD elements.
 
 ## Quick Commands (`scripts/zhs_reel.py`)
 

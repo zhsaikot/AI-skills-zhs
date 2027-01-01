@@ -152,6 +152,83 @@ class TestZhsReelStudio(unittest.TestCase):
         rec = recommend_designs("আজকে নতুন RTX GPU গেমিং FPS বেঞ্চমার্ক দেখব", footage_type="facecam_gameplay")
         self.assertEqual(len(rec["recommendations"]), 3)
 
+    def test_motion_beats(self) -> None:
+        from zhs_reel_studio.motion import push_filter, resolve_beats
+        project = {
+            "source": "in.mp4", "theme": "mint", "fps": 60,
+            "clips": [{"in": 0, "out": 3}],
+            "captions": [[0, 2, "এবার", 0.6, "খেলি"]],
+            "motionBeats": [{"caption": 1, "word": 2}],
+        }
+        self.assertEqual(validate_project(project), [])
+        self.assertEqual(resolve_beats(project, 3)[0]["start"], 0.6)
+        project["captions"][0][3] = 0.9
+        self.assertEqual(resolve_beats(project, 3)[0]["start"], 0.9)
+        self.assertEqual(push_filter({}, 180, 60), "")
+        self.assertIn("fps=60", push_filter({"pushIn": 0.05}, 180, 60))
+        for bad in (0, 3, -1, 1.5, True):
+            project["motionBeats"][0]["word"] = bad
+            self.assertTrue(validate_project(project))
+        project["motionBeats"] = [{"caption": 1, "word": 1, "duration": 1}, {"caption": 1, "word": 2}]
+        self.assertTrue(validate_project(project))
+        project["motionBeats"] = []
+        project["clips"][0]["pushIn"] = 0.9
+        self.assertTrue(validate_project(project))
+
+    def test_motion_title_uses_caption_vocabulary(self) -> None:
+        theme, _ = load_theme("mint", SKILL_ROOT)
+        project = {
+            "schemaVersion": 2, "source": "in.mp4", "theme": "mint", "fps": 30,
+            "clips": [{"in": 0, "out": 3}],
+            "captions": [[0, 2, "ANTIGRAVTY", 0.7, "ডেমো"]],
+            "vocabulary": {"antigravty": "Antigravity", "ডেমো": "বাংলা ডেমো"},
+            "motionBeats": [{"caption": 1, "word": 1, "duration": 0.5},
+                            {"caption": 1, "word": 2, "title": "Custom label"}],
+        }
+        self.assertEqual(validate_project(project), [])
+        ass, srt, meta = build_ass_and_srt(project, theme, 3)
+        self.assertIn("Antigravity বাংলা ডেমো", srt)
+        beats = meta["motionBeats"]
+        self.assertEqual((beats[0]["spoken"], beats[0]["title"], beats[0]["start"]),
+                         ("Antigravity", "Antigravity", 0.0))
+        self.assertEqual((beats[1]["spoken"], beats[1]["title"], beats[1]["start"]),
+                         ("বাংলা ডেমো", "Custom label", 0.7))
+        titles = [line for line in ass.splitlines() if line.startswith("Dialogue: 7,")]
+        self.assertTrue(titles[0].endswith("Antigravity"))
+        self.assertTrue(titles[1].endswith("Custom label"))
+        self.assertNotIn("ANTIGRAVTY", ass)
+
+    def test_motion_width_preflight_cli_and_renderer(self) -> None:
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            job = Path(tmp)
+            path = job / "project.json"
+            (job / "custom.json").write_text(json.dumps({"font": "Hind Siliguri", "safeZone": "tiktok"}))
+            project = {
+                "schemaVersion": 2, "source": "not-created.mp4", "theme": "custom.json",
+                "fps": 30, "clips": [{"in": 0, "out": 3}],
+                "captions": [[0, 2, "নতুন"]],
+                "motionBeats": [{"caption": 1, "word": 1, "title": "A" * 300}],
+            }
+            for style in ("impact", "rail"):
+                project["motionBeats"][0]["style"] = style
+                errors = validate_project(project, project_dir=job)
+                self.assertEqual(len(errors), 1)
+                self.assertIn("Shorten motion title", errors[0])
+                path.write_text(json.dumps(project, ensure_ascii=False), encoding="utf-8")
+                result = subprocess.run(
+                    [sys.executable, str(SKILL_ROOT / "scripts/zhs_reel.py"), "validate", str(path)],
+                    cwd=SKILL_ROOT, capture_output=True, text=True, encoding="utf-8",
+                    env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"},
+                )
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn("Shorten motion title", json.loads(result.stdout)["errors"][0])
+                with self.assertRaisesRegex(ValueError, "Shorten motion title"):
+                    render_project(path, job / "out")
+                self.assertFalse((job / "out").exists())
+            project["motionBeats"][0]["title"] = "নতুন ফিচার"
+            self.assertEqual(validate_project(project, project_dir=job), [])
+
     def test_creator_memory_isolated_path(self) -> None:
         import os
 
@@ -205,19 +282,20 @@ class TestZhsReelStudio(unittest.TestCase):
                 "keywords": ["ZHS"],
                 "clips": [
                     {"in": 0.0, "out": 1.5, "zoom": 1.06},
-                    {"in": 1.8, "out": 3.3, "zoom": 1.09},
+                    {"in": 1.8, "out": 3.3, "zoom": 1.09, "pushIn": 0.04},
                 ],
                 "captions": [
                     [0.0, 1.5, "ZHS", 0.5, "বাংলা", 1.0, "রিল"],
                     [1.5, 3.0, "রেন্ডার", 2.0, "সম্পূর্ণ", 2.5, "হয়েছে!"],
                 ],
-                "cards": [[0.2, 1.4, "STUDIO V2", "Mint Theme"]],
+                "cards": [[0.1, 0.49, "STUDIO V2", "Mint Theme"]],
                 "graphics": [
                     {"type": "StatCounter", "start": 1.5, "end": 2.8, "value": "1080p", "label": "Vertical Ready"}
                 ],
             }
             proj_path = job / "project.json"
-            proj_path.write_text(json.dumps(project, ensure_ascii=False, indent=2), encoding="utf-8")
+            project["motionBeats"] = [{"caption": 1, "word": 2, "style": "rail"}]
+            proj_path.write_text(json.dumps(project, ensure_ascii=False), encoding="utf-8")
 
             # EDL generation test
             edl = generate_edl(src, job / "edl.json")
@@ -228,6 +306,10 @@ class TestZhsReelStudio(unittest.TestCase):
             self.assertTrue(res["qc_ok"], res)
             for name in ("reel.mp4", "captions.srt", "captions.json", "titles.ass", "theme.json", "timeline.json", "review.jpg", "before_after.jpg", "qc_report.json"):
                 self.assertTrue((out / name).is_file(), f"Missing artifact: {name}")
+
+            board = json.loads((out / "storyboard.json").read_text(encoding="utf-8"))
+            self.assertEqual(board[0]["start"], 0.5)
+            self.assertEqual(board[0]["spoken"], "বাংলা")
 
             # Verify timeline.json paths are rewritten relative to out/
             tl = json.loads((out / "timeline.json").read_text(encoding="utf-8"))

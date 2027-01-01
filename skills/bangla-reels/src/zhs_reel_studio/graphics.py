@@ -9,6 +9,7 @@ from .animation_engine import ass_entrance_tags, resolve_profile
 from .branding_engine import render_branding_watermark
 from .caption_engine import render_caption_phrase
 from .infographic_engine import render_infographic
+from .motion import draw_beats, resolve_beats
 from .schema import PLATFORM_SAFE_ZONES
 
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
@@ -465,5 +466,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
             if subtitle:
                 add_event(a, b, 2, rf"\pos(540,{ey + 250})\an5\fs36\1c{muted}", subtitle)
 
-    meta = {"captionCount": len(caption_json), "graphicsCount": len(graphics), "warnings": layout_warnings, "captions": caption_json}
+    beats = resolve_beats(project, duration)
+    for beat in beats:
+        if any(float(g["start"]) < beat["end"] and float(g["end"]) > beat["start"] for g in graphics):
+            layout_warnings.append(f"Review possible graphic overlap at {beat['start']:.2f}s")
+    draw_beats(beats, safe_zone, font, accent, fg, panel_col, add_event)
+    meta = {"motionBeats": beats, "captionCount": len(caption_json), "graphicsCount": len(graphics), "warnings": layout_warnings, "captions": caption_json}
     return header + "\n" + "\n".join(events) + "\n", "\n".join(srt_lines), meta

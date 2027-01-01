@@ -152,6 +152,29 @@ class TestZhsReelStudio(unittest.TestCase):
         rec = recommend_designs("আজকে নতুন RTX GPU গেমিং FPS বেঞ্চমার্ক দেখব", footage_type="facecam_gameplay")
         self.assertEqual(len(rec["recommendations"]), 3)
 
+    def test_motion_beats(self) -> None:
+        from zhs_reel_studio.motion import push_filter, resolve_beats
+        project = {
+            "source": "in.mp4", "theme": "mint", "fps": 60,
+            "clips": [{"in": 0, "out": 3}],
+            "captions": [[0, 2, "এবার", 0.6, "খেলি"]],
+            "motionBeats": [{"caption": 1, "word": 2}],
+        }
+        self.assertEqual(validate_project(project), [])
+        self.assertEqual(resolve_beats(project, 3)[0]["start"], 0.6)
+        project["captions"][0][3] = 0.9
+        self.assertEqual(resolve_beats(project, 3)[0]["start"], 0.9)
+        self.assertEqual(push_filter({}, 180, 60), "")
+        self.assertIn("fps=60", push_filter({"pushIn": 0.05}, 180, 60))
+        for bad in (0, 3, -1, 1.5, True):
+            project["motionBeats"][0]["word"] = bad
+            self.assertTrue(validate_project(project))
+        project["motionBeats"] = [{"caption": 1, "word": 1, "duration": 1}, {"caption": 1, "word": 2}]
+        self.assertTrue(validate_project(project))
+        project["motionBeats"] = []
+        project["clips"][0]["pushIn"] = 0.9
+        self.assertTrue(validate_project(project))
+
     def test_creator_memory_isolated_path(self) -> None:
         import os
 
@@ -205,19 +228,20 @@ class TestZhsReelStudio(unittest.TestCase):
                 "keywords": ["ZHS"],
                 "clips": [
                     {"in": 0.0, "out": 1.5, "zoom": 1.06},
-                    {"in": 1.8, "out": 3.3, "zoom": 1.09},
+                    {"in": 1.8, "out": 3.3, "zoom": 1.09, "pushIn": 0.04},
                 ],
                 "captions": [
                     [0.0, 1.5, "ZHS", 0.5, "বাংলা", 1.0, "রিল"],
                     [1.5, 3.0, "রেন্ডার", 2.0, "সম্পূর্ণ", 2.5, "হয়েছে!"],
                 ],
-                "cards": [[0.2, 1.4, "STUDIO V2", "Mint Theme"]],
+                "cards": [[0.1, 0.49, "STUDIO V2", "Mint Theme"]],
                 "graphics": [
                     {"type": "StatCounter", "start": 1.5, "end": 2.8, "value": "1080p", "label": "Vertical Ready"}
                 ],
             }
             proj_path = job / "project.json"
-            proj_path.write_text(json.dumps(project, ensure_ascii=False, indent=2), encoding="utf-8")
+            project["motionBeats"] = [{"caption": 1, "word": 2, "style": "rail"}]
+            proj_path.write_text(json.dumps(project, ensure_ascii=False), encoding="utf-8")
 
             # EDL generation test
             edl = generate_edl(src, job / "edl.json")
@@ -228,6 +252,10 @@ class TestZhsReelStudio(unittest.TestCase):
             self.assertTrue(res["qc_ok"], res)
             for name in ("reel.mp4", "captions.srt", "captions.json", "titles.ass", "theme.json", "timeline.json", "review.jpg", "before_after.jpg", "qc_report.json"):
                 self.assertTrue((out / name).is_file(), f"Missing artifact: {name}")
+
+            board = json.loads((out / "storyboard.json").read_text(encoding="utf-8"))
+            self.assertEqual(board[0]["start"], 0.5)
+            self.assertEqual(board[0]["spoken"], "বাংলা")
 
             # Verify timeline.json paths are rewritten relative to out/
             tl = json.loads((out / "timeline.json").read_text(encoding="utf-8"))

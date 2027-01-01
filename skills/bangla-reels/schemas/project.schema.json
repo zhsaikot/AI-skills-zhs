@@ -27,9 +27,24 @@
           "out": { "type": "number", "exclusiveMinimum": 0 },
           "visual": { "type": "number", "minimum": 0 },
           "zoom": { "type": "number", "minimum": 1.0, "maximum": 1.5 },
+          "pushIn": { "type": "number", "minimum": 0, "maximum": 0.15 },
           "focusX": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
           "focusY": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
           "framing": { "type": "string", "enum": ["cover", "contain_blur", "screen"] }
+        }
+      }
+    },
+    "motionBeats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["caption", "word"],
+        "properties": {
+          "caption": { "type": "integer", "minimum": 1 },
+          "word": { "type": "integer", "minimum": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "duration": { "type": "number", "minimum": 0.25, "maximum": 5 },
+          "style": { "enum": ["impact", "rail"] }
         }
       }
     },

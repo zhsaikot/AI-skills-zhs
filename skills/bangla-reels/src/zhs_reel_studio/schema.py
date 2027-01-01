@@ -5,6 +5,8 @@ from __future__ import annotations
 import copy
 from typing import Any
 
+from .motion import push_filter, resolve_beats
+
 SUPPORTED_SCHEMA_VERSIONS = (1, 2)
 
 PLATFORM_SAFE_ZONES: dict[str, dict[str, int]] = {
@@ -111,6 +113,10 @@ def validate_project(project: dict[str, Any], duration_limit: float | None = Non
                 if frames < 3:
                     errors.append(f"Clip #{idx + 1} is shorter than 3 frames ({frames}).")
                 total_duration += frames / fps
+                try:
+                    push_filter(clip, frames, fps)
+                except (TypeError, ValueError) as exc:
+                    errors.append(f"Clip #{idx + 1}: {exc}")
 
     max_end = (duration_limit if duration_limit is not None else total_duration) + 0.05
 
@@ -168,4 +174,9 @@ def validate_project(project: dict[str, Any], duration_limit: float | None = Non
     if safe_zone not in PLATFORM_SAFE_ZONES:
         errors.append(f"Unknown safeZone '{safe_zone}'. Valid: {', '.join(sorted(PLATFORM_SAFE_ZONES))}.")
 
+    if not errors:
+        try:
+            resolve_beats(project, duration_limit if duration_limit is not None else total_duration)
+        except ValueError as exc:
+            errors.append(str(exc))
     return errors

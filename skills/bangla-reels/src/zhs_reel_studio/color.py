@@ -82,24 +82,27 @@ def build_framing_filter(
     framing: str = "cover",
     focus_x: float = 0.5,
     focus_y: float = 0.39,
+    canvas: tuple[int, int] = (1080, 1920),
 ) -> str:
     """Build portrait/landscape-safe framing filter preserving faces and screen details."""
     focus_x = max(0.0, min(1.0, float(focus_x)))
     focus_y = max(0.0, min(1.0, float(focus_y)))
-    w = round(540 * zoom) * 2
-    h = round(960 * zoom) * 2
+    width, height = canvas
+    w = round(width * zoom / 2) * 2
+    h = round(height * zoom / 2) * 2
 
-    if color_info.get("is_landscape") and framing == "contain_blur":
+    if framing in ("contain_blur", "screen"):
         return (
             f"fps={fps},split=2[bg][fg];"
-            f"[bg]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2[bgb];"
-            f"[fg]scale=1080:-2:force_original_aspect_ratio=decrease[fgs];"
+            f"[bg]scale={width}:{height}:force_original_aspect_ratio=increase,"
+            f"crop={width}:{height},boxblur=24:2[bgb];"
+            f"[fg]scale={width}:{height}:force_original_aspect_ratio=decrease:force_divisible_by=2[fgs];"
             f"[bgb][fgs]overlay=(W-w)/2:(H-h)*{focus_y:.2f},setsar=1"
         )
 
     return (
         f"fps={fps},scale={w}:{h}:force_original_aspect_ratio=increase:force_divisible_by=2,"
-        f"crop=1080:1920:(iw-ow)*{focus_x:.2f}:(ih-oh)*{focus_y:.2f},setsar=1"
+        f"crop={width}:{height}:(iw-ow)*{focus_x:.2f}:(ih-oh)*{focus_y:.2f},setsar=1"
     )
 
 

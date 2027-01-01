@@ -10,6 +10,7 @@ from .branding_engine import render_branding_watermark
 from .caption_engine import render_caption_phrase
 from .infographic_engine import render_infographic
 from .motion import draw_beats, resolve_beats
+from .studio import family, feature, theme_for, zone_for
 from .schema import PLATFORM_SAFE_ZONES
 from .text import apply_vocabulary, normalize_caption_word, sanitize_ass_text
 
@@ -73,6 +74,7 @@ def build_ass_and_srt(
     theme: dict[str, Any],
     duration: float,
 ) -> tuple[str, str, dict[str, Any]]:
+    theme = theme_for(project, theme)
     accent = hex_to_ass(theme["accent"])
     secondary = hex_to_ass(theme.get("secondaryAccent", "#38BDF8"))
     fg = hex_to_ass(theme["text"])
@@ -90,14 +92,17 @@ def build_ass_and_srt(
     font = sanitize_ass_text(theme["font"])
     safe_zone_name = project.get("safeZone", theme.get("safeZone", "reels"))
     safe_zone = PLATFORM_SAFE_ZONES.get(safe_zone_name, PLATFORM_SAFE_ZONES["reels"])
+    safe_zone = zone_for(project, safe_zone)
+    cw, ch = safe_zone["width"], safe_zone["height"]
     vocab = project.get("vocabulary") or {}
     keywords = {str(k).lower() for k in (project.get("keywords") or [])}
     card_style = str(theme.get("cardStyle", "numbered-underline"))
 
+    look = family(project.get("look", theme.get("look", "classic")), card_style)
     header = f"""[Script Info]
 ScriptType: v4.00+
-PlayResX: 1080
-PlayResY: 1920
+PlayResX: {cw}
+PlayResY: {ch}
 WrapStyle: 2
 ScaledBorderAndShadow: yes
 [V4+ Styles]
@@ -144,7 +149,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
         add_event(a, b, 2, fx + r"\p1", f"m 0 0 l {w} 0 {w} {h} 0 {h}")
 
     # --- Optional Creator Branding Watermark ---
-    render_branding_watermark(duration, project.get("branding"), accent, fg, add_event)
+    render_branding_watermark(duration, project.get("branding"), accent, fg, add_event, cw)
 
     # --- Independent Caption Engine (15 Bengali-safe styles) ---
     cap_override = project.get("captionStyle")
@@ -176,6 +181,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
     title_sz = int(theme.get("cardTitleSize", 60))
 
     for i, g in enumerate(graphics, 1):
+        if theme["_wide"]:
+            g = {**g, **g.get("wide", {})}
         gtype = g.get("type", "FeatureCard")
         x = int(g.get("x", gx))
         y = int(g.get("y", gy))
@@ -199,7 +206,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
 
         if gtype == "FeatureCard":
             # === 20 NEW FLAGSHIP & PREMIUM ARCHITECTURES + 9 CLASSIC STYLES ===
-            if card_style == "liquid-glass":
+            treatment = family(g.get("look", look), card_style)
+            if treatment != "classic":
+                feature(treatment, a, b, x, y, w, tag, title, num, theme,
+                        (accent, secondary, fg, panel_col), add_event, rounded_rect_path)
+            elif card_style == "liquid-glass":
                 # Frosted luminous curved lens + top specular highlight + floating icon orb
                 draw_panel(a, b, x, y, w, 178, True, panel_col, 0.52, 40, accent, 2, 1)
                 draw_bar(a, b, x + 56, y + 6, w - 112, 3, fg)
@@ -432,8 +443,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
                 add_event(a, b, 2, rf"\pos({x},{max(40, y - 40)})\an7\fs34\1c{accent}\bord2", title)
         elif gtype == "ProgressBar":
             py = int(g.get("y", safe_zone["top"] - 24))
-            draw_bar(a, b, 60, max(20, py), 960, 8, border_col)
-            draw_bar(a, b, 60, max(20, py), 960, 8, accent, animate_grow=True)
+            draw_bar(a, b, 60, max(20, py), cw - 120, 8, border_col)
+            draw_bar(a, b, 60, max(20, py), cw - 120, 8, accent, animate_grow=True)
         elif gtype == "WarningCard":
             c_col = danger_col if g.get("severity") == "error" else warn_col
             draw_panel(a, b, x, y, w, 152, True, layer=1)
@@ -441,12 +452,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
             add_event(a, b, 2, move_tag(x + 38, y + 48, True) + rf"\an4\fs30\1c{c_col}", f"! {tag}")
             add_event(a, b, 2, move_tag(x + 38, y + 104, True) + rf"\an4\fs52\1c{fg}", title)
         elif gtype == "EndCard":
-            ey = int(g.get("y", 720))
-            draw_panel(a, b, 90, ey, 900, 320, False, layer=1)
-            add_event(a, b, 2, rf"\pos(540,{ey + 95})\an5\fs36\1c{accent}", tag or "THANKS FOR WATCHING")
-            add_event(a, b, 2, rf"\pos(540,{ey + 175})\an5\fs68\1c{fg}", title or "Follow for more")
+            ey = int(g.get("y", ch//2 - 160))
+            draw_panel(a, b, cw//2 - 450, ey, 900, 320, False, layer=1)
+            add_event(a, b, 2, rf"\pos({cw//2},{ey + 95})\an5\fs36\1c{accent}", tag or "THANKS FOR WATCHING")
+            add_event(a, b, 2, rf"\pos({cw//2},{ey + 175})\an5\fs68\1c{fg}", title or "Follow for more")
             if subtitle:
-                add_event(a, b, 2, rf"\pos(540,{ey + 250})\an5\fs36\1c{muted}", subtitle)
+                add_event(a, b, 2, rf"\pos({cw//2},{ey + 250})\an5\fs36\1c{muted}", subtitle)
 
     beats = resolve_beats(project, duration)
     for beat in beats:

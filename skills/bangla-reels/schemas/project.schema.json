@@ -8,6 +8,19 @@
     "schemaVersion": { "type": "integer", "enum": [1, 2], "default": 2 },
     "source": { "type": "string", "minLength": 1 },
     "theme": { "oneOf": [{ "type": "string" }, { "type": "object" }] },
+    "aspectRatio": { "enum": ["9:16", "16:9"], "default": "9:16" },
+    "look": { "enum": ["classic", "studio", "folio", "signal", "orbit", "broadcast", "cinema", "metric"] },
+    "wideLayout": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "captionX": {"type":"integer","minimum":1,"maximum":1920},
+        "captionY": {"type":"integer","minimum":1,"maximum":1080},
+        "captionSize": {"type":"integer","minimum":1,"maximum":128},
+        "cardX": {"type":"integer","minimum":1,"maximum":1920},
+        "cardY": {"type":"integer","minimum":1,"maximum":1080},
+        "cardWidth": {"type":"integer","minimum":1,"maximum":1700}
+      }
+    },
     "fps": { "type": "integer", "enum": [30, 60] },
     "hdr": { "oneOf": [{ "const": "auto" }, { "type": "boolean" }] },
     "safeZone": { "type": "string", "enum": ["reels", "shorts", "tiktok", "clean"] },
@@ -25,6 +38,8 @@
         "properties": {
           "in": { "type": "number", "minimum": 0 },
           "out": { "type": "number", "exclusiveMinimum": 0 },
+          "allowBroll": {"type": "boolean"},
+          "brollIndex": { "type": "integer", "minimum": 0 },
           "visual": { "type": "number", "minimum": 0 },
           "zoom": { "type": "number", "minimum": 1.0, "maximum": 1.5 },
           "pushIn": { "type": "number", "minimum": 0, "maximum": 0.15 },
@@ -57,11 +72,31 @@
         "required": ["type", "start", "end"],
         "properties": {
           "type": { "type": "string" },
+          "look": { "$ref": "#/properties/look" },
+          "wide": {
+            "type": "object", "additionalProperties": false,
+            "properties": {
+              "x": {"type":"integer","minimum":0,"maximum":1920},
+              "y": {"type":"integer","minimum":0,"maximum":1080},
+              "width": {"type":"integer","minimum":0,"maximum":1920},
+              "height": {"type":"integer","minimum":0,"maximum":1080}
+            }
+          },
           "start": { "type": "number", "minimum": 0 },
           "end": { "type": "number", "exclusiveMinimum": 0 }
         }
       }
     },
-    "broll": { "type": "array" }
+    "broll": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["source"],
+        "properties": {
+          "source": {"type": "string", "minLength": 1},
+          "in": {"type": "number", "minimum": 0},
+          "tags": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
   }
 }

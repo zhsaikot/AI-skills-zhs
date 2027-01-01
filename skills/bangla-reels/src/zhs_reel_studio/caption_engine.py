@@ -97,7 +97,8 @@ def render_caption_phrase(
     glow = r"\blur2" if theme.get("glow", False) else ""
 
     phrase = " ".join(words)
-    max_panel_w = 1080 - safe_zone["left"] - safe_zone["right"]
+    cw, ch = safe_zone.get("width", 1080), safe_zone.get("height", 1920)
+    max_panel_w = cw - safe_zone["left"] - safe_zone["right"]
     size, panel_w = fit_caption_size(
         phrase,
         font_family=font,
@@ -113,10 +114,11 @@ def render_caption_phrase(
     elif style == "typewriter":
         panel_w = min(960, panel_w + 64)
 
-    px = max(20, min(1080 - panel_w - 20, cx - panel_w // 2))
-    py = max(safe_zone["top"], min(1920 - panel_h - 40, cy - panel_h // 2))
+    panel_w = min(panel_w, max_panel_w)
+    px = max(safe_zone["left"], min(cw - panel_w - safe_zone["right"], cx - panel_w // 2))
+    py = max(safe_zone["top"], min(ch - panel_h - 40, cy - panel_h // 2))
     warnings: list[str] = []
-    if py + panel_h > 1920 - safe_zone["bottom"]:
+    if py + panel_h > ch - safe_zone["bottom"]:
         warnings.append(f"Caption #{idx} enters bottom safe zone.")
 
     mid_x = px + panel_w // 2

@@ -4,14 +4,26 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Category-Bengali%20Tech%20Reels-10B981?style=flat-square" alt="Bengali Tech Reels" />
-  <img src="https://img.shields.io/badge/Format-1080%C3%971920%20Vertical-0EA5E9?style=flat-square" alt="1080x1920 Vertical" />
+  <img src="https://img.shields.io/badge/Format-16x9%20and%209x16-0EA5E9?style=flat-square" alt="Landscape and portrait" />
   <img src="https://img.shields.io/badge/Default%20Theme-Mint-53FFB7?style=flat-square&amp;labelColor=091019" alt="Mint Default Theme" />
-  <img src="https://img.shields.io/badge/Version-1.0.0-8B5CF6?style=flat-square" alt="Version 1.0.0" />
+  <img src="https://img.shields.io/badge/Version-3.2.0-8B5CF6?style=flat-square" alt="Version 3.2.0" />
 </p>
 
 # Bangla Reels Skill
 
-Edit **Bengali tech reels and YouTube Shorts** (`1080×1920`) from local footage using a non-destructive, editable, versioned workflow — complete with word-by-word Bangla captions, animated tech callout cards, natural HDR-to-SDR screen grading, voice cleanup, and reusable themes.
+Edit **Bengali tech and gaming videos** (`1920×1080` and `1080×1920`) from local footage using a non-destructive, editable, versioned workflow — complete with word-by-word Bangla captions, animated tech callout cards, natural HDR-to-SDR screen grading, voice cleanup, and reusable themes.
+
+## Studio 3.2
+
+[Production guide](references/dual.md) · [Design gallery](gallery/index.html)
+
+Start from raw footage with word timings or an edited timeline. Create an editable direction draft, preview each shot and export both formats from the same cut.
+
+```sh
+python scripts/zhs_reel.py direct project.json draft --auto-titles
+python scripts/zhs_reel.py render draft/project.json proof --aspect both --preview
+python scripts/zhs_reel.py render draft/project.json final --aspect both --before-after
+```
 
 ## Workflow at a glance
 

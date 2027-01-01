@@ -1,5 +1,11 @@
 # Changelog — ZHS Reel Studio (`bangla-reels`)
 
+## [3.2.0]
+
+- Added portrait and landscape rendering, per-shot proof images and independent wide placement.
+- Added six animated FeatureCard treatments, theme-based selection and ratio controls in the gallery.
+- Added direct for raw footage or timed projects with optional local reference measurements, keyword titles and tagged cutaways.
+
 ## [3.1.0]
 
 - Optional word-anchored impact and rail titles, resolved storyboard.json and overlap warnings.

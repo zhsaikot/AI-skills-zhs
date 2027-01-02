@@ -42,3 +42,12 @@ class SceneTests(unittest.TestCase):
     def test_escape(self):
         doc=build_graphic_html(dict(type="CinematicCode",code="</script><script>bad()"),{})
         self.assertNotIn("</script><script>bad()",doc)
+
+    def test_bangla_intervening_word_compare(self):
+        p = dict(captions=[[0, 2.8, "আগে 800 ms লাগতো, এখন 400 ms লাগছে।"]])
+        result = route(p, Path.cwd(), {}, 5)
+        self.assertEqual(len(result["selected"]), 1)
+        self.assertEqual(result["selected"][0]["type"], "GlassCompare")
+        self.assertEqual(p["graphics"][0]["values"], [800.0, 400.0])
+        self.assertEqual(p["graphics"][0]["unit"], " ms")
+

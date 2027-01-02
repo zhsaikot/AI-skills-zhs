@@ -109,7 +109,13 @@ def route(project, folder, inventory, duration):
         if n==2 and re.search(r"=>|console\.log|const |return ",text):
             g.setdefault("code",text)
         if n==10 and "values" not in g:
-            pair = re.search(r"(?:আগে|before)\s*(\d+(?:\.\d+)?)\s*(ms|s|fps|gb|%)\s*[,।]?\s*(?:এখন|পরে|after)\s*(\d+(?:\.\d+)?)\s*\2(?!\w)",phrase,re.I)
+            pair = re.search(
+                r"(?:আগে|before)\s*(\d+(?:\.\d+)?)\s*(ms|s|fps|gb|%)"
+                r"(?:\s+(?:লাগতো|লাগত|লাগছে|ছিল|হতো|হত|নেয়|নেয়|was|took|takes))?\s*[,।;–—-]?\s*"
+                r"(?:এখন|পরে|after|now)\s*(\d+(?:\.\d+)?)\s*\2(?!\w)",
+                phrase,
+                re.I,
+            )
             if pair:
                 g.update(values=[float(pair[1]),float(pair[3])],labels=["Before","After"],unit=" "+pair[2])
         reason = required(g)

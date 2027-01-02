@@ -855,6 +855,7 @@ def build_graphic_html(
         default_slot = "center" if is_land else "top"
         pos_css, _cw = _resolve_placement(item, width, height, default_slot)
         parts = []
+        use_row = is_land or (str(item.get("layout", "")).lower() == "row")
         for i, n in enumerate(nodes):
             if isinstance(n, dict):
                 n_lbl = n.get("title", n.get("label", ""))
@@ -871,7 +872,7 @@ def build_graphic_html(
               {f'<div style="font-size:13px;color:{muted};margin-top:4px">{_esc(n_sub)}</div>' if n_sub else ''}
             </div>""")
             if i < len(nodes) - 1:
-                if is_land:
+                if use_row:
                     parts.append(
                         f'<svg width="38" height="24" viewBox="0 0 38 24" style="flex-shrink:0">'
                         f'<path d="M2 12 H34" stroke="{accent}" stroke-width="2.5" stroke-dasharray="4 4" data-draw-len="36" data-delay="{0.22 + i*0.14:.2f}" data-span="0.35"/>'
@@ -883,7 +884,7 @@ def build_graphic_html(
                         f'<path d="M12 2 V24" stroke="{accent}" stroke-width="2.5" data-draw-len="24" data-delay="{0.22 + i*0.14:.2f}" data-span="0.3"/>'
                         f'<path d="M6 18 L12 24 L18 18" fill="none" stroke="{accent}" stroke-width="2.5" stroke-linecap="round"/></svg>'
                     )
-        flex_dir = "row" if is_land else "column"
+        flex_dir = "row" if use_row else "column"
         body = f'<div id="gfx-root" class="glass-card" data-enter="rise" style="{pos_css}padding:30px 34px">{_header(tag, title, subtitle, "layers")}<div style="display:flex;flex-direction:{flex_dir};align-items:center;gap:10px;margin-top:22px">{"".join(parts)}</div>{_foot(source_note)}</div>'
         return _wrap_doc(body, "", tok)
 

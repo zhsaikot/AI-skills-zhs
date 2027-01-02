@@ -175,6 +175,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "render-graphic":
         spec = json.loads(args.spec_json.read_text(encoding="utf-8-sig"))
+        from zhs_reel_studio.scenes import TYPES, bind
+        if spec.get("type") in TYPES:
+            spec = bind(spec,args.spec_json.resolve().parent)
         spec.setdefault("start", 0.0)
         spec.setdefault("end", 4.0)
         w, h = (1920, 1080) if args.format == "landscape" else (1080, 1920)

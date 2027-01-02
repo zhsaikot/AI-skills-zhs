@@ -36,6 +36,16 @@ def portable_relative(target: Path, from_dir: Path) -> str:
 def rewrite_project_paths(project: dict[str, Any], source_dir: Path, target_dir: Path) -> dict[str, Any]:
     """Rewrite relative media/theme paths so a copied timeline.json remains reopenable from target_dir."""
     updated = dict(project)
+    def relocate(g):
+        from .scenes import TYPES
+        if not isinstance(g,dict) or ("type" in g and g["type"] not in TYPES):
+            return g
+        return {**g, **{key:portable_relative(source_dir / g[key],target_dir)
+                        for key in ("image","mobile","cutout") if g.get(key)}}
+    if "graphics" in project:
+        updated["graphics"] = [relocate(g) for g in project["graphics"]]
+    if "sceneInputs" in project:
+        updated["sceneInputs"] = {key:relocate(g) for key,g in project["sceneInputs"].items()}
     if "gameFootage" in project:
         updated["gameFootage"] = [
             dict(g, folders=[portable_relative(source_dir / root, target_dir) for root in g["folders"]])

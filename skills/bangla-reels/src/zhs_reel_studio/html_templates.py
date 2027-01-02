@@ -21,7 +21,10 @@ from typing import Any
 from .env import FONTS_DIR
 
 # Expanded v4 HTML infographic types (superset of v3 ASS types)
+from .scenes import TYPES
+
 HTML_INFOGRAPHIC_TYPES: tuple[str, ...] = (
+    *TYPES,
     "BenchmarkChart",
     "LineChart",
     "DonutGauge",
@@ -570,6 +573,9 @@ def build_graphic_html(
     height: int = 1920,
 ) -> str:
     """Build standalone animated HTML/SVG document for any supported infographic type."""
+    if item.get("type") in TYPES:
+        from .scenes import document
+        return document(item,width,height,_font_face_css())
     gtype = str(item.get("type", "FeatureCard"))
     tok = _theme_tokens(theme)
     is_land = width > height

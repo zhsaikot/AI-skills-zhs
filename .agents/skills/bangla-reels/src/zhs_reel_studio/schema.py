@@ -25,7 +25,10 @@ PLATFORM_SAFE_ZONES: dict[str, dict[str, int]] = {
     "youtube_endscreen": {"top": 80, "bottom": 140, "left": 96, "right": 96},
 }
 
+from .scenes import TYPES, required as scene_requirement
+
 VALID_GRAPHICS_TYPES = {
+    *TYPES,
     # Legacy v2 components
     "HookTitle", "FeatureCard", "StatCounter", "ComparisonCard", "StepIndicator",
     "TechLogoReveal", "PriceTag", "CodeBlock", "ScreenHighlight", "AnimatedArrow",
@@ -147,6 +150,25 @@ def validate_project(
         return ["Project must be a JSON object."]
 
     errors.extend(_validate_sources(project))
+    if type(project.get("autoScenes",False)) is not bool:
+        errors.append("autoScenes must be boolean")
+    inputs = project.get("sceneInputs",{})
+    if not isinstance(inputs,dict):
+        errors.append("sceneInputs must map caption numbers to settings")
+    else:
+        for key,options in inputs.items():
+            if options is False:
+                continue
+            if not str(key).isdigit() or int(key)<1 or not isinstance(options,dict):
+                errors.append("Use positive caption numbers and objects in sceneInputs")
+                continue
+            if "type" in options and options["type"] not in TYPES:
+                errors.append(f"Unknown scene type for caption {key}")
+            if "values" in options and not isinstance(options["values"],list):
+                errors.append(f"Use a list of values for caption {key}")
+            duration = options.get("duration",2)
+            if type(duration) not in (float,int) or not .65<=duration<=60:
+                errors.append(f"Use scene duration 0.65 to 60 seconds at caption {key}")
 
     for required in ("theme", "fps", "clips"):
         if required not in project:
@@ -288,6 +310,8 @@ def validate_project(
             if item.get("look", "classic") not in LOOKS:
                 errors.append(f"Graphic #{idx} has invalid look")
             gtype = item.get("type")
+            if gtype in TYPES and scene_requirement(item):
+                errors.append(f"Graphic #{idx} needs {scene_requirement(item)}")
             if gtype not in VALID_GRAPHICS_TYPES:
                 errors.append(f"Graphic #{idx} unknown type '{gtype}'.")
             a = float(item.get("start", -1))

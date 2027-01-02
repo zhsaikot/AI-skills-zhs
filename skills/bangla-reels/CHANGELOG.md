@@ -1,5 +1,11 @@
 # Changelog — ZHS Reel Studio (`bangla-reels`)
 
+## [4.1.0]
+
+- Added twelve Canvas motion designs and a seekable, two-format gallery.
+- Added caption-based scene routing to direct, explicit sceneInputs and missing-data reports.
+- Included HTML graphics in shot proofs and composited subtitles above full-frame motion scenes.
+
 ## [4.0.0] - 2027-01-01
 
 ### Added (merged cleanly on top of 3.5.0)

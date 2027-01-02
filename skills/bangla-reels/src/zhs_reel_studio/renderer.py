@@ -38,6 +38,7 @@ from .longform import (
     resolve_resolution,
     validate_chapters,
 )
+from .scenes import TYPES, bind, route
 from .motion import push_filter
 from .motion_renderer import filter_html_graphics, html_engine_available, render_graphic_overlay_cache
 from .paths import file_fingerprint, resolve_media_path, rewrite_project_paths, stable_hash
@@ -188,9 +189,16 @@ def render_project(
     total_frames = main_frames + outro_frames
     total_duration = total_frames / fps
 
+    scene_report = {}
+    if project.get("autoScenes"):
+        from .arena import inventory
+        logo_report = inventory(project,project_dir,fetch=True)
+        scene_report = route(project,project_dir,logo_report,main_duration)
+    has_scenes = any(g.get("type") in TYPES for g in project.get("graphics",[]))
+
     # Determine overlay engine: keep ASS for pure v3.5 Arena/motionBeats/preview-only unless html requested or rich graphics present
     requested_engine = overlay_engine or project.get("overlayEngine", "auto")
-    if requested_engine == "auto" and ("arena" in project or project.get("look", "classic") != "classic"):
+    if not has_scenes and requested_engine == "auto" and ("arena" in project or project.get("look", "classic") != "classic"):
         active_engine = "ass"
     else:
         active_engine = _select_overlay_engine(requested_engine)
@@ -220,11 +228,18 @@ def render_project(
 
     html_graphics: list[dict[str, Any]] = []
     ass_project = dict(scoped_project)
+    if has_scenes and "arena" in scoped_project:
+        ass_project["arena"] = {"captionY":1418,"wideCaptionY":930,**scoped_project["arena"]}
     if active_engine == "html":
         html_graphics, ass_remaining = filter_html_graphics(all_graphics)
+        html_graphics = [bind(g,project_dir) if g["type"] in TYPES else g for g in html_graphics]
         ass_project["graphics"] = ass_remaining
     else:
-        ass_project["graphics"] = all_graphics
+        ass_project["graphics"] = [
+            dict(g,type="FeatureCard",title=g.get("title") or g["type"],tag="TECH")
+            if g["type"] in TYPES else g for g in all_graphics
+        ]
+    late_titles = bool(has_scenes and html_graphics and not preview)
 
     out_dir = out_dir.resolve()
     if out_dir.exists() and not resume:
@@ -233,6 +248,14 @@ def render_project(
     cache_dir = out_dir / ".cache"
     cache_dir.mkdir(parents=True, exist_ok=True)
 
+    if has_scenes or scene_report:
+        scene_report["engine"] = active_engine
+        scene_report["timeline"] = [{k:g[k] for k in ("start","end","type")}
+                                    for g in all_graphics if g["type"] in TYPES]
+        if has_scenes and active_engine != "html":
+            scene_report["warning"] = "Basic fallback only. Install Playwright and Chrome for scene motion."
+            chapter_warns.append(scene_report["warning"])
+        (out_dir/"scenes.json").write_text(json.dumps(scene_report,ensure_ascii=False,indent=2),encoding="utf8")
     fonts_cache = cache_dir / "fonts"
     if not fonts_cache.exists():
         shutil.copytree(FONTS_DIR, fonts_cache)
@@ -256,7 +279,10 @@ def render_project(
     meta_scaffold = build_metadata_template(project, chapters_txt=chapters_txt, total_duration=total_duration)
     (out_dir / "metadata_template.json").write_text(json.dumps(meta_scaffold, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    portable_timeline = rewrite_project_paths(raw_project, project_dir, out_dir)
+    snapshot = raw_project
+    if project.get("autoScenes"):
+        snapshot = dict(project,autoScenes=False)
+    portable_timeline = rewrite_project_paths(snapshot, project_dir, out_dir)
     (out_dir / "timeline.json").write_text(json.dumps(portable_timeline, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     audio_stats: dict[str, Any] = {}
@@ -287,7 +313,7 @@ def render_project(
         enc_opts = ["-c:v", encoder, "-b:v", "6M" if draft else ("24M" if width >= 3840 else "14M")]
 
     visuals: dict[Path, tuple[dict[str, Any], float]] = {}
-    ass_hash = stable_hash([ass_text, arena, project.get("arena")])
+    ass_hash = stable_hash([ass_text, arena, project.get("arena"),late_titles])
 
     shot_files: list[str] = []
     previews = []
@@ -340,11 +366,22 @@ def render_project(
         shot_path = cache_dir / shot_name
         if preview or not (resume and shot_path.is_file()):
             frame_vf = build_framing_filter(fps, z, info, framing=framing, focus_x=focus_x, focus_y=focus_y, canvas=canvas)
+            proof_layer = ""
+            if preview:
+                from .motion_renderer import render_html_still, build_graphic_html
+                mid = (frame_offset+n//2)/fps
+                for j,g in enumerate(html_graphics):
+                    if g["start"] <= mid < g["end"]:
+                        png = f"proof_{idx}_{j}.png"
+                        render_html_still(build_graphic_html(g,theme,width,height),cache_dir/png,
+                                          width,height,True,mid-g["start"],g["end"]-g["start"])
+                        proof_layer = proof_layer.rstrip(",")+f"[s{j}];movie={png}[phtml{j}];[s{j}][phtml{j}]overlay=0:0,"
+            titles_filter = "" if late_titles else "ass=titles.ass:fontsdir=fonts:shaping=complex,"
             vf = (
                 f"{frame_vf},{grade_filter},{push}"
                 f"setpts=PTS-STARTPTS{arena_overlay(arena, frame_offset / fps, (frame_offset + n) / fps, width > height, project.get('arena', {}))}"
-                f"settb=1/{fps},setpts=PTS-STARTPTS+{frame_offset},"
-                f"ass=titles.ass:fontsdir=fonts:shaping=complex,"
+                f"setpts=PTS-STARTPTS{proof_layer or ','}settb=1/{fps},setpts=PTS-STARTPTS+{frame_offset},"
+                f"{titles_filter}"
                 f"setpts=PTS-STARTPTS"
             )
             if preview:
@@ -459,6 +496,9 @@ def render_project(
             graph.append(f"[{last_v}][ov{k}]overlay=0:0:enable='between(t,{st:.4f},{en:.4f})':eof_action=pass:shortest=0[{out_lbl}]")
             last_v = out_lbl
 
+        if late_titles:
+            graph.append(f"[{last_v}]ass=titles.ass:fontsdir=fonts:shaping=complex[subbed]")
+            last_v = "subbed"
         graph.append(f"[{last_v}]format=yuv420p[vout]")
         run_ffmpeg(
             [
